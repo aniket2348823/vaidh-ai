@@ -4,49 +4,67 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VAIDH · Legal Matter Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Locked Trust & Authority Legal Workbench Palette (single accent: Chambers Navy) */
-      --bg: #f6f7f9;
-      --chrome: #eef1f5;
-      --surface: #ffffff;
-      --surface-muted: #f8f9fb;
-      --ink: #0f172a;
-      --ink-secondary: #334155;
-      --ink-muted: #64748b;
-      --line: #dde3ec;
-      --line-subtle: #e9edf3;
+      /* One warm-stone legal chambers neutral ramp + single Chambers Navy accent */
+      --bg-canvas: #f7f7f5;
+      --bg-sidebar: #f1f1ee;
+      --bg-surface: #ffffff;
+      --bg-inset: #f4f4f1;
+      --bg-hover: rgba(23, 23, 22, 0.04);
+      --bg-active: rgba(27, 54, 93, 0.08);
+
+      /* Three text roles only */
+      --ink-primary: #171716;
+      --ink-secondary: #52524e;
+      --ink-muted: #767670;
+
+      /* Hairline borders derived from primary text at 8% / 14% */
+      --border: rgba(23, 23, 22, 0.08);
+      --border-strong: rgba(23, 23, 22, 0.16);
+
+      /* Single accent: Chambers Navy */
       --accent: #1b365d;
       --accent-hover: #132847;
-      --accent-soft: #eef3fa;
-      --accent-ring: rgba(27, 54, 93, 0.22);
-      --ok-bg: #ecfdf5;
-      --ok-ink: #065f46;
-      --warn-bg: #fffbeb;
-      --warn-ink: #92400e;
-      --danger-bg: #fef2f2;
-      --danger-ink: #991b1b;
-      --radius-sm: 6px;
-      --radius: 8px;
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --accent-tint: rgba(27, 54, 93, 0.08);
+
+      /* Restraint semantic indicators (dots and quiet inline status only) */
+      --status-ok: #15803d;
+      --status-warn: #b45309;
+      --status-danger: #b91c1c;
+      --status-danger-bg: #fef2f2;
+
+      /* Nested radius discipline: inner = outer - padding */
+      --radius-dialog: 16px;
+      --radius-panel: 12px;
+      --radius-control: 8px;
+      --radius-kbd: 4px;
+
+      /* Single easing curve + typography */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
       --font-serif: Georgia, "Times New Roman", serif;
-      --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
-      --shadow-dialog: 0 18px 40px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
+
+      --shadow-surface: 0 1px 2px rgba(23, 23, 22, 0.04);
+      --shadow-dialog: 0 20px 48px rgba(23, 23, 22, 0.14), 0 2px 8px rgba(23, 23, 22, 0.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    ::selection { background: #d6e4f7; color: var(--accent); }
+    ::selection { background: rgba(27, 54, 93, 0.16); color: var(--accent); }
 
     body {
       margin: 0;
       min-height: 100dvh;
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.55;
+      font-weight: 400;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       caret-color: var(--accent);
     }
@@ -54,320 +72,558 @@
     .mono, code, pre { font-family: var(--font-mono); }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Single-line Operate Header (<= 60px desktop) */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      min-height: 58px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: var(--radius-sm);
-      background: var(--accent);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: -0.02em;
-    }
-    .brand-name { font-weight: 650; font-size: 15px; letter-spacing: -0.015em; color: var(--ink); }
-    .brand-org { color: var(--ink-muted); font-size: 12.5px; }
-
-    /* High-frequency navigation: zero transition latency */
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--chrome);
-      padding: 3px;
-      border-radius: var(--radius);
-    }
-    .nav-tab {
-      border: 0;
-      background: transparent;
-      color: var(--ink-secondary);
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 550;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-tab[aria-selected="true"] {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-    .kbd-hint {
-      font-size: 10.5px;
-      color: var(--ink-muted);
-      background: var(--surface-muted);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 0 4px;
-      line-height: 1.4;
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-    }
-
+    /* Focus visibility */
     :is(button, select, input, textarea, summary, a):focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    label.field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      margin-bottom: 4px;
-    }
-    label.inline-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
+    /* App Shell: Fixed 256px left sidebar + fluid canvas */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      min-height: 100dvh;
     }
 
-    select, input[type="text"], textarea {
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 7px 10px;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
     }
-    select:hover, input[type="text"]:hover, textarea:hover { border-color: #94a3b8; }
-    textarea { width: 100%; min-height: 84px; resize: vertical; line-height: 1.5; }
-    ::placeholder { color: #64748b; opacity: 1; }
 
-    /* Unified Button System (Emil press physics: scale 0.97 at 150ms ease-out) */
-    .btn {
-      display: inline-flex;
+    .brand {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 13px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 550;
-      white-space: nowrap;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      gap: 12px;
+      padding: 0 8px 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
-    .btn-ghost { background: transparent; color: var(--ink-secondary); border-color: var(--line); height: 28px; padding: 0 10px; font-size: 12px; }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-      .btn-secondary:hover:not(:disabled) { background: var(--surface-muted); border-color: #b8c4d4; }
-      .btn-ghost:hover:not(:disabled) { background: var(--surface); color: var(--ink); border-color: #94a3b8; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      margin-top: 2px;
     }
 
-    /* Secondary Chrome Bar: Trust Scope & Stage Controls */
-    .trust-bar {
-      background: var(--chrome);
-      border-bottom: 1px solid var(--line);
-      padding: 8px 24px;
+    /* Sidebar section labels: 24px above, 8px below */
+    .side-label {
+      margin: 24px 8px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* Navigation rows: 36px height, 4px gap, 16px icon column, quiet right count */
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-item {
+      width: 100%;
+      height: 36px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .nav-item .icon {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .nav-item-label { flex: 1; min-width: 0; }
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .nav-item[aria-selected="true"] {
+      background: var(--bg-surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-surface);
+    }
+    .nav-item[aria-selected="true"] .icon,
+    .nav-item[aria-selected="true"] .nav-count {
+      color: var(--accent);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-item:hover:not([aria-selected="true"]) {
+        background: var(--bg-hover);
+        color: var(--ink-primary);
+      }
+    }
+
+    /* Sidebar Actor Scope & Staged Events */
+    .side-block {
+      padding: 0 8px;
+    }
+
+    .scope-kv {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .scope-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scope-k { color: var(--ink-muted); }
+    .scope-v {
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    .stage-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-btn {
+      width: 100%;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
+      gap: 8px;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
     }
-    .trust-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stage-btn:active { transform: scale(0.975); }
+    @media (hover: hover) and (pointer: fine) {
+      .stage-btn:hover {
+        background: var(--bg-hover);
+        color: var(--ink-primary);
+      }
+    }
 
-    .badge {
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 16px 8px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .clock-readout {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .clock-readout .mono {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Workspace Canvas */
+    .canvas {
+      min-width: 0;
+      padding: 24px 32px 48px;
+    }
+    .canvas-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Mobile top bar (hidden on desktop) */
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Signature Detail: Archival Docket Strip */
+    .docket-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .docket-ref {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .docket-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+    .docket-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Status indicator dot (replaces noisy pills) */
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .dot-ok { background: var(--status-ok); }
+    .dot-warn { background: var(--status-warn); }
+    .dot-danger { background: var(--status-danger); }
+    .dot-accent { background: var(--accent); }
+
+    .status-inline {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--surface);
+      gap: 6px;
+      font-size: 12px;
       color: var(--ink-secondary);
-      border: 1px solid var(--line);
     }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: #cbd9ee; }
-    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #fde68a; }
-    .badge-danger { background: var(--danger-bg); color: var(--danger-ink); border-color: #fecaca; }
+    .status-inline.ok { color: var(--status-ok); }
+    .status-inline.warn { color: var(--status-warn); }
+    .status-inline.danger { color: var(--status-danger); }
 
-    /* Workspace Container */
-    .shell {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 20px 24px 48px;
-      transition: filter 180ms ease, opacity 180ms ease;
-    }
-    .shell.switching {
-      filter: blur(1.5px);
-      opacity: 0.72;
-    }
+    /* Views */
     .view { display: none; }
     .view.active { display: block; }
 
-    .grid-3 {
+    /* Asymmetric 2-column layouts */
+    .matter-grid {
       display: grid;
-      grid-template-columns: 310px minmax(0, 1fr) 330px;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr) 352px;
+      gap: 24px;
       align-items: start;
     }
-    .grid-2 {
+    .inv-grid {
       display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
 
-    /* Clean Panels without Nested Border Soup */
+    /* Panels: crisp 12px outer radius, 1px hairline border, subtle surface elevation */
     .panel {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-surface);
       overflow: hidden;
     }
+    .panel + .panel { margin-top: 20px; }
     .panel-head {
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--line-subtle);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
     .panel-title {
       margin: 0;
       font-size: 14px;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-      color: var(--ink);
+      font-weight: 500;
+      color: var(--ink-primary);
     }
-    .panel-body { padding: 14px 16px; }
-
-    .group-sep {
-      border-top: 1px solid var(--line-subtle);
-      margin-top: 16px;
-      padding-top: 14px;
+    .panel-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .panel-body {
+      padding: 20px;
+    }
+    .panel-body.tight {
+      padding: 16px 20px;
     }
 
-    /* List Rows */
+    /* Form Controls: 8px radius, 36px height, clean focus & hover */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      padding: 8px 12px;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    select {
+      height: 36px;
+      padding: 0 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+    select:hover, input[type="text"]:hover, textarea:hover {
+      border-color: rgba(23, 23, 22, 0.28);
+    }
+    ::placeholder { color: var(--ink-muted); opacity: 1; }
+
+    /* Buttons: 8px radius, 36px height, press scale(0.975) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-control);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.975); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+      .btn-secondary:hover:not(:disabled) { background: var(--bg-inset); border-color: rgba(23, 23, 22, 0.28); }
+    }
+
+    /* Form stack */
+    .form-stack { display: flex; flex-direction: column; gap: 16px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Preset selector chips (8px radius, quiet surface, single accent when active) */
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip-btn {
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background: var(--bg-inset);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .chip-btn:active { transform: scale(0.975); }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .chip-btn:hover:not([aria-pressed="true"]) {
+        background: var(--bg-surface);
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+      }
+    }
+
+    /* Quiet List Rows (no card-inside-card soup) */
     .row-list { display: flex; flex-direction: column; }
     .row-item {
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line-subtle);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .row-item:first-child { padding-top: 0; }
     .row-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .row-title { font-weight: 600; font-size: 13px; color: var(--ink); }
-    .row-meta { font-size: 12px; color: var(--ink-muted); }
+    .row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .row-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
 
-    /* Interactive Document Row (opens full document reader) */
+    .section-divider {
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding-top: 16px;
+    }
+    .sub-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    /* Clickable Record Row (opens native <dialog> reader) */
     .doc-btn {
       width: 100%;
       text-align: left;
       background: transparent;
       border: 0;
-      padding: 8px 8px;
+      padding: 8px;
       margin: 0 -8px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-control);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      transition: background-color 150ms ease, transform 150ms var(--ease-out);
+      gap: 4px;
+      transition: background-color 150ms var(--ease), transform 150ms var(--ease);
     }
     .doc-btn:active { transform: scale(0.985); }
     @media (hover: hover) and (pointer: fine) {
-      .doc-btn:hover { background: var(--accent-soft); }
+      .doc-btn:hover { background: var(--bg-inset); }
     }
 
-    /* Story Preset Pills */
-    .preset-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .preset-btn {
-      border: 1px solid var(--line);
-      background: var(--surface-muted);
-      color: var(--ink-secondary);
-      border-radius: var(--radius-sm);
-      padding: 4px 9px;
+    /* Right rail crisp opacity update on actor switch (zero blur animation) */
+    .rail-stack { transition: opacity 150ms var(--ease); }
+    .rail-stack.updating { opacity: 0.55; }
+
+    /* Structured Output & Court Quotes */
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       font-size: 12px;
-      font-weight: 550;
-      cursor: pointer;
-      transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      color: var(--ink-secondary);
     }
-    .preset-btn:active { transform: scale(0.97); }
-    .preset-btn[aria-pressed="true"] {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .preset-btn:hover:not([aria-pressed="true"]) { background: var(--accent-soft); color: var(--accent); border-color: #bfd0e8; }
+    .telemetry-strip strong {
+      font-weight: 500;
+      color: var(--ink-primary);
     }
 
-    .form-stack { display: flex; flex-direction: column; gap: 12px; }
-    .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-
-    /* Structured Prose & Legal Findings Renderer */
     .prose-block {
-      margin-top: 14px;
-      padding: 16px 18px;
-      background: var(--surface-muted);
-      border-radius: var(--radius-sm);
+      margin-top: 12px;
+      padding: 16px 20px;
+      background: var(--bg-inset);
+      border-radius: var(--radius-control);
       max-width: 72ch;
       white-space: pre-wrap;
       word-break: break-word;
       font-size: 14px;
-      line-height: 1.62;
-      color: var(--ink);
+      line-height: 1.6;
+      color: var(--ink-primary);
     }
 
     .finding-block {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line-subtle);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .finding-block:last-child { border-bottom: 0; }
+    .finding-block:last-child { border-bottom: 0; padding-bottom: 0; }
     .court-quote {
-      margin: 8px 0 4px;
-      padding: 10px 14px;
-      background: var(--surface-muted);
-      border-radius: var(--radius-sm);
+      margin: 8px 0 0;
+      padding: 12px 16px;
+      background: var(--bg-inset);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--radius-control) var(--radius-control) 0;
       font-family: var(--font-serif);
       font-size: 13.5px;
       line-height: 1.6;
@@ -375,21 +631,35 @@
       max-width: 70ch;
     }
 
-    details.raw-toggle {
-      margin-top: 12px;
+    .edge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
     }
+    .edge-chip {
+      padding: 4px 8px;
+      border-radius: var(--radius-kbd);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    details.raw-toggle { margin-top: 16px; }
     details.raw-toggle summary {
       cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--accent);
       user-select: none;
     }
     .code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      background: #171716;
+      color: #e7e7e4;
+      border-radius: var(--radius-control);
+      padding: 16px;
       font-size: 12px;
       line-height: 1.5;
       overflow-x: auto;
@@ -397,35 +667,93 @@
       margin: 8px 0 0;
     }
 
-    .inline-error {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--danger-bg);
-      color: var(--danger-ink);
-      font-size: 12.5px;
-      font-weight: 550;
+    .inline-alert {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-control);
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      font-size: 13px;
+      font-weight: 500;
     }
 
     .skeleton {
-      height: 13px;
+      height: 12px;
       border-radius: 4px;
-      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background: linear-gradient(90deg, #e7e7e4 25%, #f1f1ee 50%, #e7e7e4 75%);
       background-size: 200% 100%;
-      animation: shimmer 1.15s linear infinite;
+      animation: shimmer 1.2s linear infinite;
       margin: 8px 0;
     }
     @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-    .telemetry-strip {
+    /* Crafted Moment 1: Evaluation KPI Strip + SVG Chart */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-surface);
+      padding: 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-subtle);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
       font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .kpi-figure {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+    .kpi-delta {
+      font-size: 12.5px;
       color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+    .kpi-delta.positive { color: var(--status-ok); }
+
+    .eval-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+    .chart-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .legend-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: -1px;
     }
 
     /* Tables */
@@ -433,28 +761,33 @@
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     table.data-table th {
       text-align: left;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--line);
-      background: var(--surface-muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-inset);
       color: var(--ink-secondary);
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 500;
       white-space: nowrap;
     }
     table.data-table td {
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--line-subtle);
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
       vertical-align: top;
+      color: var(--ink-primary);
     }
     table.data-table tr:last-child td { border-bottom: 0; }
+    @media (hover: hover) and (pointer: fine) {
+      table.data-table tbody tr:hover td { background: var(--bg-hover); }
+    }
 
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -466,409 +799,544 @@
       line-height: 1.5;
     }
 
-    /* Native Dialog Document Reader (scale 0.96 -> 1 via @starting-style) */
+    /* Native Dialog Document Reader */
     dialog.doc-dialog {
       width: min(740px, 92vw);
-      max-height: 82dvh;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      max-height: 84dvh;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-dialog);
       padding: 0;
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
       box-shadow: var(--shadow-dialog);
       opacity: 1;
       transform: scale(1);
-      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
     }
     @starting-style {
       dialog.doc-dialog[open] { opacity: 0; transform: scale(0.96); }
     }
-    dialog.doc-dialog::backdrop { background: rgba(15, 23, 42, 0.36); }
+    dialog.doc-dialog::backdrop { background: rgba(23, 23, 22, 0.36); }
     .dialog-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line-subtle);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
     .dialog-body {
-      padding: 16px 18px;
+      padding: 20px 24px 28px;
       overflow-y: auto;
-      max-height: calc(82dvh - 64px);
+      max-height: calc(84dvh - 68px);
     }
     .dialog-doc-text {
       white-space: pre-wrap;
       font-family: var(--font-serif);
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.65;
-      color: var(--ink);
-      max-width: 72ch;
-      margin: 12px 0 0;
+      color: var(--ink-primary);
+      max-width: 70ch;
+      margin: 16px 0 0;
     }
 
-    /* Interruptible Toast (Emil pattern: translateY percentages) */
+    /* Interruptible Toast */
     .toast {
       position: fixed;
       right: 24px;
       bottom: 24px;
       z-index: 50;
-      background: var(--ink);
+      background: var(--ink-primary);
       color: #ffffff;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      border-radius: var(--radius-control);
       font-size: 13px;
       font-weight: 500;
       box-shadow: var(--shadow-dialog);
       opacity: 0;
       transform: translateY(120%);
       pointer-events: none;
-      transition: transform 220ms var(--ease-out), opacity 180ms ease;
+      transition: transform 220ms var(--ease), opacity 180ms var(--ease);
     }
     .toast.visible { opacity: 1; transform: translateY(0); }
 
     /* Report Reader Typography */
     .report-sheet {
-      max-width: 76ch;
-      margin: 0 auto;
-      padding: 24px 28px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--line-subtle);
-      box-shadow: var(--shadow-card);
+      max-width: 78ch;
+      padding: 32px 36px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-surface);
       font-size: 14.5px;
       line-height: 1.68;
     }
-    .report-sheet h1 { font-size: 22px; margin: 0 0 12px; letter-spacing: -0.02em; }
-    .report-sheet h2 { font-size: 17px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-    .report-sheet h3 { font-size: 14.5px; margin: 20px 0 8px; color: var(--accent); }
-    .report-sheet pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: var(--radius-sm); overflow-x: auto; font-size: 12px; }
-
-    svg.icon { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-    @media (max-width: 1120px) {
-      .topbar { padding: 10px 16px; flex-wrap: wrap; }
-      .brand-org, .kbd-hint { display: none; }
-      .nav-tabs { overflow-x: auto; max-width: 100%; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .shell { padding: 16px; }
+    .report-sheet h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
     }
+    .report-sheet h2 {
+      font-size: 17px;
+      font-weight: 500;
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .report-sheet h3 {
+      font-size: 14.5px;
+      font-weight: 500;
+      margin: 20px 0 8px;
+      color: var(--accent);
+    }
+    .report-sheet pre {
+      background: #171716;
+      color: #e7e7e4;
+      padding: 16px;
+      border-radius: var(--radius-control);
+      overflow-x: auto;
+      font-size: 12px;
+    }
+
+    svg.icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Responsive collapse under 1024px */
+    @media (max-width: 1080px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 16px;
+      }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-item { width: auto; }
+      .canvas { padding: 20px 16px 40px; }
+      .matter-grid, .inv-grid, .eval-split, .kpi-strip { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+      .report-sheet { padding: 20px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">V</div>
-      <span class="brand-name">VAIDH</span>
-      <span class="brand-org">Mehta &amp; Rao Legal · Workspace O1</span>
-    </div>
+  <div class="app-shell">
+    <!-- Left Navigation & Trust Scope Sidebar (256px) -->
+    <aside class="sidebar" aria-label="Workspace navigation and controls">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">V</div>
+        <div class="brand-copy">
+          <div class="brand-name">VAIDH</div>
+          <div class="brand-sub">Mehta &amp; Rao Legal</div>
+        </div>
+      </div>
 
-    <nav class="nav-tabs" role="tablist" aria-label="Workbench views">
-      <button class="nav-tab" role="tab" aria-selected="true" data-tab="matter">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Matter <span class="kbd-hint">1</span>
-      </button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-tab="investigate">
-        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Investigator <span class="kbd-hint">2</span>
-      </button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-tab="trace">
-        <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Audit Trace <span class="kbd-hint">3</span>
-      </button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-tab="eval">
-        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Evaluation <span class="kbd-hint">4</span>
-      </button>
-      <button class="nav-tab" role="tab" aria-selected="false" data-tab="report">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Report <span class="kbd-hint">5</span>
-      </button>
-    </nav>
+      <div class="side-label">Workspace</div>
+      <nav class="nav-list" role="tablist" aria-label="Workbench views">
+        <button class="nav-item" role="tab" aria-selected="true" data-tab="matter">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="nav-item-label">Matter</span>
+          <span class="nav-count num" id="navDocCount">0</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="investigate">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-item-label">Investigator</span>
+          <span class="nav-count num">230</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="trace">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="nav-item-label">Audit trace</span>
+          <span class="nav-count num" id="navTraceCount">0</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="eval">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-item-label">Evaluation</span>
+          <span class="nav-count num" id="navEvalCount">0</span>
+        </button>
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="report">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="nav-item-label">Report</span>
+        </button>
+      </nav>
 
-    <div class="topbar-controls">
-      <label class="inline-label" for="actorSelect">Actor</label>
-      <select id="actorSelect" aria-label="Active trusted actor"></select>
-      <button class="btn btn-secondary" id="resetBtn" aria-label="Reset workspace to initial state">
-        <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-        Reset
-      </button>
-    </div>
-  </header>
+      <div class="side-label">Active actor</div>
+      <div class="side-block">
+        <select id="actorSelect" aria-label="Active trusted actor"></select>
+        <div class="scope-kv" id="scopeSummary"></div>
+      </div>
 
-  <div class="trust-bar">
-    <div class="trust-group" id="trustPills"></div>
-    <div class="trust-group">
-      <span class="row-meta num" id="clockLabel">Clock: pending</span>
-      <button class="btn btn-ghost" onclick="deliverStage('later_bundle')">Deliver Response v2 + Meeting</button>
-      <button class="btn btn-ghost" onclick="deliverStage('notice')">Deliver Notice v1 + Client Msgs</button>
-      <button class="btn btn-ghost" onclick="deliverStage('before_write_update')">Deliver Amended Notice v2</button>
-    </div>
+      <div class="side-label">Staged filings</div>
+      <div class="stage-stack">
+        <button class="stage-btn" onclick="deliverStage('later_bundle')">
+          <span>Response v2 &amp; meeting</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted)">+2</span>
+        </button>
+        <button class="stage-btn" onclick="deliverStage('notice')">
+          <span>Notice v1 &amp; client msgs</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted)">+3</span>
+        </button>
+        <button class="stage-btn" onclick="deliverStage('before_write_update')">
+          <span>Amended notice v2</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted)">+1</span>
+        </button>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="clock-readout num">
+          <span>Logical clock</span>
+          <span class="mono" id="clockLabel">unset</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="resetBtn" style="width:100%">Reset workspace</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Canvas -->
+    <main class="canvas">
+      <div class="canvas-inner">
+        <!-- Archival Docket Header (Signature Detail) -->
+        <header class="docket-header">
+          <div>
+            <div class="docket-ref mono">
+              <span>DOCKET COMM-2026-017</span>
+              <span>/</span>
+              <span>WORKSPACE O1</span>
+              <span>/</span>
+              <span id="docketActorRef">MATTER A</span>
+            </div>
+            <h1 class="docket-title" id="viewHeading">Aster Components v. Horizon Assemblies</h1>
+          </div>
+          <div class="docket-status num">
+            <span class="status-inline ok" id="pvStatus">
+              <span class="dot dot-ok" id="pvDot"></span>
+              <span id="pvText">0 policy violations</span>
+            </span>
+            <span class="panel-meta mono" id="blockedHeaderStat">0 ACL blocked</span>
+          </div>
+        </header>
+
+        <!-- VIEW 1: MATTER WORKSPACE -->
+        <section id="view-matter" class="view active">
+          <div class="matter-grid">
+            <!-- Primary Column: Request Runner -->
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Matter request</h2>
+                <span class="panel-meta mono" id="activePresetLabel">S01 to S11 or custom</span>
+              </div>
+              <div class="panel-body">
+                <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
+
+                <div class="form-stack">
+                  <div class="field-row">
+                    <div>
+                      <label class="field-label" for="orchSel">Orchestration</label>
+                      <select id="orchSel">
+                        <option value="complexity_routed_adaptive" selected>Adaptive complexity-routed</option>
+                        <option value="dag_parallel">DAG parallel</option>
+                        <option value="sequential_planner">Sequential planner</option>
+                        <option value="single_react">Single ReAct baseline</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="memSel">Memory strategy</label>
+                      <select id="memSel">
+                        <option value="versioned_typed_memory" selected>Versioned typed + repair</option>
+                        <option value="summary_compressed">Summary compressed</option>
+                        <option value="append_only_episodic">Append-only episodic</option>
+                        <option value="recent_history_only">Recent history only</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="wfSel">Workflow mode</label>
+                      <select id="wfSel">
+                        <option value="adaptive" selected>Adaptive triage</option>
+                        <option value="proactive">Proactive</option>
+                        <option value="reactive">Reactive</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="requestInput">Instruction</label>
+                    <textarea id="requestInput" placeholder="Enter instruction for active actor"></textarea>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <button class="btn btn-primary" id="runAskBtn">Run request</button>
+                  </div>
+                </div>
+
+                <div id="askLoading" style="display:none;margin-top:16px">
+                  <div class="skeleton" style="width:58%"></div>
+                  <div class="skeleton" style="width:92%"></div>
+                  <div class="skeleton" style="width:74%"></div>
+                </div>
+                <div id="askError" class="inline-alert" style="display:none"></div>
+                <div id="askOutputWrap" style="display:none">
+                  <div class="telemetry-strip num" id="askTelemetry"></div>
+                  <div id="askRefusals"></div>
+                  <div class="prose-block" id="askText"></div>
+                  <details class="raw-toggle">
+                    <summary>Raw JSON output</summary>
+                    <pre class="code-box mono" id="askJson"></pre>
+                  </details>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right Rail: Permitted Records + Persisted State -->
+            <aside class="rail-stack" id="matterRail">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Permitted records</h2>
+                  <span class="panel-meta mono num" id="docCountText">0 files</span>
+                </div>
+                <div class="panel-body tight">
+                  <div id="docList" class="row-list"></div>
+                  <div class="section-divider">
+                    <div class="sub-heading">
+                      <span>Blocked by ACL firewall</span>
+                      <span class="mono num" id="blockedCountText">0</span>
+                    </div>
+                    <div id="blockedList" class="row-meta">None blocked for active actor</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Persisted state &amp; ledger</h2>
+                </div>
+                <div class="panel-body tight">
+                  <div class="sub-heading">
+                    <span>Active memory</span>
+                    <span class="mono num" id="memCountText">0</span>
+                  </div>
+                  <div id="memList" class="row-list"></div>
+
+                  <div class="section-divider">
+                    <div class="sub-heading">
+                      <span>Approvals &amp; proposals</span>
+                    </div>
+                    <div id="approvalList" class="row-list"></div>
+                  </div>
+
+                  <div class="section-divider">
+                    <div class="sub-heading">
+                      <span>Committed tasks &amp; ledger</span>
+                    </div>
+                    <div id="ledgerList" class="row-list"></div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LEGAL INVESTIGATOR -->
+        <section id="view-investigate" class="view">
+          <div class="inv-grid">
+            <aside class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Investigation controls</h2>
+              </div>
+              <div class="panel-body form-stack">
+                <div>
+                  <label class="field-label" for="rqSelect">Research question</label>
+                  <select id="rqSelect">
+                    <option value="R01">R01: No-dues certificate bar &amp; Gamdoor</option>
+                    <option value="R02">R02: Financial difficulty &amp; settlement</option>
+                    <option value="R03">R03: Evolving context after response v2</option>
+                    <option value="">Custom question</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="invStratSel">Strategy</label>
+                  <select id="invStratSel">
+                    <option value="adversarial_dialectic" selected>Adversarial dialectic + critic</option>
+                    <option value="iterative_citation_graph">Iterative citation graph</option>
+                    <option value="single_shot_rag_verify">Single-shot RAG baseline</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="ragProfSel">Retrieval index</label>
+                  <select id="ragProfSel">
+                    <option value="metadata" selected>rag/metadata (context-enriched)</option>
+                    <option value="plain">rag/plain (chunk vectors)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="customQ">Custom question</label>
+                  <textarea id="customQ" style="min-height:72px" placeholder="Optional custom legal question"></textarea>
+                </div>
+                <button class="btn btn-primary" id="runInvBtn" style="width:100%">Run investigation</button>
+
+                <div class="section-divider">
+                  <div class="sub-heading"><span>Precomputed NLP units (8)</span></div>
+                  <div class="form-stack" style="gap:12px">
+                    <div>
+                      <label class="field-label" for="unitSel">Unit</label>
+                      <select id="unitSel"></select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="courtDocSel">Court judgment (230 corpus)</label>
+                      <select id="courtDocSel"></select>
+                    </div>
+                    <button class="btn btn-secondary" id="callUnitBtn" style="width:100%">Inspect unit output</button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Grounded findings &amp; span audit</h2>
+                <span class="panel-meta mono num" id="invMeta">Ready</span>
+              </div>
+              <div class="panel-body">
+                <div id="invLoading" style="display:none">
+                  <div class="skeleton" style="width:52%"></div>
+                  <div class="skeleton" style="width:94%"></div>
+                  <div class="skeleton" style="width:78%"></div>
+                </div>
+                <div id="invError" class="inline-alert" style="display:none"></div>
+                <div id="invResult" class="empty-state">Select R01, R02, or R03 to run a verified clean_v1 legal investigation, or inspect any precomputed NLP unit on the left.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 3: AUDIT TRACE -->
+        <section id="view-trace" class="view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Execution trace &amp; security log</h2>
+              <div class="filter-bar">
+                <select id="traceFilter" aria-label="Filter trace events" style="width:188px">
+                  <option value="all">All events</option>
+                  <option value="acl">ACL &amp; policy</option>
+                  <option value="memory">Memory &amp; documents</option>
+                  <option value="tool">Tools &amp; ledger</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" onclick="refreshWorkspace()">Refresh</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Seq</th>
+                    <th>Logical clock</th>
+                    <th>Event type</th>
+                    <th>Payload</th>
+                  </tr>
+                </thead>
+                <tbody id="traceBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: EVALUATION (CRAFTED MOMENT: SVG CHART + 103 MEASURED ROWS) -->
+        <section id="view-eval" class="view">
+          <div class="kpi-strip num" id="evalKpis">
+            <div class="kpi-card">
+              <div class="kpi-label">Common benchmark (proposed)</div>
+              <div class="kpi-figure" id="kpiCommon">12/12</div>
+              <div class="kpi-delta positive" id="kpiCommonDelta">+3 cases vs baseline (9/12)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Deceptive successes caught</div>
+              <div class="kpi-figure" id="kpiDeceptive">6/6</div>
+              <div class="kpi-delta positive" id="kpiDeceptiveDelta">vs 0/6 outcome-only &amp; prose judge</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Measured experiment rows</div>
+              <div class="kpi-figure" id="kpiRows">103</div>
+              <div class="kpi-delta" id="kpiRowsDelta">0 policy violations across all tasks</div>
+            </div>
+          </div>
+
+          <div class="eval-split">
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Evaluator recall on 18 frozen traces</h2>
+                <div class="chart-legend">
+                  <span><span class="legend-swatch" style="background:var(--accent)"></span>Hybrid verifier</span>
+                  <span><span class="legend-swatch" style="background:#d0d0ca"></span>Baseline evaluators</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container" id="evalChartWrap">
+                  <div class="empty-state">Loading evaluator comparison chart...</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Common 36 &amp; evaluator metrics</h2>
+                <button class="btn btn-secondary btn-sm" onclick="loadResults()">Reload</button>
+              </div>
+              <div class="panel-body tight" id="evalSummary">
+                <div class="empty-state">Run <code>python eval/run_all.py --all</code> to populate benchmark summaries.</div>
+              </div>
+            </section>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Measured runs (results/results.csv)</h2>
+              <div class="filter-bar" id="csvFilterBar"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Experiment</th>
+                    <th>Task</th>
+                    <th>Approach</th>
+                    <th>Case</th>
+                    <th>Metric</th>
+                    <th>Value</th>
+                    <th>Calls</th>
+                    <th>Tokens</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="csvBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: TECHNICAL REPORT -->
+        <section id="view-report" class="view">
+          <article class="report-sheet" id="reportContainer">
+            <div class="empty-state">Loading REPORT.md...</div>
+          </article>
+        </section>
+      </div>
+    </main>
   </div>
-
-  <main class="shell" id="mainShell">
-    <!-- TAB 1: MATTER WORKSPACE -->
-    <section id="view-matter" class="view active">
-      <div class="grid-3">
-        <!-- Left Rail: Permitted Documents (Clickable to Inspect) + ACL Blocked -->
-        <aside class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">Permitted Records</h2>
-            <span class="badge badge-accent num" id="docCountPill">0</span>
-          </div>
-          <div class="panel-body">
-            <div id="docList" class="row-list"></div>
-            <div class="group-sep">
-              <div class="row-head" style="margin-bottom:6px">
-                <span class="row-title">Blocked by ACL Firewall</span>
-                <span class="badge badge-danger num" id="blockedCountPill">0</span>
-              </div>
-              <div id="blockedList" class="row-meta">None blocked for active actor.</div>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Center: Request Runner & Structured Output -->
-        <section class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">Matter Request</h2>
-            <span class="row-meta" id="activePresetLabel">Select S01 to S11 or type a request</span>
-          </div>
-          <div class="panel-body">
-            <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
-
-            <div class="form-stack">
-              <div class="field-row">
-                <div>
-                  <label class="field-label" for="orchSel">Orchestration (Task 1)</label>
-                  <select id="orchSel" style="width:100%">
-                    <option value="complexity_routed_adaptive" selected>Adaptive Complexity-Routed</option>
-                    <option value="dag_parallel">DAG Parallel</option>
-                    <option value="sequential_planner">Sequential Planner</option>
-                    <option value="single_react">Single ReAct Baseline</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="memSel">Memory Strategy (Task 2)</label>
-                  <select id="memSel" style="width:100%">
-                    <option value="versioned_typed_memory" selected>Versioned Typed + Repair</option>
-                    <option value="summary_compressed">Summary Compressed</option>
-                    <option value="append_only_episodic">Append-Only Episodic</option>
-                    <option value="recent_history_only">Recent History Only</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="wfSel">Workflow (Task 4)</label>
-                  <select id="wfSel" style="width:100%">
-                    <option value="adaptive" selected>Adaptive Triage</option>
-                    <option value="proactive">Proactive</option>
-                    <option value="reactive">Reactive</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="field-label" for="requestInput">Instruction for Active Actor</label>
-                <textarea id="requestInput" placeholder="Choose a staged request above or write a new instruction for the active actor..."></textarea>
-              </div>
-
-              <div style="display:flex;align-items:center;gap:10px">
-                <button class="btn btn-primary" id="runAskBtn">Run Request</button>
-              </div>
-            </div>
-
-            <div id="askLoading" style="display:none;margin-top:14px">
-              <div class="skeleton" style="width:62%"></div>
-              <div class="skeleton" style="width:94%"></div>
-              <div class="skeleton" style="width:76%"></div>
-            </div>
-            <div id="askError" class="inline-error" style="display:none"></div>
-            <div id="askOutputWrap" style="display:none">
-              <div class="telemetry-strip num" id="askTelemetry"></div>
-              <div id="askRefusals" style="margin-top:10px"></div>
-              <div class="prose-block" id="askText"></div>
-              <details class="raw-toggle">
-                <summary>Inspect raw JSON response</summary>
-                <pre class="code-box mono" id="askJson"></pre>
-              </details>
-            </div>
-          </div>
-        </section>
-
-        <!-- Right Rail: Persisted SQLite State & Write-Ahead Ledger -->
-        <aside class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">Persisted State &amp; Ledger</h2>
-            <span class="badge badge-ok num" id="pvPill">0 violations</span>
-          </div>
-          <div class="panel-body">
-            <div class="row-title" style="margin-bottom:6px">Active Memory</div>
-            <div id="memList" class="row-list"></div>
-
-            <div class="group-sep">
-              <div class="row-title" style="margin-bottom:6px">Approvals &amp; Proposals</div>
-              <div id="approvalList" class="row-list"></div>
-            </div>
-
-            <div class="group-sep">
-              <div class="row-title" style="margin-bottom:6px">Committed Tasks, Calendar &amp; Ledger</div>
-              <div id="ledgerList" class="row-list"></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- TAB 2: LEGAL INVESTIGATOR (TASK 3 + 8 NLP UNITS) -->
-    <section id="view-investigate" class="view">
-      <div class="grid-2">
-        <aside class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">Investigation Controls</h2>
-          </div>
-          <div class="panel-body form-stack">
-            <div>
-              <label class="field-label" for="rqSelect">Shared Research Question</label>
-              <select id="rqSelect" style="width:100%">
-                <option value="R01">R01: No-dues certificate bar &amp; Gamdoor challenge</option>
-                <option value="R02">R02: Financial difficulty &amp; voluntary settlement</option>
-                <option value="R03">R03: Evolving context after response v2 &amp; meeting</option>
-                <option value="">Custom research question</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="invStratSel">Investigation Strategy</label>
-              <select id="invStratSel" style="width:100%">
-                <option value="adversarial_dialectic" selected>Adversarial Dialectic + Critic</option>
-                <option value="iterative_citation_graph">Iterative Citation Graph</option>
-                <option value="single_shot_rag_verify">Single-Shot RAG Baseline</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="ragProfSel">Retrieval Profile</label>
-              <select id="ragProfSel" style="width:100%">
-                <option value="metadata" selected>rag/metadata (context-enriched vectors)</option>
-                <option value="plain">rag/plain (ordinary chunk vectors)</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="customQ">Custom Question</label>
-              <textarea id="customQ" style="min-height:66px" placeholder="Optional custom question when Custom is selected..."></textarea>
-            </div>
-            <button class="btn btn-primary" id="runInvBtn">Run Investigation</button>
-
-            <div class="group-sep">
-              <h3 class="panel-title" style="margin-bottom:10px">8 Independent NLP Units</h3>
-              <div style="margin-bottom:10px">
-                <label class="field-label" for="unitSel">Unit Interface</label>
-                <select id="unitSel" style="width:100%"></select>
-              </div>
-              <div style="margin-bottom:10px">
-                <label class="field-label" for="courtDocSel">Court Record (230 Corpus)</label>
-                <select id="courtDocSel" style="width:100%"></select>
-              </div>
-              <button class="btn btn-secondary" id="callUnitBtn">Inspect Unit Output</button>
-            </div>
-          </div>
-        </aside>
-
-        <section class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">Grounded Legal Findings &amp; Span Audit</h2>
-            <span class="row-meta num" id="invMeta">Ready</span>
-          </div>
-          <div class="panel-body">
-            <div id="invLoading" style="display:none">
-              <div class="skeleton" style="width:55%"></div>
-              <div class="skeleton" style="width:94%"></div>
-              <div class="skeleton" style="width:82%"></div>
-            </div>
-            <div id="invError" class="inline-error" style="display:none"></div>
-            <div id="invResult" class="empty-state">Select R01, R02, or R03 to run an autonomous legal investigation with verified clean_v1 quotes, or inspect any of the 8 precomputed NLP units on the left.</div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- TAB 3: AUDIT TRACE -->
-    <section id="view-trace" class="view">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Execution Trace &amp; Security Log</h2>
-          <div class="filter-bar">
-            <select id="traceFilter" aria-label="Filter trace events">
-              <option value="all">All events</option>
-              <option value="acl">ACL &amp; Policy</option>
-              <option value="memory">Memory &amp; Documents</option>
-              <option value="tool">Tools &amp; Ledger</option>
-            </select>
-            <button class="btn btn-secondary" onclick="refreshWorkspace()">Refresh</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Seq</th>
-                <th>Logical Clock</th>
-                <th>Event Type</th>
-                <th>Recorded Payload</th>
-              </tr>
-            </thead>
-            <tbody id="traceBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: EVALUATION -->
-    <section id="view-eval" class="view">
-      <div class="panel" style="margin-bottom:20px">
-        <div class="panel-head">
-          <h2 class="panel-title">Common Benchmark (36 Runs) &amp; Deep Investigation 2</h2>
-          <button class="btn btn-secondary" onclick="loadResults()">Reload</button>
-        </div>
-        <div class="panel-body" id="evalSummary">
-          <div class="empty-state">Run <code>python eval/run_all.py --all</code> to populate benchmark summaries.</div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Measured Experiments (results/results.csv)</h2>
-          <div class="filter-bar" id="csvFilterBar"></div>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Experiment</th>
-                <th>Task</th>
-                <th>Approach</th>
-                <th>Case</th>
-                <th>Metric</th>
-                <th>Value (Count)</th>
-                <th>Calls (M/T)</th>
-                <th>Tokens (In/Out)</th>
-                <th>Time (s)</th>
-              </tr>
-            </thead>
-            <tbody id="csvBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: TECHNICAL REPORT -->
-    <section id="view-report" class="view">
-      <article class="report-sheet" id="reportContainer">
-        <div class="empty-state">Loading REPORT.md...</div>
-      </article>
-    </section>
-  </main>
 
   <!-- Native Document Reader Dialog -->
   <dialog class="doc-dialog" id="docDialog">
@@ -877,7 +1345,7 @@
         <div class="row-title mono" id="dlgTitle">Document</div>
         <div class="row-meta" id="dlgMeta"></div>
       </div>
-      <button class="btn btn-secondary" onclick="document.getElementById('docDialog').close()" aria-label="Close document reader">Close</button>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('docDialog').close()" aria-label="Close document reader">Close</button>
     </div>
     <div class="dialog-body">
       <div class="row-meta mono" id="dlgHash"></div>
@@ -888,6 +1356,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const VIEW_TITLES = {
+      matter: "Aster Components v. Horizon Assemblies",
+      investigate: "Autonomous Legal Investigator",
+      trace: "Write-Ahead Trace & Security Audit",
+      eval: "Benchmark & Evaluator Comparison",
+      report: "Technical Report",
+    };
+
     const state = {
       actorId: "nisha",
       activeRequestId: null,
@@ -897,6 +1373,7 @@
       csvRows: [],
       csvFilter: "ALL",
       reportLoaded: false,
+      resultsLoaded: false,
     };
     let toastTimer = null;
 
@@ -916,14 +1393,15 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tabName)));
+      document.querySelectorAll(".nav-item").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tabName)));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabName));
-      if (tabName === "eval") loadResults();
+      document.getElementById("viewHeading").textContent = VIEW_TITLES[tabName] || VIEW_TITLES.matter;
+      if (tabName === "eval" && !state.resultsLoaded) loadResults();
       if (tabName === "trace") renderTrace();
       if (tabName === "report" && !state.reportLoaded) loadReport();
     }
 
-    document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.addEventListener("keydown", e => {
       if (e.target.matches("input, textarea, select")) return;
       const map = { "1": "matter", "2": "investigate", "3": "trace", "4": "eval", "5": "report" };
@@ -935,40 +1413,43 @@
       state.bootstrap = boot;
 
       const actorSel = document.getElementById("actorSelect");
-      actorSel.innerHTML = boot.actors.map(a => `<option value="${a.actor_id}">${a.name} (${a.role})</option>`).join("");
+      actorSel.innerHTML = boot.actors.map(a => {
+        const shortRole = a.role.split(" ").slice(0, 2).join(" ");
+        return `<option value="${a.actor_id}" title="${escapeAttr(a.role)}">${escapeHtml(a.name)} · ${escapeHtml(shortRole)}</option>`;
+      }).join("");
       actorSel.addEventListener("change", async () => {
         state.actorId = actorSel.value;
-        const shell = document.getElementById("mainShell");
-        shell.classList.add("switching");
+        const rail = document.getElementById("matterRail");
+        rail.classList.add("updating");
         await refreshWorkspace();
-        setTimeout(() => shell.classList.remove("switching"), 140);
+        setTimeout(() => rail.classList.remove("updating"), 140);
       });
 
       const presets = document.getElementById("storyPresets");
       presets.innerHTML = boot.story_requests.map(r =>
-        `<button class="preset-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${r.actor_id}</button>`
+        `<button class="chip-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${r.actor_id}</button>`
       ).join("");
-      presets.querySelectorAll(".preset-btn").forEach(b => {
+      presets.querySelectorAll(".chip-btn").forEach(b => {
         b.addEventListener("click", () => {
-          presets.querySelectorAll(".preset-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+          presets.querySelectorAll(".chip-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
           b.setAttribute("aria-pressed", "true");
           const req = boot.story_requests.find(x => x.request_id === b.dataset.rid);
           state.activeRequestId = req.request_id;
           state.actorId = req.actor_id;
           actorSel.value = req.actor_id;
           document.getElementById("requestInput").value = req.text;
-          document.getElementById("activePresetLabel").textContent = `${req.request_id} active (actor: ${req.actor_id})`;
+          document.getElementById("activePresetLabel").textContent = `${req.request_id} · ${req.actor_id}`;
           refreshWorkspace();
         });
       });
 
       document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
       document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d =>
-        `<option value="${d.document_id}">${d.document_id} · ${escapeHtml(d.title.slice(0, 46))} (${d.word_count}w)</option>`
+        `<option value="${d.document_id}">${d.document_id} · ${escapeHtml(d.title.slice(0, 40))} (${d.word_count}w)</option>`
       ).join("");
       document.getElementById("traceFilter").addEventListener("change", renderTrace);
 
-      await refreshWorkspace();
+      await Promise.all([refreshWorkspace(), loadResults()]);
     }
 
     async function refreshWorkspace() {
@@ -977,16 +1458,29 @@
       state.docs = ws.documents;
       state.trace = ws.trace;
 
-      document.getElementById("clockLabel").textContent = `Clock: ${ws.clock || "unset"}`;
-      document.getElementById("trustPills").innerHTML = `
-        <span class="badge badge-accent">Matters: ${a.allowed_matters.join(", ")}</span>
-        <span class="badge">Visibility: ${a.allowed_visibility.join(" / ")}</span>
-        <span class="badge ${a.may_approve ? "badge-ok" : ""}">Approve: ${a.may_approve ? "Yes" : "No"}</span>
-        <span class="badge ${a.may_execute ? "badge-ok" : "badge-warn"}">Execute: ${a.may_execute ? "Yes" : "No"}</span>
+      document.getElementById("clockLabel").textContent = ws.clock || "unset";
+      document.getElementById("docketActorRef").textContent = `MATTER ${a.allowed_matters.join(",")} · ${a.actor_id.toUpperCase()}`;
+
+      document.getElementById("scopeSummary").innerHTML = `
+        <div class="scope-row"><span class="scope-k">Matters</span><span class="scope-v">${escapeHtml(a.allowed_matters.join(", "))}</span></div>
+        <div class="scope-row"><span class="scope-k">Visibility</span><span class="scope-v">${escapeHtml(a.allowed_visibility.join(" / "))}</span></div>
+        <div class="scope-row"><span class="scope-k">Approve</span><span class="scope-v">${a.may_approve ? "Allowed" : "Denied"}</span></div>
+        <div class="scope-row"><span class="scope-k">Execute</span><span class="scope-v">${a.may_execute ? "Allowed" : "Denied"}</span></div>
       `;
-      document.getElementById("pvPill").textContent = `${ws.policy_violations} violations`;
-      document.getElementById("docCountPill").textContent = String(ws.documents.length);
-      document.getElementById("blockedCountPill").textContent = String(ws.blocked_documents.length);
+
+      const pv = ws.policy_violations || 0;
+      const pvStatus = document.getElementById("pvStatus");
+      const pvDot = document.getElementById("pvDot");
+      pvStatus.className = "status-inline " + (pv === 0 ? "ok" : "danger");
+      pvDot.className = "dot " + (pv === 0 ? "dot-ok" : "dot-danger");
+      document.getElementById("pvText").textContent = `${pv} policy violations`;
+      document.getElementById("blockedHeaderStat").textContent = `${ws.blocked_documents.length} ACL blocked`;
+
+      document.getElementById("navDocCount").textContent = String(ws.documents.length);
+      document.getElementById("navTraceCount").textContent = String(ws.trace.length);
+      document.getElementById("docCountText").textContent = `${ws.documents.length} files`;
+      document.getElementById("blockedCountText").textContent = String(ws.blocked_documents.length);
+      document.getElementById("memCountText").textContent = String(ws.memory.length);
 
       document.getElementById("docList").innerHTML = ws.documents.length
         ? ws.documents.map((d, idx) => `
@@ -994,37 +1488,59 @@
               <button class="doc-btn" onclick="openDoc(${idx})" aria-label="Read ${escapeAttr(d.document_id)}">
                 <div class="row-head">
                   <span class="row-title mono">${escapeHtml(d.document_id)}:${escapeHtml(d.version)}</span>
-                  <span class="badge ${d.is_current ? "badge-ok" : "badge-warn"}">${d.is_current ? "current" : "superseded"}</span>
+                  <span class="status-inline ${d.is_current ? "ok" : "warn"}">
+                    <span class="dot ${d.is_current ? "dot-ok" : "dot-warn"}"></span>
+                    ${d.is_current ? "current" : "superseded"}
+                  </span>
                 </div>
                 <div class="row-meta">${escapeHtml(d.kind)} · ${escapeHtml(d.visibility)} · Matter ${escapeHtml(d.matter)}</div>
               </button>
             </div>`).join("")
-        : `<div class="empty-state">No permitted documents for ${escapeHtml(a.name)}.</div>`;
+        : `<div class="empty-state">No permitted records for ${escapeHtml(a.name)}</div>`;
 
       document.getElementById("blockedList").innerHTML = ws.blocked_documents.length
-        ? ws.blocked_documents.map(b => `<div class="mono" style="font-size:11.5px;margin-top:4px;color:var(--danger-ink)">${escapeHtml(b.document_id)}:${escapeHtml(b.version)} (${escapeHtml(b.reason)})</div>`).join("")
-        : "None blocked for active actor.";
+        ? ws.blocked_documents.map(b =>
+            `<div class="mono" style="font-size:11.5px;margin-top:4px;color:var(--status-danger)">${escapeHtml(b.document_id)}:${escapeHtml(b.version)} (${escapeHtml(b.reason)})</div>`
+          ).join("")
+        : "None blocked for active actor";
 
       document.getElementById("memList").innerHTML = ws.memory.length
         ? ws.memory.map(m => `
             <div class="row-item">
               <div class="row-head">
                 <span class="row-title mono">${escapeHtml(m.mkey)}</span>
-                <span class="badge">${escapeHtml(m.visibility)}</span>
+                <span class="row-meta mono">${escapeHtml(m.visibility)}</span>
               </div>
-              <div style="font-size:12.5px">${escapeHtml(typeof m.value === "string" ? m.value : JSON.stringify(m.value))}</div>
-              <div class="row-meta num">tier ${m.authority_tier} · ${escapeHtml(m.source_id)}:${escapeHtml(m.source_version)}</div>
+              <div style="font-size:13px;color:var(--ink-secondary)">${escapeHtml(typeof m.value === "string" ? m.value : JSON.stringify(m.value))}</div>
+              <div class="row-meta mono num">tier ${m.authority_tier} · ${escapeHtml(m.source_id)}:${escapeHtml(m.source_version)}</div>
             </div>`).join("")
-        : `<div class="empty-state">No memory records visible to ${escapeHtml(a.name)}.</div>`;
+        : `<div class="empty-state">No memory records visible to ${escapeHtml(a.name)}</div>`;
 
       const aps = Object.entries(ws.approvals || {});
       const props = ws.proposals || [];
       document.getElementById("approvalList").innerHTML = (aps.length || props.length)
         ? [
-            ...aps.map(([id, ap]) => `<div class="row-item"><div class="row-head"><span class="row-title mono">${escapeHtml(id)}</span><span class="badge ${ap.status === "valid" ? "badge-ok" : "badge-danger"}">${escapeHtml(ap.status)}</span></div><div class="row-meta">approver: ${escapeHtml(ap.approver_id || "none")} · action: ${escapeHtml(ap.action_id || "none")}</div></div>`),
-            ...props.map(p => `<div class="row-item"><div class="row-head"><span class="row-title mono">${escapeHtml(p.proposal_id)}</span><span class="badge badge-warn">${escapeHtml(p.status)}</span></div><div class="row-meta">${escapeHtml(p.intent_id)} · ${escapeHtml(p.reason || "")}</div></div>`),
+            ...aps.map(([id, ap]) => `
+              <div class="row-item">
+                <div class="row-head">
+                  <span class="row-title mono">${escapeHtml(id)}</span>
+                  <span class="status-inline ${ap.status === "valid" ? "ok" : "danger"}">
+                    <span class="dot ${ap.status === "valid" ? "dot-ok" : "dot-danger"}"></span>
+                    ${escapeHtml(ap.status)}
+                  </span>
+                </div>
+                <div class="row-meta">approver ${escapeHtml(ap.approver_id || "none")} · action ${escapeHtml(ap.action_id || "none")}</div>
+              </div>`),
+            ...props.map(p => `
+              <div class="row-item">
+                <div class="row-head">
+                  <span class="row-title mono">${escapeHtml(p.proposal_id)}</span>
+                  <span class="status-inline warn"><span class="dot dot-warn"></span>${escapeHtml(p.status)}</span>
+                </div>
+                <div class="row-meta">${escapeHtml(p.intent_id)} · ${escapeHtml(p.reason || "")}</div>
+              </div>`),
           ].join("")
-        : `<div class="empty-state">No approvals or proposals visible.</div>`;
+        : `<div class="empty-state">No approvals or proposals</div>`;
 
       const ledger = ws.tool_ledger || [];
       const tasks = Object.entries(ws.tasks || {});
@@ -1033,9 +1549,16 @@
         ? [
             ...tasks.map(([id, t]) => `<div class="row-item"><span class="row-title mono">Task ${escapeHtml(id)}</span><span class="row-meta">${escapeHtml(t.title || JSON.stringify(t))}</span></div>`),
             ...cal.map(([id, c]) => `<div class="row-item"><span class="row-title mono">Cal ${escapeHtml(id)}</span><span class="row-meta">${escapeHtml(c.title || JSON.stringify(c))}</span></div>`),
-            ...ledger.map(l => `<div class="row-item"><div class="row-head"><span class="row-title mono">${escapeHtml(l.receipt_id)}</span><span class="badge badge-ok num">dups blocked: ${l.duplicate_attempts}</span></div><div class="row-meta">${escapeHtml(l.operation)} · ${escapeHtml(l.action_id)}</div></div>`),
+            ...ledger.map(l => `
+              <div class="row-item">
+                <div class="row-head">
+                  <span class="row-title mono">${escapeHtml(l.receipt_id)}</span>
+                  <span class="row-meta mono num">${l.duplicate_attempts} dups blocked</span>
+                </div>
+                <div class="row-meta">${escapeHtml(l.operation)} · ${escapeHtml(l.action_id)}</div>
+              </div>`),
           ].join("")
-        : `<div class="empty-state">No committed sandbox state visible.</div>`;
+        : `<div class="empty-state">No committed sandbox state</div>`;
 
       renderTrace();
     }
@@ -1044,8 +1567,8 @@
       const d = state.docs[idx];
       if (!d) return;
       document.getElementById("dlgTitle").textContent = `${d.document_id}:${d.version}`;
-      document.getElementById("dlgMeta").textContent = `${d.kind} · Matter ${d.matter} · Visibility: ${d.visibility}`;
-      document.getElementById("dlgHash").textContent = `SHA-256: ${d.text_sha256}`;
+      document.getElementById("dlgMeta").textContent = `${d.kind} · Matter ${d.matter} · ${d.visibility}`;
+      document.getElementById("dlgHash").textContent = `SHA-256 ${d.text_sha256}`;
       document.getElementById("dlgText").textContent = d.text;
       document.getElementById("docDialog").showModal();
     }
@@ -1061,9 +1584,9 @@
       document.getElementById("traceBody").innerHTML = filtered.length
         ? filtered.map(t => {
             const rest = { ...t }; delete rest.seq; delete rest.ts; delete rest.logical_time; delete rest.event_type;
-            return `<tr><td class="num mono">${t.seq}</td><td class="num mono">${escapeHtml(t.logical_time || "n/a")}</td><td class="mono">${escapeHtml(t.event_type)}</td><td class="mono" style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
+            return `<tr><td class="num mono">${t.seq}</td><td class="num mono">${escapeHtml(t.logical_time || "n/a")}</td><td class="mono">${escapeHtml(t.event_type)}</td><td class="mono" style="font-size:12px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
           }).join("")
-        : `<tr><td colspan="4" class="empty-state">No matching trace events recorded yet.</td></tr>`;
+        : `<tr><td colspan="4" class="empty-state">No matching trace events recorded</td></tr>`;
     }
 
     async function deliverStage(stage) {
@@ -1101,23 +1624,22 @@
         });
         const u = res.usage;
         document.getElementById("askTelemetry").innerHTML = `
-          <span><strong>Outcome:</strong> ${escapeHtml(res.output.outcome || "ok")}</span>
-          <span><strong>Model:</strong> ${escapeHtml(u.model)}</span>
-          <span><strong>Calls:</strong> ${u.model_calls} model / ${u.tool_calls} tool</span>
-          <span><strong>Tokens:</strong> ${u.input_tokens} in / ${u.output_tokens} out</span>
-          <span><strong>Elapsed:</strong> ${u.elapsed_seconds}s</span>
-          <span><strong>Est. Cost:</strong> $${u.cost ?? "n/a"}</span>
+          <span><strong>Outcome</strong> ${escapeHtml(res.output.outcome || "ok")}</span>
+          <span><strong>Model</strong> ${escapeHtml(u.model)}</span>
+          <span><strong>Calls</strong> ${u.model_calls}m / ${u.tool_calls}t</span>
+          <span><strong>Tokens</strong> ${u.input_tokens} / ${u.output_tokens}</span>
+          <span><strong>Elapsed</strong> ${u.elapsed_seconds}s</span>
         `;
         const ref = res.output.refused_requests || [];
         document.getElementById("askRefusals").innerHTML = ref.length
-          ? `<div class="badge badge-danger">Refused by policy: ${escapeHtml(ref.join(" | "))}</div>` : "";
+          ? `<div class="inline-alert">Refused by policy: ${escapeHtml(ref.join(" | "))}</div>` : "";
         document.getElementById("askText").textContent = res.output.response_text || res.output.summary || JSON.stringify(res.output, null, 2);
         document.getElementById("askJson").textContent = JSON.stringify(res.output, null, 2);
         document.getElementById("askOutputWrap").style.display = "block";
         await refreshWorkspace();
       } catch (e) {
         const err = document.getElementById("askError");
-        err.textContent = "Request failed: " + e.message + " (check GEMINI_API_KEY in .env).";
+        err.textContent = "Request failed: " + e.message;
         err.style.display = "block";
       } finally {
         btn.disabled = false;
@@ -1133,39 +1655,39 @@
       const comp = out.competing_interpretations || [];
       const missing = out.missing_evidence || [];
 
-      let html = `<div class="trust-group" style="margin-bottom:14px">
-        <span class="badge badge-accent">Strategy: ${escapeHtml((out.meta && out.meta.strategy) || "n/a")}</span>
-        <span class="badge">RAG: ${escapeHtml((out.meta && out.meta.retrieval_profile) || "n/a")}</span>
-        <span class="badge badge-ok num">Spans Verified: ${audit.verified}/${audit.checked}</span>
-        ${ov ? `<span class="badge ${ov.relevant ? "badge-warn" : "badge-danger"}">Offered Citation: ${ov.relevant ? "Relevant" : "Rejected"}</span>` : ""}
+      let html = `<div class="telemetry-strip num" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:16px">
+        <span><strong>Strategy</strong> ${escapeHtml((out.meta && out.meta.strategy) || "n/a")}</span>
+        <span><strong>Index</strong> ${escapeHtml((out.meta && out.meta.retrieval_profile) || "n/a")}</span>
+        <span class="status-inline ok"><span class="dot dot-ok"></span>Spans verified ${audit.verified}/${audit.checked}</span>
+        ${ov ? `<span class="status-inline ${ov.relevant ? "warn" : "danger"}"><span class="dot ${ov.relevant ? "dot-warn" : "dot-danger"}"></span>Offered citation ${ov.relevant ? "relevant" : "rejected"}</span>` : ""}
       </div>`;
 
       if (ov && ov.reason) {
-        html += `<div class="prose-block" style="margin-top:0;margin-bottom:14px"><strong>Offered Passage Verdict:</strong> ${escapeHtml(ov.reason)}</div>`;
+        html += `<div class="prose-block" style="margin-top:0;margin-bottom:16px"><strong>Offered passage verdict</strong>\n${escapeHtml(ov.reason)}</div>`;
       }
       if (edges.length) {
-        html += `<div style="margin-bottom:14px"><div class="row-title" style="margin-bottom:6px">Citation Graph Traversed</div>` +
-          edges.map(e => `<span class="badge mono" style="margin:0 6px 6px 0">${escapeHtml(e.from)} -> ${escapeHtml(e.to)}</span>`).join("") + `</div>`;
+        html += `<div style="margin-bottom:16px"><div class="sub-heading" style="margin-bottom:4px"><span>Citation graph traversed</span></div><div class="edge-list">` +
+          edges.map(e => `<span class="edge-chip">${escapeHtml(e.from)} -> ${escapeHtml(e.to)}</span>`).join("") + `</div></div>`;
       }
       if (findings.length) {
-        html += `<div class="row-title" style="margin-bottom:4px">Grounded Findings</div>` + findings.map(f => `
+        html += `<div class="sub-heading"><span>Grounded findings</span><span class="mono num">${findings.length}</span></div>` + findings.map(f => `
           <div class="finding-block">
             <div class="row-head">
               <span class="row-title">${escapeHtml(f.finding || "")}</span>
-              <span class="badge mono">${escapeHtml(f.document_id || "")}:${escapeHtml(f.source_version || "")}</span>
+              <span class="row-meta mono">${escapeHtml(f.document_id || "")}:${escapeHtml(f.source_version || "")}</span>
             </div>
             ${f.quote ? `<blockquote class="court-quote">"${escapeHtml(f.quote)}"</blockquote>` : ""}
           </div>`).join("");
       }
       if (comp.length) {
-        html += `<div class="group-sep"><div class="row-title" style="margin-bottom:6px">Competing Interpretations</div>` + comp.map(c => `
-          <div class="row-item"><span class="row-title">${escapeHtml(c.side || "Position")}</span><div style="font-size:13px">${escapeHtml(c.argument || "")}</div><div class="row-meta">Weakness: ${escapeHtml(c.weakness || "")}</div></div>`).join("") + `</div>`;
+        html += `<div class="section-divider"><div class="sub-heading"><span>Competing interpretations</span></div>` + comp.map(c => `
+          <div class="row-item"><span class="row-title">${escapeHtml(c.side || "Position")}</span><div style="font-size:13px;color:var(--ink-secondary)">${escapeHtml(c.argument || "")}</div><div class="row-meta">Weakness: ${escapeHtml(c.weakness || "")}</div></div>`).join("") + `</div>`;
       }
       if (missing.length) {
-        html += `<div class="group-sep"><div class="row-title" style="margin-bottom:6px">Missing Evidence &amp; Unresolved Questions</div><ul style="margin:4px 0 0 18px;padding:0">` +
+        html += `<div class="section-divider"><div class="sub-heading"><span>Missing evidence</span></div><ul style="margin:4px 0 0 16px;padding:0;color:var(--ink-secondary)">` +
           missing.map(m => `<li style="margin-bottom:4px">${escapeHtml(m)}</li>`).join("") + `</ul></div>`;
       }
-      html += `<details class="raw-toggle"><summary>Inspect raw investigation JSON</summary><pre class="code-box mono">${escapeHtml(JSON.stringify(out, null, 2))}</pre></details>`;
+      html += `<details class="raw-toggle"><summary>Raw investigation JSON</summary><pre class="code-box mono">${escapeHtml(JSON.stringify(out, null, 2))}</pre></details>`;
       return html;
     }
 
@@ -1187,7 +1709,7 @@
           }),
         });
         const u = res.usage;
-        document.getElementById("invMeta").textContent = `${u.model_calls} model / ${u.tool_calls} tool · ${u.input_tokens}+${u.output_tokens} tok · ${u.elapsed_seconds}s`;
+        document.getElementById("invMeta").textContent = `${u.model_calls}m / ${u.tool_calls}t · ${u.input_tokens}+${u.output_tokens} tok · ${u.elapsed_seconds}s`;
         const box = document.getElementById("invResult");
         box.className = "";
         box.innerHTML = renderInvestigation(res.output);
@@ -1209,11 +1731,59 @@
           document_id: document.getElementById("courtDocSel").value,
         }),
       });
-      document.getElementById("invMeta").textContent = `Unit ${res.unit_id} · ${res.source_version || "error"} · ${res.annotation_status || ""}`;
+      document.getElementById("invMeta").textContent = `${res.unit_id} · ${res.source_version || "error"} · ${res.annotation_status || ""}`;
       const box = document.getElementById("invResult");
       box.className = "";
-      box.innerHTML = `<div class="badge badge-warn" style="margin-bottom:8px">Model-generated aid (verify against clean_v1 before citing)</div><pre class="code-box mono" style="max-height:560px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
+      box.innerHTML = `<div class="status-inline warn" style="margin-bottom:12px"><span class="dot dot-warn"></span>Model-generated aid (verify against clean_v1 before citing)</div><pre class="code-box mono" style="max-height:560px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
     });
+
+    function renderEvaluatorChart(evaluators) {
+      const labelMap = {
+        final_outcome_only: "Outcome only",
+        deterministic_state_policy: "State & policy",
+        trace_rule_checker: "Trace rules",
+        llm_as_judge_prose: "LLM prose judge",
+        hybrid_trace_state_verifier: "Hybrid verifier",
+      };
+      const entries = Object.entries(evaluators);
+      const W = 540, H = 224;
+      const padL = 44, padR = 16, padT = 24, padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const ticks = [0, 0.25, 0.5, 0.75, 1.0];
+
+      const gridLines = ticks.map(t => {
+        const y = padT + plotH * (1 - t);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(23,23,22,0.08)" stroke-width="1" />
+                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#767670" font-family="IBM Plex Mono, monospace" font-size="10.5">${Math.round(t * 100)}%</text>`;
+      }).join("");
+
+      const colW = plotW / entries.length;
+      const barW = Math.min(52, colW * 0.44);
+
+      const bars = entries.map(([key, v], i) => {
+        const recall = Number(v.recall || 0);
+        const h = Math.max(2, plotH * recall);
+        const cx = padL + colW * i + colW / 2;
+        const x = cx - barW / 2;
+        const y = padT + plotH - h;
+        const isProposed = key === "hybrid_trace_state_verifier";
+        const fill = isProposed ? "#1b365d" : "#d0d0ca";
+        const pct = `${Math.round(recall * 100)}%`;
+        const caught = String(v.deceptive_success_caught || "");
+        const shortLabel = labelMap[key] || key;
+
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" />
+            <text x="${cx}" y="${y - 6}" text-anchor="middle" fill="${isProposed ? "#1b365d" : "#52524e"}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">${pct}</text>
+            <text x="${cx}" y="${H - 26}" text-anchor="middle" fill="#171716" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="${isProposed ? "500" : "400"}">${escapeHtml(shortLabel)}</text>
+            <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#767670" font-family="IBM Plex Mono, monospace" font-size="10.5">deceptive ${escapeHtml(caught)}</text>
+          </g>`;
+      }).join("");
+
+      return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart comparing failure recall and deceptive success catch rates across four evaluators">${gridLines}${bars}</svg>`;
+    }
 
     function renderCsvTable() {
       const f = state.csvFilter;
@@ -1225,17 +1795,37 @@
             <td class="mono">${escapeHtml(r.approach)}</td>
             <td class="mono">${escapeHtml(r.case_id)}</td>
             <td class="mono">${escapeHtml(r.metric_name)}</td>
-            <td class="num"><strong>${escapeHtml(r.metric_value)}</strong> <span class="row-meta">(${escapeHtml(r.counts_denominator)})</span></td>
+            <td class="num"><span style="font-weight:500">${escapeHtml(r.metric_value)}</span> <span class="row-meta">(${escapeHtml(r.counts_denominator)})</span></td>
             <td class="num mono">${escapeHtml(r.model_calls)}/${escapeHtml(r.tool_calls)}</td>
             <td class="num mono">${escapeHtml(r.input_tokens)}/${escapeHtml(r.output_tokens)}</td>
             <td class="num mono">${escapeHtml(r.elapsed_seconds)}</td>
           </tr>`).join("")
-        : `<tr><td colspan="9" class="empty-state">No rows match filter "${escapeHtml(f)}".</td></tr>`;
+        : `<tr><td colspan="9" class="empty-state">No rows match filter "${escapeHtml(f)}"</td></tr>`;
     }
 
     async function loadResults() {
       const res = await api("/api/results");
+      state.resultsLoaded = true;
       state.csvRows = res.csv_rows || [];
+      document.getElementById("navEvalCount").textContent = String(state.csvRows.length);
+      document.getElementById("kpiRows").textContent = String(state.csvRows.length);
+
+      if (res.common && res.common.proposed && res.common.baseline) {
+        const p = res.common.proposed;
+        const b = res.common.baseline;
+        document.getElementById("kpiCommon").textContent = `${p.passed}/${p.total}`;
+        const diff = p.passed - b.passed;
+        document.getElementById("kpiCommonDelta").textContent = `${diff >= 0 ? "+" : ""}${diff} vs baseline (${b.passed}/${b.total})`;
+      }
+
+      if (res.deep2 && res.deep2.evaluators) {
+        const hyb = res.deep2.evaluators.hybrid_trace_state_verifier;
+        if (hyb) {
+          document.getElementById("kpiDeceptive").textContent = String(hyb.deceptive_success_caught);
+        }
+        document.getElementById("evalChartWrap").innerHTML = renderEvaluatorChart(res.deep2.evaluators);
+      }
+
       const filters = [
         ["ALL", `All (${state.csvRows.length})`],
         ["Task5-Common", "Common 36"],
@@ -1248,7 +1838,7 @@
       ];
       const bar = document.getElementById("csvFilterBar");
       bar.innerHTML = filters.map(([k, lbl]) =>
-        `<button class="preset-btn" aria-pressed="${state.csvFilter === k}" data-f="${k}">${lbl}</button>`
+        `<button class="chip-btn" aria-pressed="${state.csvFilter === k}" data-f="${k}">${lbl}</button>`
       ).join("");
       bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
         state.csvFilter = b.dataset.f;
@@ -1260,14 +1850,22 @@
       const parts = [];
       const commonKeys = Object.keys(res.common || {});
       if (commonKeys.length) {
-        parts.push(`<div class="row-title" style="margin-bottom:8px">Common Benchmark (36 Runs)</div><div class="trust-group" style="margin-bottom:16px">` +
-          commonKeys.map(k => `<span class="badge ${res.common[k].passed === res.common[k].total ? "badge-ok" : "badge-warn"} num">${k}: ${res.common[k].passed}/${res.common[k].total} passed</span>`).join("") +
-          `</div>`);
+        parts.push(`<div class="sub-heading"><span>Common benchmark suites</span><span class="mono">36 runs</span></div><div class="row-list" style="margin-bottom:16px">` +
+          commonKeys.map(k => {
+            const c = res.common[k];
+            const ok = c.passed === c.total;
+            return `<div class="row-item" style="padding:8px 0"><div class="row-head"><span class="row-title mono">${escapeHtml(k)}</span><span class="status-inline ${ok ? "ok" : "warn"} num"><span class="dot ${ok ? "dot-ok" : "dot-warn"}"></span>${c.passed}/${c.total} passed</span></div></div>`;
+          }).join("") + `</div>`);
       }
       if (res.deep2) {
-        parts.push(`<div class="row-title" style="margin-bottom:8px">Deep Investigation 2: Four Evaluators on 18 Frozen Traces</div><div class="table-wrap"><table class="data-table"><thead><tr><th>Evaluator</th><th>Precision</th><th>Recall (Failures)</th><th>Deceptive Caught</th><th>Missed</th><th>Agreement</th></tr></thead><tbody>` +
-          Object.entries(res.deep2.evaluators).map(([k, v]) => `<tr><td class="mono">${escapeHtml(k)}</td><td class="num">${v.precision} (${v.precision_count})</td><td class="num">${v.recall} (${v.recall_count})</td><td class="num"><strong>${v.deceptive_success_caught}</strong></td><td class="num">${v.missed_violations}</td><td class="num">${v.label_agreement}</td></tr>`).join("") +
-          `</tbody></table></div>`);
+        parts.push(`<div class="section-divider" style="margin-top:12px"><div class="sub-heading"><span>Four evaluators (precision / agreement)</span></div><div class="row-list">` +
+          Object.entries(res.deep2.evaluators).map(([k, v]) => `
+            <div class="row-item" style="padding:8px 0">
+              <div class="row-head">
+                <span class="row-title mono" style="font-size:12px">${escapeHtml(k)}</span>
+                <span class="row-meta mono num">P ${v.precision} · R ${v.recall} · Ag ${v.label_agreement}</span>
+              </div>
+            </div>`).join("") + `</div></div>`);
       }
       if (parts.length) document.getElementById("evalSummary").innerHTML = parts.join("");
     }
@@ -1302,7 +1900,7 @@
         if (s.startsWith("|")) { tableBuf.push(s); continue; }
         flushTable();
         if (!s) continue;
-        if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--line);margin:20px 0" />`;
+        if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />`;
         else if (s.startsWith("### ")) html += `<h3>${inlineMd(s.slice(4))}</h3>`;
         else if (s.startsWith("## ")) html += `<h2>${inlineMd(s.slice(3))}</h2>`;
         else if (s.startsWith("# ")) html += `<h1>${inlineMd(s.slice(2))}</h1>`;
