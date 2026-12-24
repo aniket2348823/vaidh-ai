@@ -241,6 +241,14 @@ def get_report() -> dict[str, str]:
     return {"markdown": p.read_text(encoding="utf-8") if p.exists() else "REPORT.md not found."}
 
 
+@app.get("/api/report.pdf")
+def get_report_pdf() -> FileResponse:
+    p = PROJECT_ROOT / "VAIDH_Technical_Report.pdf"
+    if not p.exists():
+        raise HTTPException(404, "VAIDH_Technical_Report.pdf not found.")
+    return FileResponse(p, media_type="application/pdf", filename="VAIDH_Technical_Report.pdf")
+
+
 @app.get("/api/results")
 def get_results() -> dict[str, Any]:
     out: dict[str, Any] = {"csv_rows": [], "common": {}, "deep2": None}

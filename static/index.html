@@ -1600,6 +1600,9 @@
             <nav class="report-toc" aria-label="Report sections">
               <div class="toc-title">On this page</div>
               <div class="toc-list" id="reportToc"></div>
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+                <a class="btn btn-secondary btn-sm" href="/api/report.pdf" download="VAIDH_Technical_Report.pdf" style="width:100%;text-decoration:none">Download PDF report</a>
+              </div>
             </nav>
           </div>
         </section>
@@ -2278,6 +2281,12 @@
         state.csvRows = res.csv_rows || [];
         document.getElementById("navEvalCount").textContent = String(state.csvRows.length);
         document.getElementById("kpiRows").textContent = String(state.csvRows.length);
+        const totCalls = state.csvRows.reduce((s, r) => s + (parseInt(r.model_calls, 10) || 0), 0);
+        const totIn = state.csvRows.reduce((s, r) => s + (parseInt(r.input_tokens, 10) || 0), 0);
+        const totOut = state.csvRows.reduce((s, r) => s + (parseInt(r.output_tokens, 10) || 0), 0);
+        const totCost = state.csvRows.reduce((s, r) => s + (parseFloat(r.cost) || 0), 0);
+        document.getElementById("kpiRowsDelta").textContent =
+          `${totCalls} calls · ${totIn.toLocaleString()} in / ${totOut.toLocaleString()} out · $${totCost.toFixed(5)} ref`;
 
         if (res.common && res.common.proposed && res.common.baseline) {
           const p = res.common.proposed;
