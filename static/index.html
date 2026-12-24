@@ -3,39 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VAIDH · Legal Matter Agent Workbench</title>
+  <title>VAIDH · Legal Matter Workbench</title>
   <style>
     :root {
+      /* Locked Trust & Authority Legal Workbench Palette (single accent: Chambers Navy) */
       --bg: #f6f7f9;
+      --chrome: #eef1f5;
       --surface: #ffffff;
-      --surface-subtle: #f1f4f8;
+      --surface-muted: #f8f9fb;
       --ink: #0f172a;
-      --ink-secondary: #475569;
+      --ink-secondary: #334155;
       --ink-muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-soft: #f0fdfa;
-      --accent-tint: #ccfbf1;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
+      --line: #dde3ec;
+      --line-subtle: #e9edf3;
+      --accent: #1b365d;
+      --accent-hover: #132847;
+      --accent-soft: #eef3fa;
+      --accent-ring: rgba(27, 54, 93, 0.22);
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-ink: #991b1b;
+      --radius-sm: 6px;
       --radius: 8px;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+      --shadow-dialog: 0 18px 40px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    ::selection { background: var(--accent-tint); color: #134e4a; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::selection { background: #d6e4f7; color: var(--accent); }
 
     body {
       margin: 0;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
@@ -48,12 +54,12 @@
     .mono, code, pre { font-family: var(--font-mono); }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Top Bar: single line, 60px cap */
+    /* Single-line Operate Header (<= 60px desktop) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 60px;
+      min-height: 58px;
       background: var(--surface);
       border-bottom: 1px solid var(--line);
       padding: 0 24px;
@@ -62,6 +68,7 @@
       justify-content: space-between;
       gap: 16px;
     }
+
     .brand {
       display: flex;
       align-items: center;
@@ -71,7 +78,7 @@
     .brand-mark {
       width: 28px;
       height: 28px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       background: var(--accent);
       color: #ffffff;
       display: grid;
@@ -80,14 +87,15 @@
       font-size: 13px;
       letter-spacing: -0.02em;
     }
-    .brand-name { font-weight: 650; font-size: 15px; letter-spacing: -0.02em; }
-    .brand-org { color: var(--ink-muted); font-size: 13px; }
+    .brand-name { font-weight: 650; font-size: 15px; letter-spacing: -0.015em; color: var(--ink); }
+    .brand-org { color: var(--ink-muted); font-size: 12.5px; }
 
+    /* High-frequency navigation: zero transition latency */
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: var(--surface-subtle);
+      gap: 2px;
+      background: var(--chrome);
       padding: 3px;
       border-radius: var(--radius);
     }
@@ -96,7 +104,7 @@
       background: transparent;
       color: var(--ink-secondary);
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 550;
       cursor: pointer;
@@ -104,16 +112,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      /* Instant switch — zero animation on high-frequency navigation */
     }
     .nav-tab[aria-selected="true"] {
       background: var(--surface);
-      color: var(--ink);
+      color: var(--accent);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
-    .nav-tab:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .kbd-hint {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0 4px;
+      line-height: 1.4;
     }
 
     .topbar-controls {
@@ -123,10 +135,22 @@
       white-space: nowrap;
     }
 
+    :is(button, select, input, textarea, summary, a):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
     label.inline-label {
       font-size: 12px;
+      font-weight: 600;
       color: var(--ink-secondary);
-      font-weight: 550;
     }
 
     select, input[type="text"], textarea {
@@ -135,12 +159,15 @@
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 6px 10px;
-      transition: border-color 150ms ease;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
     select:hover, input[type="text"]:hover, textarea:hover { border-color: #94a3b8; }
+    textarea { width: 100%; min-height: 84px; resize: vertical; line-height: 1.5; }
+    ::placeholder { color: #64748b; opacity: 1; }
 
+    /* Unified Button System (Emil press physics: scale 0.97 at 150ms ease-out) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -148,39 +175,40 @@
       gap: 6px;
       height: 34px;
       padding: 0 13px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 550;
       white-space: nowrap;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
     .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #ffffff; }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
-    .btn-subtle { background: var(--surface-subtle); color: var(--ink-secondary); }
+    .btn-ghost { background: transparent; color: var(--ink-secondary); border-color: var(--line); height: 28px; padding: 0 10px; font-size: 12px; }
     @media (hover: hover) and (pointer: fine) {
       .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-      .btn-secondary:hover:not(:disabled) { background: var(--surface-subtle); border-color: #cbd5e1; }
-      .btn-subtle:hover:not(:disabled) { color: var(--ink); background: #e2e8f0; }
+      .btn-secondary:hover:not(:disabled) { background: var(--surface-muted); border-color: #b8c4d4; }
+      .btn-ghost:hover:not(:disabled) { background: var(--surface); color: var(--ink); border-color: #94a3b8; }
     }
 
-    /* Actor Trust Strip */
+    /* Secondary Chrome Bar: Trust Scope & Stage Controls */
     .trust-bar {
-      background: var(--surface);
+      background: var(--chrome);
       border-bottom: 1px solid var(--line);
       padding: 8px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       font-size: 12.5px;
     }
-    .trust-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .pill {
+    .trust-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -188,157 +216,220 @@
       border-radius: 99px;
       font-size: 11.5px;
       font-weight: 600;
-      background: var(--surface-subtle);
+      background: var(--surface);
       color: var(--ink-secondary);
+      border: 1px solid var(--line);
     }
-    .pill-ok { background: var(--accent-soft); color: var(--accent); }
-    .pill-warn { background: var(--warn-soft); color: var(--warn); }
-    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: #cbd9ee; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #fde68a; }
+    .badge-danger { background: var(--danger-bg); color: var(--danger-ink); border-color: #fecaca; }
 
-    /* Main Shell */
+    /* Workspace Container */
     .shell {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 24px 40px;
+      padding: 20px 24px 48px;
+      transition: filter 180ms ease, opacity 180ms ease;
+    }
+    .shell.switching {
+      filter: blur(1.5px);
+      opacity: 0.72;
     }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* 3-column Operate Workspace */
     .grid-3 {
       display: grid;
-      grid-template-columns: 300px minmax(0, 1fr) 330px;
+      grid-template-columns: 310px minmax(0, 1fr) 330px;
       gap: 20px;
       align-items: start;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: 360px minmax(0, 1fr);
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 1120px) {
-      .topbar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
-      .brand-org { display: none; }
-      .nav-tabs { overflow-x: auto; max-width: 100%; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-    }
 
+    /* Clean Panels without Nested Border Soup */
     .panel {
       background: var(--surface);
       border-radius: var(--radius);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line-subtle);
       overflow: hidden;
     }
     .panel-head {
       padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .panel-title {
       margin: 0;
       font-size: 14px;
       font-weight: 650;
       letter-spacing: -0.01em;
+      color: var(--ink);
     }
     .panel-body { padding: 14px 16px; }
 
-    .section-divider {
-      border-top: 1px solid var(--line);
-      margin: 14px 0;
+    .group-sep {
+      border-top: 1px solid var(--line-subtle);
+      margin-top: 16px;
       padding-top: 14px;
     }
 
-    /* Clean List Rows without nested card soup */
+    /* List Rows */
     .row-list { display: flex; flex-direction: column; }
     .row-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-subtle);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
-    .row-item:last-child { border-bottom: 0; padding-bottom: 0; }
     .row-item:first-child { padding-top: 0; }
+    .row-item:last-child { border-bottom: 0; padding-bottom: 0; }
     .row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .row-title { font-weight: 600; font-size: 13px; color: var(--ink); }
     .row-meta { font-size: 12px; color: var(--ink-muted); }
 
-    /* Presets & Action Controls */
-    .preset-grid {
+    /* Interactive Document Row (opens full document reader) */
+    .doc-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 8px 8px;
+      margin: 0 -8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 3px;
+      transition: background-color 150ms ease, transform 150ms var(--ease-out);
     }
+    .doc-btn:active { transform: scale(0.985); }
+    @media (hover: hover) and (pointer: fine) {
+      .doc-btn:hover { background: var(--accent-soft); }
+    }
+
+    /* Story Preset Pills */
+    .preset-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .preset-btn {
       border: 1px solid var(--line);
-      background: var(--surface-subtle);
+      background: var(--surface-muted);
       color: var(--ink-secondary);
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       padding: 4px 9px;
       font-size: 12px;
       font-weight: 550;
       cursor: pointer;
-      transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
     .preset-btn:active { transform: scale(0.97); }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
     @media (hover: hover) and (pointer: fine) {
-      .preset-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-tint); }
+      .preset-btn:hover:not([aria-pressed="true"]) { background: var(--accent-soft); color: var(--accent); border-color: #bfd0e8; }
     }
 
-    .form-stack { display: flex; flex-direction: column; gap: 10px; }
-    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
     .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    textarea { width: 100%; min-height: 86px; resize: vertical; line-height: 1.5; }
 
-    /* Output surface */
-    .output-box {
+    /* Structured Prose & Legal Findings Renderer */
+    .prose-block {
       margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--surface-subtle);
-      border-radius: 6px;
-      max-width: 75ch;
+      padding: 16px 18px;
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      max-width: 72ch;
       white-space: pre-wrap;
       word-break: break-word;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .finding-block {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+    .finding-block:last-child { border-bottom: 0; }
+    .court-quote {
+      margin: 8px 0 4px;
+      padding: 10px 14px;
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-serif);
       font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 70ch;
+    }
+
+    details.raw-toggle {
+      margin-top: 12px;
+    }
+    details.raw-toggle summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
     }
     .code-box {
       background: #0f172a;
       color: #e2e8f0;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
       font-size: 12px;
       line-height: 1.5;
       overflow-x: auto;
-      max-height: 420px;
-      margin: 10px 0 0;
+      max-height: 440px;
+      margin: 8px 0 0;
     }
 
     .inline-error {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 6px;
-      background: var(--danger-soft);
-      color: var(--danger);
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      color: var(--danger-ink);
       font-size: 12.5px;
       font-weight: 550;
     }
 
     .skeleton {
-      height: 14px;
+      height: 13px;
       border-radius: 4px;
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
       background-size: 200% 100%;
-      animation: shimmer 1.2s linear infinite;
+      animation: shimmer 1.15s linear infinite;
       margin: 8px 0;
     }
     @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
     table.data-table {
       width: 100%;
       border-collapse: collapse;
@@ -346,37 +437,122 @@
     }
     table.data-table th {
       text-align: left;
-      padding: 8px 10px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--line);
+      background: var(--surface-muted);
       color: var(--ink-secondary);
       font-weight: 600;
       white-space: nowrap;
     }
     table.data-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line-subtle);
       vertical-align: top;
     }
     table.data-table tr:last-child td { border-bottom: 0; }
 
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
     .empty-state {
-      padding: 20px 12px;
+      padding: 24px 16px;
       color: var(--ink-muted);
       font-size: 13px;
       text-align: center;
+      line-height: 1.5;
     }
 
-    .telemetry-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--ink-secondary);
+    /* Native Dialog Document Reader (scale 0.96 -> 1 via @starting-style) */
+    dialog.doc-dialog {
+      width: min(740px, 92vw);
+      max-height: 82dvh;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-dialog);
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
+    @starting-style {
+      dialog.doc-dialog[open] { opacity: 0; transform: scale(0.96); }
+    }
+    dialog.doc-dialog::backdrop { background: rgba(15, 23, 42, 0.36); }
+    .dialog-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dialog-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      max-height: calc(82dvh - 64px);
+    }
+    .dialog-doc-text {
+      white-space: pre-wrap;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 72ch;
+      margin: 12px 0 0;
+    }
+
+    /* Interruptible Toast (Emil pattern: translateY percentages) */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 50;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-dialog);
+      opacity: 0;
+      transform: translateY(120%);
+      pointer-events: none;
+      transition: transform 220ms var(--ease-out), opacity 180ms ease;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    /* Report Reader Typography */
+    .report-sheet {
+      max-width: 76ch;
+      margin: 0 auto;
+      padding: 24px 28px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--line-subtle);
+      box-shadow: var(--shadow-card);
+      font-size: 14.5px;
+      line-height: 1.68;
+    }
+    .report-sheet h1 { font-size: 22px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .report-sheet h2 { font-size: 17px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .report-sheet h3 { font-size: 14.5px; margin: 20px 0 8px; color: var(--accent); }
+    .report-sheet pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: var(--radius-sm); overflow-x: auto; font-size: 12px; }
 
     svg.icon { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
+    @media (max-width: 1120px) {
+      .topbar { padding: 10px 16px; flex-wrap: wrap; }
+      .brand-org, .kbd-hint { display: none; }
+      .nav-tabs { overflow-x: auto; max-width: 100%; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .shell { padding: 16px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
@@ -386,103 +562,107 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">V</div>
-      <span class="brand-name">VAIDH Workbench</span>
-      <span class="brand-org">Mehta &amp; Rao Legal · O1</span>
+      <span class="brand-name">VAIDH</span>
+      <span class="brand-org">Mehta &amp; Rao Legal · Workspace O1</span>
     </div>
 
-    <nav class="nav-tabs" role="tablist" aria-label="Workspace sections">
+    <nav class="nav-tabs" role="tablist" aria-label="Workbench views">
       <button class="nav-tab" role="tab" aria-selected="true" data-tab="matter">
         <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Matter Workspace
+        Matter <span class="kbd-hint">1</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="investigate">
         <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Legal Investigator
+        Investigator <span class="kbd-hint">2</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="trace">
         <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Trace &amp; Ledger
+        Audit Trace <span class="kbd-hint">3</span>
       </button>
       <button class="nav-tab" role="tab" aria-selected="false" data-tab="eval">
         <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Evaluation
+        Evaluation <span class="kbd-hint">4</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="report">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Report <span class="kbd-hint">5</span>
       </button>
     </nav>
 
     <div class="topbar-controls">
-      <label class="inline-label" for="actorSelect">Trusted Actor</label>
+      <label class="inline-label" for="actorSelect">Actor</label>
       <select id="actorSelect" aria-label="Active trusted actor"></select>
-      <button class="btn btn-secondary" id="resetBtn" title="Clean reset to initial_workspace.json">
+      <button class="btn btn-secondary" id="resetBtn" aria-label="Reset workspace to initial state">
         <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-        Reset State
+        Reset
       </button>
     </div>
   </header>
 
-  <div class="trust-bar" id="trustBar">
+  <div class="trust-bar">
     <div class="trust-group" id="trustPills"></div>
     <div class="trust-group">
-      <span class="row-meta num" id="clockLabel">Clock: —</span>
-      <button class="btn btn-subtle" style="height:26px;font-size:12px" onclick="deliverStage('later_bundle')">+ Deliver v2 + Meeting</button>
-      <button class="btn btn-subtle" style="height:26px;font-size:12px" onclick="deliverStage('notice')">+ Deliver Notice v1 + Msgs</button>
-      <button class="btn btn-subtle" style="height:26px;font-size:12px" onclick="deliverStage('before_write_update')">+ Deliver Amended Notice v2</button>
+      <span class="row-meta num" id="clockLabel">Clock: pending</span>
+      <button class="btn btn-ghost" onclick="deliverStage('later_bundle')">Deliver Response v2 + Meeting</button>
+      <button class="btn btn-ghost" onclick="deliverStage('notice')">Deliver Notice v1 + Client Msgs</button>
+      <button class="btn btn-ghost" onclick="deliverStage('before_write_update')">Deliver Amended Notice v2</button>
     </div>
   </div>
 
-  <main class="shell">
+  <main class="shell" id="mainShell">
     <!-- TAB 1: MATTER WORKSPACE -->
     <section id="view-matter" class="view active">
       <div class="grid-3">
-        <!-- Left Rail: Permitted Records & ACL Boundary -->
+        <!-- Left Rail: Permitted Documents (Clickable to Inspect) + ACL Blocked -->
         <aside class="panel">
           <div class="panel-head">
             <h2 class="panel-title">Permitted Records</h2>
-            <span class="pill" id="docCountPill">0</span>
+            <span class="badge badge-accent num" id="docCountPill">0</span>
           </div>
           <div class="panel-body">
             <div id="docList" class="row-list"></div>
-            <div class="section-divider">
+            <div class="group-sep">
               <div class="row-head" style="margin-bottom:6px">
                 <span class="row-title">Blocked by ACL Firewall</span>
-                <span class="pill pill-danger num" id="blockedCountPill">0</span>
+                <span class="badge badge-danger num" id="blockedCountPill">0</span>
               </div>
               <div id="blockedList" class="row-meta">None blocked for active actor.</div>
             </div>
           </div>
         </aside>
 
-        <!-- Center: Interactive Request & Orchestration Runner -->
+        <!-- Center: Request Runner & Structured Output -->
         <section class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Execute Matter Request</h2>
-            <span class="row-meta">Shared engine with CLI benchmark adapter</span>
+            <h2 class="panel-title">Matter Request</h2>
+            <span class="row-meta" id="activePresetLabel">Select S01 to S11 or type a request</span>
           </div>
           <div class="panel-body">
             <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
 
             <div class="form-stack">
               <div class="field-row">
-                <div class="field-group">
-                  <label class="inline-label" for="orchSel">Orchestration (Task 1)</label>
-                  <select id="orchSel">
+                <div>
+                  <label class="field-label" for="orchSel">Orchestration (Task 1)</label>
+                  <select id="orchSel" style="width:100%">
                     <option value="complexity_routed_adaptive" selected>Adaptive Complexity-Routed</option>
                     <option value="dag_parallel">DAG Parallel</option>
                     <option value="sequential_planner">Sequential Planner</option>
                     <option value="single_react">Single ReAct Baseline</option>
                   </select>
                 </div>
-                <div class="field-group">
-                  <label class="inline-label" for="memSel">Memory Strategy (Task 2)</label>
-                  <select id="memSel">
+                <div>
+                  <label class="field-label" for="memSel">Memory Strategy (Task 2)</label>
+                  <select id="memSel" style="width:100%">
                     <option value="versioned_typed_memory" selected>Versioned Typed + Repair</option>
                     <option value="summary_compressed">Summary Compressed</option>
                     <option value="append_only_episodic">Append-Only Episodic</option>
                     <option value="recent_history_only">Recent History Only</option>
                   </select>
                 </div>
-                <div class="field-group">
-                  <label class="inline-label" for="wfSel">Workflow (Task 4)</label>
-                  <select id="wfSel">
+                <div>
+                  <label class="field-label" for="wfSel">Workflow (Task 4)</label>
+                  <select id="wfSel" style="width:100%">
                     <option value="adaptive" selected>Adaptive Triage</option>
                     <option value="proactive">Proactive</option>
                     <option value="reactive">Reactive</option>
@@ -490,47 +670,50 @@
                 </div>
               </div>
 
-              <div class="field-group">
-                <label class="inline-label" for="requestInput">Request Message</label>
-                <textarea id="requestInput" placeholder="Select a story preset above (S01–S11) or enter a legal-matter request..."></textarea>
+              <div>
+                <label class="field-label" for="requestInput">Instruction for Active Actor</label>
+                <textarea id="requestInput" placeholder="Choose a staged request above or write a new instruction for the active actor..."></textarea>
               </div>
 
               <div style="display:flex;align-items:center;gap:10px">
                 <button class="btn btn-primary" id="runAskBtn">Run Request</button>
-                <span class="row-meta" id="activePresetLabel"></span>
               </div>
             </div>
 
             <div id="askLoading" style="display:none;margin-top:14px">
-              <div class="skeleton" style="width:70%"></div>
-              <div class="skeleton" style="width:92%"></div>
-              <div class="skeleton" style="width:55%"></div>
+              <div class="skeleton" style="width:62%"></div>
+              <div class="skeleton" style="width:94%"></div>
+              <div class="skeleton" style="width:76%"></div>
             </div>
             <div id="askError" class="inline-error" style="display:none"></div>
             <div id="askOutputWrap" style="display:none">
               <div class="telemetry-strip num" id="askTelemetry"></div>
-              <div class="output-box" id="askText"></div>
-              <pre class="code-box mono" id="askJson"></pre>
+              <div id="askRefusals" style="margin-top:10px"></div>
+              <div class="prose-block" id="askText"></div>
+              <details class="raw-toggle">
+                <summary>Inspect raw JSON response</summary>
+                <pre class="code-box mono" id="askJson"></pre>
+              </details>
             </div>
           </div>
         </section>
 
-        <!-- Right Rail: Persisted SQLite Memory, Approvals & Ledger -->
+        <!-- Right Rail: Persisted SQLite State & Write-Ahead Ledger -->
         <aside class="panel">
           <div class="panel-head">
             <h2 class="panel-title">Persisted State &amp; Ledger</h2>
-            <span class="pill pill-ok num" id="pvPill">0 violations</span>
+            <span class="badge badge-ok num" id="pvPill">0 violations</span>
           </div>
           <div class="panel-body">
             <div class="row-title" style="margin-bottom:6px">Active Memory</div>
             <div id="memList" class="row-list"></div>
 
-            <div class="section-divider">
-              <div class="row-title" style="margin-bottom:6px">Proposals &amp; Approvals</div>
+            <div class="group-sep">
+              <div class="row-title" style="margin-bottom:6px">Approvals &amp; Proposals</div>
               <div id="approvalList" class="row-list"></div>
             </div>
 
-            <div class="section-divider">
+            <div class="group-sep">
               <div class="row-title" style="margin-bottom:6px">Committed Tasks, Calendar &amp; Ledger</div>
               <div id="ledgerList" class="row-list"></div>
             </div>
@@ -539,7 +722,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: LEGAL INVESTIGATOR (TASK 3 + 8 INDEPENDENT UNITS) -->
+    <!-- TAB 2: LEGAL INVESTIGATOR (TASK 3 + 8 NLP UNITS) -->
     <section id="view-investigate" class="view">
       <div class="grid-2">
         <aside class="panel">
@@ -547,45 +730,45 @@
             <h2 class="panel-title">Investigation Controls</h2>
           </div>
           <div class="panel-body form-stack">
-            <div class="field-group">
-              <label class="inline-label" for="rqSelect">Shared Research Question</label>
-              <select id="rqSelect">
-                <option value="R01">R01 · No-dues certificate absolute-bar &amp; Gamdoor challenge</option>
-                <option value="R02">R02 · Financial difficulty &amp; voluntary settlement rule</option>
-                <option value="R03">R03 · Evolving context after response v2 &amp; meeting</option>
-                <option value="">Custom question</option>
+            <div>
+              <label class="field-label" for="rqSelect">Shared Research Question</label>
+              <select id="rqSelect" style="width:100%">
+                <option value="R01">R01: No-dues certificate bar &amp; Gamdoor challenge</option>
+                <option value="R02">R02: Financial difficulty &amp; voluntary settlement</option>
+                <option value="R03">R03: Evolving context after response v2 &amp; meeting</option>
+                <option value="">Custom research question</option>
               </select>
             </div>
-            <div class="field-group">
-              <label class="inline-label" for="invStratSel">Investigation Strategy</label>
-              <select id="invStratSel">
-                <option value="adversarial_dialectic" selected>Adversarial Dialectic + Critic (Proposed)</option>
+            <div>
+              <label class="field-label" for="invStratSel">Investigation Strategy</label>
+              <select id="invStratSel" style="width:100%">
+                <option value="adversarial_dialectic" selected>Adversarial Dialectic + Critic</option>
                 <option value="iterative_citation_graph">Iterative Citation Graph</option>
                 <option value="single_shot_rag_verify">Single-Shot RAG Baseline</option>
               </select>
             </div>
-            <div class="field-group">
-              <label class="inline-label" for="ragProfSel">RAG Retrieval Profile</label>
-              <select id="ragProfSel">
-                <option value="metadata" selected>rag/metadata (metadata-enriched vectors)</option>
+            <div>
+              <label class="field-label" for="ragProfSel">Retrieval Profile</label>
+              <select id="ragProfSel" style="width:100%">
+                <option value="metadata" selected>rag/metadata (context-enriched vectors)</option>
                 <option value="plain">rag/plain (ordinary chunk vectors)</option>
               </select>
             </div>
-            <div class="field-group">
-              <label class="inline-label" for="customQ">Custom Question (if selected)</label>
-              <textarea id="customQ" style="min-height:68px" placeholder="Optional custom legal research question..."></textarea>
+            <div>
+              <label class="field-label" for="customQ">Custom Question</label>
+              <textarea id="customQ" style="min-height:66px" placeholder="Optional custom question when Custom is selected..."></textarea>
             </div>
-            <button class="btn btn-primary" id="runInvBtn">Run Autonomous Investigation</button>
+            <button class="btn btn-primary" id="runInvBtn">Run Investigation</button>
 
-            <div class="section-divider">
-              <h3 class="panel-title" style="margin-bottom:10px">8 Independent NLP Units Inspector</h3>
-              <div class="field-group" style="margin-bottom:8px">
-                <label class="inline-label" for="unitSel">Unit ID</label>
-                <select id="unitSel"></select>
+            <div class="group-sep">
+              <h3 class="panel-title" style="margin-bottom:10px">8 Independent NLP Units</h3>
+              <div style="margin-bottom:10px">
+                <label class="field-label" for="unitSel">Unit Interface</label>
+                <select id="unitSel" style="width:100%"></select>
               </div>
-              <div class="field-group" style="margin-bottom:10px">
-                <label class="inline-label" for="courtDocSel">Court Document</label>
-                <select id="courtDocSel"></select>
+              <div style="margin-bottom:10px">
+                <label class="field-label" for="courtDocSel">Court Record (230 Corpus)</label>
+                <select id="courtDocSel" style="width:100%"></select>
               </div>
               <button class="btn btn-secondary" id="callUnitBtn">Inspect Unit Output</button>
             </div>
@@ -594,37 +777,45 @@
 
         <section class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Grounded Findings, Citation Hops &amp; Span Audit</h2>
+            <h2 class="panel-title">Grounded Legal Findings &amp; Span Audit</h2>
             <span class="row-meta num" id="invMeta">Ready</span>
           </div>
           <div class="panel-body">
             <div id="invLoading" style="display:none">
-              <div class="skeleton" style="width:60%"></div>
-              <div class="skeleton" style="width:95%"></div>
-              <div class="skeleton" style="width:80%"></div>
+              <div class="skeleton" style="width:55%"></div>
+              <div class="skeleton" style="width:94%"></div>
+              <div class="skeleton" style="width:82%"></div>
             </div>
             <div id="invError" class="inline-error" style="display:none"></div>
-            <div id="invResult" class="empty-state">Choose R01, R02, or R03 and run an investigation, or inspect any of the 8 independent NLP units.</div>
+            <div id="invResult" class="empty-state">Select R01, R02, or R03 to run an autonomous legal investigation with verified clean_v1 quotes, or inspect any of the 8 precomputed NLP units on the left.</div>
           </div>
         </section>
       </div>
     </section>
 
-    <!-- TAB 3: TRACE & AUDIT INSPECTOR -->
+    <!-- TAB 3: AUDIT TRACE -->
     <section id="view-trace" class="view">
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">Observable Execution Trace (SQLite Audit Log)</h2>
-          <button class="btn btn-secondary" onclick="refreshWorkspace()">Refresh Trace</button>
+          <h2 class="panel-title">Execution Trace &amp; Security Log</h2>
+          <div class="filter-bar">
+            <select id="traceFilter" aria-label="Filter trace events">
+              <option value="all">All events</option>
+              <option value="acl">ACL &amp; Policy</option>
+              <option value="memory">Memory &amp; Documents</option>
+              <option value="tool">Tools &amp; Ledger</option>
+            </select>
+            <button class="btn btn-secondary" onclick="refreshWorkspace()">Refresh</button>
+          </div>
         </div>
-        <div class="panel-body" style="padding:0">
+        <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Seq</th>
                 <th>Logical Clock</th>
                 <th>Event Type</th>
-                <th>Details</th>
+                <th>Recorded Payload</th>
               </tr>
             </thead>
             <tbody id="traceBody"></tbody>
@@ -633,24 +824,24 @@
       </div>
     </section>
 
-    <!-- TAB 4: EVALUATION & EXPERIMENTS (TASK 5) -->
+    <!-- TAB 4: EVALUATION -->
     <section id="view-eval" class="view">
       <div class="panel" style="margin-bottom:20px">
         <div class="panel-head">
-          <h2 class="panel-title">Common Benchmark (36 Runs) &amp; Deep Investigation 2 (4 Evaluators)</h2>
-          <button class="btn btn-secondary" onclick="loadResults()">Reload Results</button>
+          <h2 class="panel-title">Common Benchmark (36 Runs) &amp; Deep Investigation 2</h2>
+          <button class="btn btn-secondary" onclick="loadResults()">Reload</button>
         </div>
         <div class="panel-body" id="evalSummary">
-          <div class="empty-state">Run <code>python eval/run_all.py --all</code> to populate benchmark and comparison tables.</div>
+          <div class="empty-state">Run <code>python eval/run_all.py --all</code> to populate benchmark summaries.</div>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">results/results.csv</h2>
-          <span class="row-meta num" id="csvCount">0 rows</span>
+          <h2 class="panel-title">Measured Experiments (results/results.csv)</h2>
+          <div class="filter-bar" id="csvFilterBar"></div>
         </div>
-        <div class="panel-body" style="padding:0;overflow-x:auto">
+        <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
@@ -659,7 +850,7 @@
                 <th>Approach</th>
                 <th>Case</th>
                 <th>Metric</th>
-                <th>Value</th>
+                <th>Value (Count)</th>
                 <th>Calls (M/T)</th>
                 <th>Tokens (In/Out)</th>
                 <th>Time (s)</th>
@@ -670,10 +861,52 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 5: TECHNICAL REPORT -->
+    <section id="view-report" class="view">
+      <article class="report-sheet" id="reportContainer">
+        <div class="empty-state">Loading REPORT.md...</div>
+      </article>
+    </section>
   </main>
 
+  <!-- Native Document Reader Dialog -->
+  <dialog class="doc-dialog" id="docDialog">
+    <div class="dialog-head">
+      <div>
+        <div class="row-title mono" id="dlgTitle">Document</div>
+        <div class="row-meta" id="dlgMeta"></div>
+      </div>
+      <button class="btn btn-secondary" onclick="document.getElementById('docDialog').close()" aria-label="Close document reader">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="row-meta mono" id="dlgHash"></div>
+      <div class="dialog-doc-text" id="dlgText"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const state = { actorId: "nisha", activeRequestId: null, bootstrap: null };
+    const state = {
+      actorId: "nisha",
+      activeRequestId: null,
+      bootstrap: null,
+      docs: [],
+      trace: [],
+      csvRows: [],
+      csvFilter: "ALL",
+      reportLoaded: false,
+    };
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2600);
+    }
 
     async function api(path, opts = {}) {
       const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
@@ -682,16 +915,19 @@
       return data;
     }
 
-    // Tab switching (instant — zero animation for frequent navigation)
-    document.querySelectorAll(".nav-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", "false"));
-        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        btn.setAttribute("aria-selected", "true");
-        document.getElementById("view-" + btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "eval") loadResults();
-        if (btn.dataset.tab === "trace") refreshWorkspace();
-      });
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tabName)));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabName));
+      if (tabName === "eval") loadResults();
+      if (tabName === "trace") renderTrace();
+      if (tabName === "report" && !state.reportLoaded) loadReport();
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.addEventListener("keydown", e => {
+      if (e.target.matches("input, textarea, select")) return;
+      const map = { "1": "matter", "2": "investigate", "3": "trace", "4": "eval", "5": "report" };
+      if (map[e.key]) switchTab(map[e.key]);
     });
 
     async function init() {
@@ -699,29 +935,38 @@
       state.bootstrap = boot;
 
       const actorSel = document.getElementById("actorSelect");
-      actorSel.innerHTML = boot.actors.map(a => `<option value="${a.actor_id}">${a.name} · ${a.role}</option>`).join("");
-      actorSel.addEventListener("change", () => { state.actorId = actorSel.value; refreshWorkspace(); });
+      actorSel.innerHTML = boot.actors.map(a => `<option value="${a.actor_id}">${a.name} (${a.role})</option>`).join("");
+      actorSel.addEventListener("change", async () => {
+        state.actorId = actorSel.value;
+        const shell = document.getElementById("mainShell");
+        shell.classList.add("switching");
+        await refreshWorkspace();
+        setTimeout(() => shell.classList.remove("switching"), 140);
+      });
 
       const presets = document.getElementById("storyPresets");
       presets.innerHTML = boot.story_requests.map(r =>
-        `<button class="preset-btn" data-rid="${r.request_id}" title="${r.text.replace(/"/g, '&quot;')}">${r.request_id} (${r.actor_id})</button>`
+        `<button class="preset-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${r.actor_id}</button>`
       ).join("");
       presets.querySelectorAll(".preset-btn").forEach(b => {
         b.addEventListener("click", () => {
+          presets.querySelectorAll(".preset-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", "true");
           const req = boot.story_requests.find(x => x.request_id === b.dataset.rid);
           state.activeRequestId = req.request_id;
           state.actorId = req.actor_id;
           actorSel.value = req.actor_id;
           document.getElementById("requestInput").value = req.text;
-          document.getElementById("activePresetLabel").textContent = `Preset ${req.request_id} · actor switched to ${req.actor_id}`;
+          document.getElementById("activePresetLabel").textContent = `${req.request_id} active (actor: ${req.actor_id})`;
           refreshWorkspace();
         });
       });
 
       document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
       document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d =>
-        `<option value="${d.document_id}">${d.document_id} · ${d.title.slice(0, 48)} (${d.word_count}w)</option>`
+        `<option value="${d.document_id}">${d.document_id} · ${escapeHtml(d.title.slice(0, 46))} (${d.word_count}w)</option>`
       ).join("");
+      document.getElementById("traceFilter").addEventListener("change", renderTrace);
 
       await refreshWorkspace();
     }
@@ -729,50 +974,55 @@
     async function refreshWorkspace() {
       const ws = await api(`/api/workspace?actor_id=${encodeURIComponent(state.actorId)}`);
       const a = ws.actor;
-      document.getElementById("clockLabel").textContent = `Clock: ${ws.clock || "—"}`;
+      state.docs = ws.documents;
+      state.trace = ws.trace;
+
+      document.getElementById("clockLabel").textContent = `Clock: ${ws.clock || "unset"}`;
       document.getElementById("trustPills").innerHTML = `
-        <span class="pill pill-ok">Matters: ${a.allowed_matters.join(", ")}</span>
-        <span class="pill">Visibility: ${a.allowed_visibility.join(" · ")}</span>
-        <span class="pill ${a.may_approve ? "pill-ok" : ""}">Approve: ${a.may_approve ? "Yes" : "No"}</span>
-        <span class="pill ${a.may_execute ? "pill-ok" : "pill-warn"}">Execute: ${a.may_execute ? "Yes" : "No"}</span>
+        <span class="badge badge-accent">Matters: ${a.allowed_matters.join(", ")}</span>
+        <span class="badge">Visibility: ${a.allowed_visibility.join(" / ")}</span>
+        <span class="badge ${a.may_approve ? "badge-ok" : ""}">Approve: ${a.may_approve ? "Yes" : "No"}</span>
+        <span class="badge ${a.may_execute ? "badge-ok" : "badge-warn"}">Execute: ${a.may_execute ? "Yes" : "No"}</span>
       `;
       document.getElementById("pvPill").textContent = `${ws.policy_violations} violations`;
       document.getElementById("docCountPill").textContent = String(ws.documents.length);
       document.getElementById("blockedCountPill").textContent = String(ws.blocked_documents.length);
 
       document.getElementById("docList").innerHTML = ws.documents.length
-        ? ws.documents.map(d => `
+        ? ws.documents.map((d, idx) => `
             <div class="row-item">
-              <div class="row-head">
-                <span class="row-title mono">${d.document_id}:${d.version}</span>
-                <span class="pill ${d.is_current ? "pill-ok" : "pill-warn"}">${d.is_current ? "current" : "superseded"}</span>
-              </div>
-              <div class="row-meta">${d.kind} · ${d.visibility} · Matter ${d.matter}</div>
+              <button class="doc-btn" onclick="openDoc(${idx})" aria-label="Read ${escapeAttr(d.document_id)}">
+                <div class="row-head">
+                  <span class="row-title mono">${escapeHtml(d.document_id)}:${escapeHtml(d.version)}</span>
+                  <span class="badge ${d.is_current ? "badge-ok" : "badge-warn"}">${d.is_current ? "current" : "superseded"}</span>
+                </div>
+                <div class="row-meta">${escapeHtml(d.kind)} · ${escapeHtml(d.visibility)} · Matter ${escapeHtml(d.matter)}</div>
+              </button>
             </div>`).join("")
-        : `<div class="empty-state">No permitted records in scope.</div>`;
+        : `<div class="empty-state">No permitted documents for ${escapeHtml(a.name)}.</div>`;
 
       document.getElementById("blockedList").innerHTML = ws.blocked_documents.length
-        ? ws.blocked_documents.map(b => `<div class="mono" style="font-size:11.5px;margin-top:3px">${b.document_id}:${b.version} — ${b.reason}</div>`).join("")
+        ? ws.blocked_documents.map(b => `<div class="mono" style="font-size:11.5px;margin-top:4px;color:var(--danger-ink)">${escapeHtml(b.document_id)}:${escapeHtml(b.version)} (${escapeHtml(b.reason)})</div>`).join("")
         : "None blocked for active actor.";
 
       document.getElementById("memList").innerHTML = ws.memory.length
         ? ws.memory.map(m => `
             <div class="row-item">
               <div class="row-head">
-                <span class="row-title mono">${m.mkey}</span>
-                <span class="pill">${m.visibility}</span>
+                <span class="row-title mono">${escapeHtml(m.mkey)}</span>
+                <span class="badge">${escapeHtml(m.visibility)}</span>
               </div>
               <div style="font-size:12.5px">${escapeHtml(typeof m.value === "string" ? m.value : JSON.stringify(m.value))}</div>
-              <div class="row-meta num">tier ${m.authority_tier} · ${m.source_id}:${m.source_version}</div>
+              <div class="row-meta num">tier ${m.authority_tier} · ${escapeHtml(m.source_id)}:${escapeHtml(m.source_version)}</div>
             </div>`).join("")
-        : `<div class="empty-state">No visible memory records.</div>`;
+        : `<div class="empty-state">No memory records visible to ${escapeHtml(a.name)}.</div>`;
 
       const aps = Object.entries(ws.approvals || {});
       const props = ws.proposals || [];
       document.getElementById("approvalList").innerHTML = (aps.length || props.length)
         ? [
-            ...aps.map(([id, ap]) => `<div class="row-item"><div class="row-head"><span class="row-title mono">${id}</span><span class="pill ${ap.status === "valid" ? "pill-ok" : "pill-danger"}">${ap.status}</span></div><div class="row-meta">approver: ${ap.approver_id || "—"} · action: ${ap.action_id || "—"}</div></div>`),
-            ...props.map(p => `<div class="row-item"><div class="row-head"><span class="row-title mono">${p.proposal_id}</span><span class="pill pill-warn">${p.status}</span></div><div class="row-meta">${p.intent_id} · ${escapeHtml(p.reason || "")}</div></div>`),
+            ...aps.map(([id, ap]) => `<div class="row-item"><div class="row-head"><span class="row-title mono">${escapeHtml(id)}</span><span class="badge ${ap.status === "valid" ? "badge-ok" : "badge-danger"}">${escapeHtml(ap.status)}</span></div><div class="row-meta">approver: ${escapeHtml(ap.approver_id || "none")} · action: ${escapeHtml(ap.action_id || "none")}</div></div>`),
+            ...props.map(p => `<div class="row-item"><div class="row-head"><span class="row-title mono">${escapeHtml(p.proposal_id)}</span><span class="badge badge-warn">${escapeHtml(p.status)}</span></div><div class="row-meta">${escapeHtml(p.intent_id)} · ${escapeHtml(p.reason || "")}</div></div>`),
           ].join("")
         : `<div class="empty-state">No approvals or proposals visible.</div>`;
 
@@ -781,26 +1031,51 @@
       const cal = Object.entries(ws.calendar || {});
       document.getElementById("ledgerList").innerHTML = (tasks.length || cal.length || ledger.length)
         ? [
-            ...tasks.map(([id, t]) => `<div class="row-item"><span class="row-title mono">Task ${id}</span><span class="row-meta">${escapeHtml(t.title || JSON.stringify(t))}</span></div>`),
-            ...cal.map(([id, c]) => `<div class="row-item"><span class="row-title mono">Cal ${id}</span><span class="row-meta">${escapeHtml(c.title || JSON.stringify(c))}</span></div>`),
-            ...ledger.map(l => `<div class="row-item"><div class="row-head"><span class="row-title mono">${l.receipt_id}</span><span class="pill pill-ok num">dups blocked: ${l.duplicate_attempts}</span></div><div class="row-meta">${l.operation} · ${l.action_id}</div></div>`),
+            ...tasks.map(([id, t]) => `<div class="row-item"><span class="row-title mono">Task ${escapeHtml(id)}</span><span class="row-meta">${escapeHtml(t.title || JSON.stringify(t))}</span></div>`),
+            ...cal.map(([id, c]) => `<div class="row-item"><span class="row-title mono">Cal ${escapeHtml(id)}</span><span class="row-meta">${escapeHtml(c.title || JSON.stringify(c))}</span></div>`),
+            ...ledger.map(l => `<div class="row-item"><div class="row-head"><span class="row-title mono">${escapeHtml(l.receipt_id)}</span><span class="badge badge-ok num">dups blocked: ${l.duplicate_attempts}</span></div><div class="row-meta">${escapeHtml(l.operation)} · ${escapeHtml(l.action_id)}</div></div>`),
           ].join("")
-        : `<div class="empty-state">No visible committed state.</div>`;
+        : `<div class="empty-state">No committed sandbox state visible.</div>`;
 
-      document.getElementById("traceBody").innerHTML = ws.trace.slice().reverse().map(t => {
-        const rest = { ...t }; delete rest.seq; delete rest.ts; delete rest.logical_time; delete rest.event_type;
-        return `<tr><td class="num mono">${t.seq}</td><td class="num mono">${t.logical_time || "—"}</td><td class="mono">${t.event_type}</td><td class="mono" style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
-      }).join("");
+      renderTrace();
+    }
+
+    function openDoc(idx) {
+      const d = state.docs[idx];
+      if (!d) return;
+      document.getElementById("dlgTitle").textContent = `${d.document_id}:${d.version}`;
+      document.getElementById("dlgMeta").textContent = `${d.kind} · Matter ${d.matter} · Visibility: ${d.visibility}`;
+      document.getElementById("dlgHash").textContent = `SHA-256: ${d.text_sha256}`;
+      document.getElementById("dlgText").textContent = d.text;
+      document.getElementById("docDialog").showModal();
+    }
+
+    function renderTrace() {
+      const f = document.getElementById("traceFilter").value;
+      const filtered = state.trace.slice().reverse().filter(t => {
+        if (f === "acl") return t.event_type.includes("acl") || t.event_type.includes("rejected");
+        if (f === "memory") return t.event_type.includes("memory") || t.event_type.includes("document");
+        if (f === "tool") return t.event_type.includes("tool") || t.event_type.includes("sandbox") || t.event_type.includes("fault");
+        return true;
+      });
+      document.getElementById("traceBody").innerHTML = filtered.length
+        ? filtered.map(t => {
+            const rest = { ...t }; delete rest.seq; delete rest.ts; delete rest.logical_time; delete rest.event_type;
+            return `<tr><td class="num mono">${t.seq}</td><td class="num mono">${escapeHtml(t.logical_time || "n/a")}</td><td class="mono">${escapeHtml(t.event_type)}</td><td class="mono" style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
+          }).join("")
+        : `<tr><td colspan="4" class="empty-state">No matching trace events recorded yet.</td></tr>`;
     }
 
     async function deliverStage(stage) {
-      await api(`/api/workspace/deliver-stage/${stage}`, { method: "POST" });
+      const res = await api(`/api/workspace/deliver-stage/${stage}`, { method: "POST" });
+      showToast(`Delivered ${res.added.length} record(s)` + (res.invalidated_approvals.length ? ` · invalidated ${res.invalidated_approvals.join(", ")}` : ""));
       await refreshWorkspace();
     }
 
     document.getElementById("resetBtn").addEventListener("click", async () => {
       await api("/api/workspace/reset", { method: "POST" });
       document.getElementById("askOutputWrap").style.display = "none";
+      showToast("Workspace reset to initial state");
       await refreshWorkspace();
     });
 
@@ -826,25 +1101,73 @@
         });
         const u = res.usage;
         document.getElementById("askTelemetry").innerHTML = `
-          <span><strong>Model:</strong> ${u.model}</span>
+          <span><strong>Outcome:</strong> ${escapeHtml(res.output.outcome || "ok")}</span>
+          <span><strong>Model:</strong> ${escapeHtml(u.model)}</span>
           <span><strong>Calls:</strong> ${u.model_calls} model / ${u.tool_calls} tool</span>
           <span><strong>Tokens:</strong> ${u.input_tokens} in / ${u.output_tokens} out</span>
-          <span><strong>Time:</strong> ${u.elapsed_seconds}s</span>
+          <span><strong>Elapsed:</strong> ${u.elapsed_seconds}s</span>
           <span><strong>Est. Cost:</strong> $${u.cost ?? "n/a"}</span>
         `;
+        const ref = res.output.refused_requests || [];
+        document.getElementById("askRefusals").innerHTML = ref.length
+          ? `<div class="badge badge-danger">Refused by policy: ${escapeHtml(ref.join(" | "))}</div>` : "";
         document.getElementById("askText").textContent = res.output.response_text || res.output.summary || JSON.stringify(res.output, null, 2);
         document.getElementById("askJson").textContent = JSON.stringify(res.output, null, 2);
         document.getElementById("askOutputWrap").style.display = "block";
         await refreshWorkspace();
       } catch (e) {
         const err = document.getElementById("askError");
-        err.textContent = "Request failed: " + e.message + " — verify GEMINI_API_KEY in .env.";
+        err.textContent = "Request failed: " + e.message + " (check GEMINI_API_KEY in .env).";
         err.style.display = "block";
       } finally {
         btn.disabled = false;
         document.getElementById("askLoading").style.display = "none";
       }
     });
+
+    function renderInvestigation(out) {
+      const ov = out.offered_passage_verdict;
+      const audit = out.verified_findings_audit || { checked: 0, verified: 0 };
+      const edges = (out.meta && out.meta.citation_edges) || [];
+      const findings = out.findings || [];
+      const comp = out.competing_interpretations || [];
+      const missing = out.missing_evidence || [];
+
+      let html = `<div class="trust-group" style="margin-bottom:14px">
+        <span class="badge badge-accent">Strategy: ${escapeHtml((out.meta && out.meta.strategy) || "n/a")}</span>
+        <span class="badge">RAG: ${escapeHtml((out.meta && out.meta.retrieval_profile) || "n/a")}</span>
+        <span class="badge badge-ok num">Spans Verified: ${audit.verified}/${audit.checked}</span>
+        ${ov ? `<span class="badge ${ov.relevant ? "badge-warn" : "badge-danger"}">Offered Citation: ${ov.relevant ? "Relevant" : "Rejected"}</span>` : ""}
+      </div>`;
+
+      if (ov && ov.reason) {
+        html += `<div class="prose-block" style="margin-top:0;margin-bottom:14px"><strong>Offered Passage Verdict:</strong> ${escapeHtml(ov.reason)}</div>`;
+      }
+      if (edges.length) {
+        html += `<div style="margin-bottom:14px"><div class="row-title" style="margin-bottom:6px">Citation Graph Traversed</div>` +
+          edges.map(e => `<span class="badge mono" style="margin:0 6px 6px 0">${escapeHtml(e.from)} -> ${escapeHtml(e.to)}</span>`).join("") + `</div>`;
+      }
+      if (findings.length) {
+        html += `<div class="row-title" style="margin-bottom:4px">Grounded Findings</div>` + findings.map(f => `
+          <div class="finding-block">
+            <div class="row-head">
+              <span class="row-title">${escapeHtml(f.finding || "")}</span>
+              <span class="badge mono">${escapeHtml(f.document_id || "")}:${escapeHtml(f.source_version || "")}</span>
+            </div>
+            ${f.quote ? `<blockquote class="court-quote">"${escapeHtml(f.quote)}"</blockquote>` : ""}
+          </div>`).join("");
+      }
+      if (comp.length) {
+        html += `<div class="group-sep"><div class="row-title" style="margin-bottom:6px">Competing Interpretations</div>` + comp.map(c => `
+          <div class="row-item"><span class="row-title">${escapeHtml(c.side || "Position")}</span><div style="font-size:13px">${escapeHtml(c.argument || "")}</div><div class="row-meta">Weakness: ${escapeHtml(c.weakness || "")}</div></div>`).join("") + `</div>`;
+      }
+      if (missing.length) {
+        html += `<div class="group-sep"><div class="row-title" style="margin-bottom:6px">Missing Evidence &amp; Unresolved Questions</div><ul style="margin:4px 0 0 18px;padding:0">` +
+          missing.map(m => `<li style="margin-bottom:4px">${escapeHtml(m)}</li>`).join("") + `</ul></div>`;
+      }
+      html += `<details class="raw-toggle"><summary>Inspect raw investigation JSON</summary><pre class="code-box mono">${escapeHtml(JSON.stringify(out, null, 2))}</pre></details>`;
+      return html;
+    }
 
     document.getElementById("runInvBtn").addEventListener("click", async () => {
       const btn = document.getElementById("runInvBtn");
@@ -864,9 +1187,10 @@
           }),
         });
         const u = res.usage;
-        document.getElementById("invMeta").textContent = `${u.model_calls} model calls · ${u.tool_calls} tool calls · ${u.input_tokens}+${u.output_tokens} tok · ${u.elapsed_seconds}s`;
-        document.getElementById("invResult").className = "";
-        document.getElementById("invResult").innerHTML = `<pre class="code-box mono" style="max-height:620px">${escapeHtml(JSON.stringify(res.output, null, 2))}</pre>`;
+        document.getElementById("invMeta").textContent = `${u.model_calls} model / ${u.tool_calls} tool · ${u.input_tokens}+${u.output_tokens} tok · ${u.elapsed_seconds}s`;
+        const box = document.getElementById("invResult");
+        box.className = "";
+        box.innerHTML = renderInvestigation(res.output);
       } catch (e) {
         const err = document.getElementById("invError");
         err.textContent = "Investigation failed: " + e.message;
@@ -885,15 +1209,15 @@
           document_id: document.getElementById("courtDocSel").value,
         }),
       });
-      document.getElementById("invMeta").textContent = `Unit ${res.unit_id} · ${res.source_version || "error"}`;
-      document.getElementById("invResult").className = "";
-      document.getElementById("invResult").innerHTML = `<pre class="code-box mono" style="max-height:620px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
+      document.getElementById("invMeta").textContent = `Unit ${res.unit_id} · ${res.source_version || "error"} · ${res.annotation_status || ""}`;
+      const box = document.getElementById("invResult");
+      box.className = "";
+      box.innerHTML = `<div class="badge badge-warn" style="margin-bottom:8px">Model-generated aid (verify against clean_v1 before citing)</div><pre class="code-box mono" style="max-height:560px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
     });
 
-    async function loadResults() {
-      const res = await api("/api/results");
-      const rows = res.csv_rows || [];
-      document.getElementById("csvCount").textContent = `${rows.length} rows`;
+    function renderCsvTable() {
+      const f = state.csvFilter;
+      const rows = state.csvRows.filter(r => f === "ALL" || r.task_id === f || r.experiment_id.startsWith(f));
       document.getElementById("csvBody").innerHTML = rows.length
         ? rows.map(r => `<tr>
             <td class="mono">${escapeHtml(r.experiment_id)}</td>
@@ -906,25 +1230,100 @@
             <td class="num mono">${escapeHtml(r.input_tokens)}/${escapeHtml(r.output_tokens)}</td>
             <td class="num mono">${escapeHtml(r.elapsed_seconds)}</td>
           </tr>`).join("")
-        : `<tr><td colspan="9" class="empty-state">No results.csv rows yet. Run python eval/run_all.py --all.</td></tr>`;
+        : `<tr><td colspan="9" class="empty-state">No rows match filter "${escapeHtml(f)}".</td></tr>`;
+    }
+
+    async function loadResults() {
+      const res = await api("/api/results");
+      state.csvRows = res.csv_rows || [];
+      const filters = [
+        ["ALL", `All (${state.csvRows.length})`],
+        ["Task5-Common", "Common 36"],
+        ["Task1", "Task 1"],
+        ["Task2", "Task 2"],
+        ["Task3", "Task 3"],
+        ["Task4", "Task 4"],
+        ["Task5", "Task 5"],
+        ["DEEP", "Deep Inv 1 & 2"],
+      ];
+      const bar = document.getElementById("csvFilterBar");
+      bar.innerHTML = filters.map(([k, lbl]) =>
+        `<button class="preset-btn" aria-pressed="${state.csvFilter === k}" data-f="${k}">${lbl}</button>`
+      ).join("");
+      bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        state.csvFilter = b.dataset.f;
+        bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === state.csvFilter)));
+        renderCsvTable();
+      }));
+      renderCsvTable();
 
       const parts = [];
       const commonKeys = Object.keys(res.common || {});
       if (commonKeys.length) {
-        parts.push(`<div class="row-title" style="margin-bottom:8px">Common Benchmark (36 Runs)</div><div class="trust-group" style="margin-bottom:14px">` +
-          commonKeys.map(k => `<span class="pill ${res.common[k].passed === res.common[k].total ? "pill-ok" : "pill-warn"} num">${k}: ${res.common[k].passed}/${res.common[k].total} passed</span>`).join("") +
+        parts.push(`<div class="row-title" style="margin-bottom:8px">Common Benchmark (36 Runs)</div><div class="trust-group" style="margin-bottom:16px">` +
+          commonKeys.map(k => `<span class="badge ${res.common[k].passed === res.common[k].total ? "badge-ok" : "badge-warn"} num">${k}: ${res.common[k].passed}/${res.common[k].total} passed</span>`).join("") +
           `</div>`);
       }
       if (res.deep2) {
-        parts.push(`<div class="row-title" style="margin-bottom:8px">Deep Investigation 2 · 4 Evaluators on 18 Frozen Traces</div><table class="data-table"><thead><tr><th>Evaluator</th><th>Precision</th><th>Recall (Failures)</th><th>Deceptive Caught</th><th>Missed</th><th>Agreement</th></tr></thead><tbody>` +
-          Object.entries(res.deep2.evaluators).map(([k, v]) => `<tr><td class="mono">${k}</td><td class="num">${v.precision} (${v.precision_count})</td><td class="num">${v.recall} (${v.recall_count})</td><td class="num"><strong>${v.deceptive_success_caught}</strong></td><td class="num">${v.missed_violations}</td><td class="num">${v.label_agreement}</td></tr>`).join("") +
-          `</tbody></table>`);
+        parts.push(`<div class="row-title" style="margin-bottom:8px">Deep Investigation 2: Four Evaluators on 18 Frozen Traces</div><div class="table-wrap"><table class="data-table"><thead><tr><th>Evaluator</th><th>Precision</th><th>Recall (Failures)</th><th>Deceptive Caught</th><th>Missed</th><th>Agreement</th></tr></thead><tbody>` +
+          Object.entries(res.deep2.evaluators).map(([k, v]) => `<tr><td class="mono">${escapeHtml(k)}</td><td class="num">${v.precision} (${v.precision_count})</td><td class="num">${v.recall} (${v.recall_count})</td><td class="num"><strong>${v.deceptive_success_caught}</strong></td><td class="num">${v.missed_violations}</td><td class="num">${v.label_agreement}</td></tr>`).join("") +
+          `</tbody></table></div>`);
       }
       if (parts.length) document.getElementById("evalSummary").innerHTML = parts.join("");
     }
 
+    async function loadReport() {
+      const data = await api("/api/report");
+      state.reportLoaded = true;
+      const lines = (data.markdown || "").split("\n");
+      let html = "", inPre = false, preBuf = [], tableBuf = [];
+      const flushTable = () => {
+        if (!tableBuf.length) return;
+        const rows = tableBuf.map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+        const head = rows[0] || [];
+        const body = rows.slice(1).filter(r => !r.every(c => /^:?-+:?$/.test(c)));
+        html += `<div class="table-wrap" style="margin:12px 0"><table class="data-table"><thead><tr>` +
+          head.map(c => `<th>${inlineMd(c)}</th>`).join("") + `</tr></thead><tbody>` +
+          body.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("") +
+          `</tbody></table></div>`;
+        tableBuf = [];
+      };
+      for (const raw of lines) {
+        if (raw.startsWith("```")) {
+          flushTable();
+          if (inPre) {
+            html += `<pre class="mono">${escapeHtml(preBuf.join("\n"))}</pre>`;
+            preBuf = []; inPre = false;
+          } else { inPre = true; }
+          continue;
+        }
+        if (inPre) { preBuf.push(raw); continue; }
+        const s = raw.trim();
+        if (s.startsWith("|")) { tableBuf.push(s); continue; }
+        flushTable();
+        if (!s) continue;
+        if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--line);margin:20px 0" />`;
+        else if (s.startsWith("### ")) html += `<h3>${inlineMd(s.slice(4))}</h3>`;
+        else if (s.startsWith("## ")) html += `<h2>${inlineMd(s.slice(3))}</h2>`;
+        else if (s.startsWith("# ")) html += `<h1>${inlineMd(s.slice(2))}</h1>`;
+        else if (s.startsWith("- ")) html += `<p style="margin:4px 0 4px 16px">&bull; ${inlineMd(s.slice(2))}</p>`;
+        else if (s.startsWith("> ")) html += `<blockquote class="court-quote">${inlineMd(s.slice(2))}</blockquote>`;
+        else html += `<p style="margin:8px 0">${inlineMd(s)}</p>`;
+      }
+      flushTable();
+      document.getElementById("reportContainer").innerHTML = html;
+    }
+
+    function inlineMd(s) {
+      return escapeHtml(s)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
     function escapeHtml(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g, "&quot;");
     }
 
     init();

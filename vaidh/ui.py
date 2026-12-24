@@ -231,6 +231,12 @@ def call_unit_endpoint(body: UnitCallBody) -> dict[str, Any]:
     return _CORPUS.call_unit(body.unit_id, body.document_id)
 
 
+@app.get("/api/report")
+def get_report() -> dict[str, str]:
+    p = PROJECT_ROOT / "REPORT.md"
+    return {"markdown": p.read_text(encoding="utf-8") if p.exists() else "REPORT.md not found."}
+
+
 @app.get("/api/results")
 def get_results() -> dict[str, Any]:
     out: dict[str, Any] = {"csv_rows": [], "common": {}, "deep2": None}

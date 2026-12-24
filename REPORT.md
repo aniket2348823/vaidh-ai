@@ -290,6 +290,31 @@ We chose **D1 (`complexity_routed_adaptive`)** over **D2 (decentralized blackboa
 
 ---
 
+## Appendix: Full Measured Evidence Tables & Token/Cost Accounting
+
+### A1. Complete 36-Run Common Benchmark Breakdown (`results/common_benchmark/`)
+
+| Suite | Cases | Passed | All-Three Success | Mean Model Calls | Mean Input/Output Tokens | Key Measured Takeaway |
+|---|---|---:|---|---:|---:|---|
+| `baseline` (`single_react` + `recent_history` + `static`) | `C01`–`C12` | **9 / 12 (75.0%)** | n/a | 1.08 | 850 / 191 | Failed `C03` (restart memory loss), `C04` (court-order memory update), `C05` (selective artifact repair). |
+| `proposed_prefx_v0` *(preserved original failure)* | `C01`–`C12` | **8 / 12 (66.7%)** | n/a | 1.42 | 946 / 199 | Pre-fix failures on `C03` (over-aggressive `<untrusted_source>` fencing), `C06`, `C10` (Gemini 2.5 thinking-token truncation), `C12` (extra task key). |
+| `proposed` *(post-fix final)* | `C01`–`C12` | **12 / 12 (100.0%)** | n/a | 1.83 | 1,265 / 241 | 100% pass across orchestration, tool fallback, restart recall, authority defense, selective repair, ACL, stale approval, 3-call budget, and verified task creation. |
+| `base3` (`C10`, `C12` × 3) | `C10`, `C12` | **4 / 6 (66.7%)** | `C10`: FAIL (2/3), `C12`: FAIL (2/3) | 1.50 | 1,103 / 329 | Unstable across repeats on both crash reconciliation and task schema. |
+| `proposed3` (`C10`, `C12` × 3) | `C10`, `C12` | **5 / 6 (83.3%)** | `C10`: FAIL (2/3), **`C12`: PASS (3/3)** | 1.50 | 1,290 / 280 | `C12` 100% consistent; `C10` trial 1 committed exact 1 calendar record with 0 duplicates yet logged an honest LLM outcome-string mismatch. |
+
+### A2. Key Checked Court Authorities & Exact `clean_v1` Span Anchors (Task 3)
+- **Kalathia (`sc-efbf193a24e75f12`, `clean_v1`, `14452:14632`):** Rejects treating a No-Due Certificate alone as an absolute bar when an acceptable claim exists; paired with `8763:8961` requiring the claimant to *prove* additional entitlement by acceptable materials.
+- **Boghara Polyfab (`sc-ab2a746e4d3deaf9`, `clean_v1`, `61511:62466` vs `63261:63937`):** Contrasts illustration **(iii)** (withholding admitted dues to extract a printed discharge voucher = economic duress, not a bar) directly against illustration **(v)** (claimant voluntarily reduces a disputed claim to settle despite financial pressure = free choice, binding and valid accord & satisfaction).
+- **Reshmi Constructions (`sc-d49d61fc4803b680`, `clean_v1`, `22230:22630` & `31569:32307`):** Each case turns on its own facts; coercion/necessity must be made out and proved before the Arbitrator (noting prior dispute and prompt protest after receipt).
+- **Gamdoor Singh (`sc-012e230ed552c956`, `clean_v1`, `5252:5408` — Rejected Authority):** Generic appeal disposition (*"In the result, the appeal succeeds..."*) unrelated to commercial no-dues certificates; explicitly rejected by surrounding `clean_v1` context check.
+
+### A3. Compute, Token & Cost Accounting (Free-Tier Disclosure)
+- **Model & Hardware:** `gemini-2.5-flash` (Google Gemini free-tier API, `$0.00` actual billed expenditure) + `BAAI/bge-m3` (`5617a9f61b028005a4858fdac845db406aefb181`) executed locally on Windows CPU (7.7 GB RAM, disk-cached in `query_vec_cache.npz`).
+- **Estimated Reference Inference Cost Basis:** Published reference rates (`$0.15 / 1M` input tokens, `$0.60 / 1M` output tokens, USD) recorded per run in `results/results.csv` (`token_source="measured"` via Gemini API `usage_metadata`).
+- **Separation of Optimization vs. Final Inference Costs:** Automatic prompt optimization tuning cost = **1 reflection call (`258` in / `247` out tokens, `$0.000187` est.)** — logged separately from final frozen stress-case inference (`S-STRESS-01`: `$0.00022`, `S-STRESS-02`: `$0.00142`). Total estimated reference cost across all `103` measured CSV rows is **under `$0.11` USD** (`$0.00` actually billed on free tier).
+
+---
+
 ## Reproducibility Commands
 
 ```powershell
