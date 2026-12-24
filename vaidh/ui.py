@@ -174,7 +174,11 @@ def ask_workspace(body: QueryBody) -> dict[str, Any]:
     )
     llm = LLMGateway(cfg.model_config, usage, use_cache=False)
     engine = AgentEngine(cfg=cfg, store=store, llm=llm, usage=usage, corpus=_CORPUS, approver_scopes=actors)
-    req = _STORY["requests_by_id"].get(body.request_id) or {"request_id": body.request_id or "UI-REQ", "actor_id": body.actor_id, "kind": "request", "text": body.text}
+    preset = _STORY["requests_by_id"].get(body.request_id) if body.request_id else None
+    if preset and preset.get("text", "").strip() == body.text.strip():
+        req = preset
+    else:
+        req = {"request_id": body.request_id or "UI-REQ", "actor_id": body.actor_id, "kind": "request", "text": body.text}
     out = _handle_story_request_in_worker(engine, actor, req)
     trace = store.get_trace()[-40:]
     store.close()

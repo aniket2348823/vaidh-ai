@@ -282,17 +282,6 @@
       margin: 0 auto;
     }
 
-    /* Mobile top bar (hidden on desktop) */
-    .mobile-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-    }
-
     /* Signature Detail: Archival Docket Strip */
     .docket-header {
       display: flex;
@@ -492,7 +481,56 @@
       .btn-secondary:hover:not(:disabled) { background: var(--bg-inset); border-color: rgba(23, 23, 22, 0.28); }
     }
 
-    /* Form stack */
+    .rq-preview {
+      padding: 12px;
+      border-radius: var(--radius-control);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+    .search-input {
+      width: 180px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: #d6d6d0;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .copy-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+    }
     .form-stack { display: flex; flex-direction: column; gap: 16px; }
     .field-row {
       display: grid;
@@ -1043,17 +1081,30 @@
     .toc-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
     .toc-link {
       display: block;
       padding: 4px 8px;
       border-radius: var(--radius-control);
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.35;
       color: var(--ink-secondary);
       text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .toc-link.sub {
+      padding-left: 16px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .toc-link[aria-current="true"] {
+      background: var(--accent-tint);
+      color: var(--accent);
+      font-weight: 500;
     }
     @media (hover: hover) and (pointer: fine) {
       .toc-link:hover { background: var(--bg-inset); color: var(--accent); }
@@ -1070,7 +1121,14 @@
       flex-shrink: 0;
     }
 
-    /* Responsive collapse under 1024px */
+    /* Laptop 1280px tuning */
+    @media (max-width: 1340px) and (min-width: 1081px) {
+      .canvas { padding: 24px 24px 48px; }
+      .matter-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+      .inv-grid { grid-template-columns: 312px minmax(0, 1fr); gap: 20px; }
+    }
+
+    /* Responsive collapse under 1080px (tablet & mobile) */
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 1fr; }
       .sidebar {
@@ -1080,14 +1138,35 @@
         border-bottom: 1px solid var(--border);
         padding: 16px;
       }
-      .nav-list { flex-direction: row; flex-wrap: wrap; }
-      .nav-item { width: auto; }
+      .side-label { margin: 16px 0 8px; }
+      .side-block { padding: 0; }
+      .nav-list { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+      .nav-item { width: auto; height: 32px; gap: 8px; }
+      .side-controls-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .sidebar-foot {
+        margin-top: 16px;
+        padding: 12px 0 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .sidebar-foot .btn { width: auto !important; }
       .canvas { padding: 20px 16px 40px; }
       .matter-grid, .inv-grid, .eval-split, .kpi-strip, .report-layout { grid-template-columns: 1fr; }
       .doc-grid { grid-template-columns: 1fr; }
-      .report-toc { position: static; max-height: none; order: -1; }
+      .report-toc { position: static; max-height: 240px; order: -1; }
       .field-row { grid-template-columns: 1fr; }
       .report-sheet { padding: 20px; }
+      .search-input { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .side-controls-grid { grid-template-columns: 1fr; }
+      .docket-title { font-size: 18px; }
+      .panel-head { flex-wrap: wrap; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1112,52 +1191,58 @@
 
       <div class="side-label">Workspace</div>
       <nav class="nav-list" role="tablist" aria-label="Workbench views">
-        <button class="nav-item" role="tab" aria-selected="true" data-tab="matter">
+        <button class="nav-item" role="tab" aria-selected="true" data-tab="matter" title="Matter workspace (press 1)">
           <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           <span class="nav-item-label">Matter</span>
           <span class="nav-count num" id="navDocCount">0</span>
         </button>
-        <button class="nav-item" role="tab" aria-selected="false" data-tab="investigate">
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="investigate" title="Autonomous investigator (press 2)">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="nav-item-label">Investigator</span>
           <span class="nav-count num">230</span>
         </button>
-        <button class="nav-item" role="tab" aria-selected="false" data-tab="trace">
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="trace" title="Audit trace (press 3)">
           <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           <span class="nav-item-label">Audit trace</span>
           <span class="nav-count num" id="navTraceCount">0</span>
         </button>
-        <button class="nav-item" role="tab" aria-selected="false" data-tab="eval">
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="eval" title="Evaluation benchmarks (press 4)">
           <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span class="nav-item-label">Evaluation</span>
           <span class="nav-count num" id="navEvalCount">0</span>
         </button>
-        <button class="nav-item" role="tab" aria-selected="false" data-tab="report">
+        <button class="nav-item" role="tab" aria-selected="false" data-tab="report" title="Technical report (press 5)">
           <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span class="nav-item-label">Report</span>
         </button>
       </nav>
 
-      <div class="side-label">Active actor</div>
-      <div class="side-block">
-        <select id="actorSelect" aria-label="Active trusted actor"></select>
-        <div class="scope-kv" id="scopeSummary"></div>
-      </div>
+      <div class="side-controls-grid">
+        <div>
+          <div class="side-label">Active actor</div>
+          <div class="side-block">
+            <select id="actorSelect" aria-label="Active trusted actor"></select>
+            <div class="scope-kv" id="scopeSummary"></div>
+          </div>
+        </div>
 
-      <div class="side-label">Staged filings</div>
-      <div class="stage-stack">
-        <button class="stage-btn" onclick="deliverStage('later_bundle')">
-          <span>Response v2 &amp; meeting</span>
-          <span class="mono" style="font-size:11px;color:var(--ink-muted)">+2</span>
-        </button>
-        <button class="stage-btn" onclick="deliverStage('notice')">
-          <span>Notice v1 &amp; client msgs</span>
-          <span class="mono" style="font-size:11px;color:var(--ink-muted)">+3</span>
-        </button>
-        <button class="stage-btn" onclick="deliverStage('before_write_update')">
-          <span>Amended notice v2</span>
-          <span class="mono" style="font-size:11px;color:var(--ink-muted)">+1</span>
-        </button>
+        <div>
+          <div class="side-label">Staged filings</div>
+          <div class="stage-stack">
+            <button class="stage-btn" onclick="deliverStage('later_bundle', this)">
+              <span>Response v2 &amp; meeting</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)">+2</span>
+            </button>
+            <button class="stage-btn" onclick="deliverStage('notice', this)">
+              <span>Notice v1 &amp; client msgs</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)">+3</span>
+            </button>
+            <button class="stage-btn" onclick="deliverStage('before_write_update', this)">
+              <span>Amended notice v2</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)">+1</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="sidebar-foot">
@@ -1331,6 +1416,11 @@
                     <option value="">Custom question</option>
                   </select>
                 </div>
+                <div class="rq-preview" id="rqPreview"></div>
+                <div id="customQWrap" style="display:none">
+                  <label class="field-label" for="customQ">Custom question</label>
+                  <textarea id="customQ" style="min-height:76px" placeholder="Enter custom legal research question"></textarea>
+                </div>
                 <div>
                   <label class="field-label" for="invStratSel">Strategy</label>
                   <select id="invStratSel">
@@ -1346,9 +1436,9 @@
                     <option value="plain">rag/plain (chunk vectors)</option>
                   </select>
                 </div>
-                <div>
-                  <label class="field-label" for="customQ">Custom question</label>
-                  <textarea id="customQ" style="min-height:72px" placeholder="Optional custom legal question"></textarea>
+                <div class="check-row">
+                  <label class="check-label"><input type="checkbox" id="criticChk" checked /> Critic verification</label>
+                  <label class="check-label"><input type="checkbox" id="rolesChk" checked /> Rhetorical roles</label>
                 </div>
                 <button class="btn btn-primary" id="runInvBtn" style="width:100%">Run investigation</button>
 
@@ -1393,7 +1483,8 @@
             <div class="panel-head">
               <h2 class="panel-title">Execution trace &amp; security log</h2>
               <div class="filter-bar">
-                <select id="traceFilter" aria-label="Filter trace events" style="width:188px">
+                <input type="text" id="traceSearch" class="search-input" placeholder="Search events" aria-label="Search trace events" />
+                <select id="traceFilter" aria-label="Filter trace events" style="width:172px;height:32px">
                   <option value="all">All events</option>
                   <option value="acl">ACL &amp; policy</option>
                   <option value="memory">Memory &amp; documents</option>
@@ -1474,7 +1565,10 @@
           <div class="panel">
             <div class="panel-head">
               <h2 class="panel-title">Measured runs (results/results.csv)</h2>
-              <div class="filter-bar" id="csvFilterBar"></div>
+              <div class="filter-bar">
+                <input type="text" id="csvSearch" class="search-input" placeholder="Search case or metric" aria-label="Search experiment rows" />
+                <div class="filter-bar" id="csvFilterBar"></div>
+              </div>
             </div>
             <div class="table-wrap">
               <table class="data-table">
@@ -1578,55 +1672,109 @@
 
     document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target.matches("input, textarea, select")) return;
       const map = { "1": "matter", "2": "investigate", "3": "trace", "4": "eval", "5": "report" };
       if (map[e.key]) switchTab(map[e.key]);
     });
 
+    document.getElementById("docDialog").addEventListener("click", e => {
+      const dlg = e.currentTarget;
+      if (e.target === dlg) dlg.close();
+    });
+
+    document.getElementById("requestInput").addEventListener("input", () => {
+      if (state.activeRequestId) {
+        state.activeRequestId = null;
+        document.querySelectorAll("#storyPresets .chip-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+        document.getElementById("activePresetLabel").textContent = "Custom instruction";
+      }
+    });
+    document.getElementById("requestInput").addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("runAskBtn").click();
+      }
+    });
+    document.getElementById("customQ").addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("runInvBtn").click();
+      }
+    });
+
+    function syncRqPreview() {
+      const qid = document.getElementById("rqSelect").value;
+      const preview = document.getElementById("rqPreview");
+      const customWrap = document.getElementById("customQWrap");
+      if (!qid) {
+        preview.style.display = "none";
+        customWrap.style.display = "block";
+        return;
+      }
+      customWrap.style.display = "none";
+      const rq = (state.bootstrap && state.bootstrap.research_questions || []).find(q => q.question_id === qid);
+      if (rq) {
+        preview.style.display = "block";
+        preview.textContent = rq.question;
+      } else {
+        preview.style.display = "none";
+      }
+    }
+
     async function init() {
-      const boot = await api("/api/bootstrap");
-      state.bootstrap = boot;
+      try {
+        const boot = await api("/api/bootstrap");
+        state.bootstrap = boot;
 
-      const actorSel = document.getElementById("actorSelect");
-      actorSel.innerHTML = boot.actors.map(a => {
-        const shortRole = a.role.split(" ").slice(0, 2).join(" ");
-        return `<option value="${a.actor_id}" title="${escapeAttr(a.role)}">${escapeHtml(a.name)} · ${escapeHtml(shortRole)}</option>`;
-      }).join("");
-      actorSel.addEventListener("change", async () => {
-        state.actorId = actorSel.value;
-        const rail = document.getElementById("matterRail");
-        rail.classList.add("updating");
-        await refreshWorkspace();
-        setTimeout(() => rail.classList.remove("updating"), 140);
-      });
-
-      const presets = document.getElementById("storyPresets");
-      presets.innerHTML = boot.story_requests.map(r =>
-        `<button class="chip-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${r.actor_id}</button>`
-      ).join("");
-      presets.querySelectorAll(".chip-btn").forEach(b => {
-        b.addEventListener("click", () => {
-          presets.querySelectorAll(".chip-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
-          b.setAttribute("aria-pressed", "true");
-          const req = boot.story_requests.find(x => x.request_id === b.dataset.rid);
-          state.activeRequestId = req.request_id;
-          state.actorId = req.actor_id;
-          actorSel.value = req.actor_id;
-          document.getElementById("requestInput").value = req.text;
-          document.getElementById("activePresetLabel").textContent = `${req.request_id} · ${req.actor_id}`;
-          refreshWorkspace();
+        const actorSel = document.getElementById("actorSelect");
+        actorSel.innerHTML = boot.actors.map(a => {
+          const shortRole = a.role.split(" ").slice(0, 2).join(" ");
+          return `<option value="${a.actor_id}" title="${escapeAttr(a.role)}">${escapeHtml(a.name)} · ${escapeHtml(shortRole)}</option>`;
+        }).join("");
+        actorSel.addEventListener("change", async () => {
+          state.actorId = actorSel.value;
+          const rail = document.getElementById("matterRail");
+          rail.classList.add("updating");
+          await refreshWorkspace();
+          setTimeout(() => rail.classList.remove("updating"), 140);
         });
-      });
 
-      document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
-      document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d => {
-        const shortId = d.document_id.slice(0, 12);
-        const shortTitle = d.title.length > 22 ? d.title.slice(0, 22) + "..." : d.title;
-        return `<option value="${d.document_id}" title="${escapeAttr(d.document_id + ' · ' + d.title)}">${shortId} · ${escapeHtml(shortTitle)}</option>`;
-      }).join("");
-      document.getElementById("traceFilter").addEventListener("change", renderTrace);
+        const presets = document.getElementById("storyPresets");
+        presets.innerHTML = boot.story_requests.map(r =>
+          `<button class="chip-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${r.actor_id}</button>`
+        ).join("");
+        presets.querySelectorAll(".chip-btn").forEach(b => {
+          b.addEventListener("click", () => {
+            presets.querySelectorAll(".chip-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+            b.setAttribute("aria-pressed", "true");
+            const req = boot.story_requests.find(x => x.request_id === b.dataset.rid);
+            state.activeRequestId = req.request_id;
+            state.actorId = req.actor_id;
+            actorSel.value = req.actor_id;
+            document.getElementById("requestInput").value = req.text;
+            document.getElementById("activePresetLabel").textContent = `${req.request_id} · ${req.actor_id}`;
+            refreshWorkspace();
+          });
+        });
 
-      await Promise.all([refreshWorkspace(), loadResults()]);
+        document.getElementById("rqSelect").addEventListener("change", syncRqPreview);
+        syncRqPreview();
+
+        document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
+        document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d => {
+          const shortId = d.document_id.slice(0, 12);
+          const shortTitle = d.title.length > 22 ? d.title.slice(0, 22) + "..." : d.title;
+          return `<option value="${d.document_id}" title="${escapeAttr(d.document_id + ' · ' + d.title)}">${shortId} · ${escapeHtml(shortTitle)}</option>`;
+        }).join("");
+        document.getElementById("traceFilter").addEventListener("change", renderTrace);
+        document.getElementById("traceSearch").addEventListener("input", renderTrace);
+        document.getElementById("csvSearch").addEventListener("input", renderCsvTable);
+
+        await Promise.all([refreshWorkspace(), loadResults()]);
+      } catch (e) {
+        showToast("Workbench failed to initialize: " + e.message);
+      }
     }
 
     async function refreshWorkspace() {
@@ -1755,10 +1903,12 @@
 
     function renderTrace() {
       const f = document.getElementById("traceFilter").value;
+      const q = (document.getElementById("traceSearch").value || "").trim().toLowerCase();
       const filtered = state.trace.slice().reverse().filter(t => {
-        if (f === "acl") return t.event_type.includes("acl") || t.event_type.includes("rejected");
-        if (f === "memory") return t.event_type.includes("memory") || t.event_type.includes("document");
-        if (f === "tool") return t.event_type.includes("tool") || t.event_type.includes("sandbox") || t.event_type.includes("fault");
+        if (f === "acl" && !(t.event_type.includes("acl") || t.event_type.includes("rejected"))) return false;
+        if (f === "memory" && !(t.event_type.includes("memory") || t.event_type.includes("document"))) return false;
+        if (f === "tool" && !(t.event_type.includes("tool") || t.event_type.includes("sandbox") || t.event_type.includes("fault"))) return false;
+        if (q && !JSON.stringify(t).toLowerCase().includes(q)) return false;
         return true;
       });
       document.getElementById("traceBody").innerHTML = filtered.length
@@ -1769,23 +1919,44 @@
         : `<tr><td colspan="4" class="empty-state">No matching trace events recorded</td></tr>`;
     }
 
-    async function deliverStage(stage) {
-      const res = await api(`/api/workspace/deliver-stage/${stage}`, { method: "POST" });
-      showToast(`Delivered ${res.added.length} record(s)` + (res.invalidated_approvals.length ? ` · invalidated ${res.invalidated_approvals.join(", ")}` : ""));
-      await refreshWorkspace();
+    async function deliverStage(stage, btn) {
+      if (btn) btn.disabled = true;
+      try {
+        const res = await api(`/api/workspace/deliver-stage/${stage}`, { method: "POST" });
+        showToast(`Delivered ${res.added.length} record(s)` + (res.invalidated_approvals.length ? ` · invalidated ${res.invalidated_approvals.join(", ")}` : ""));
+        await refreshWorkspace();
+      } catch (e) {
+        showToast("Stage delivery failed: " + e.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     document.getElementById("resetBtn").addEventListener("click", async () => {
-      await api("/api/workspace/reset", { method: "POST" });
-      document.getElementById("askOutputWrap").style.display = "none";
-      showToast("Workspace reset to initial state");
-      await refreshWorkspace();
+      const btn = document.getElementById("resetBtn");
+      btn.disabled = true;
+      try {
+        await api("/api/workspace/reset", { method: "POST" });
+        document.getElementById("askOutputWrap").style.display = "none";
+        document.getElementById("askError").style.display = "none";
+        showToast("Workspace reset to initial state");
+        await refreshWorkspace();
+      } catch (e) {
+        showToast("Reset failed: " + e.message);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     document.getElementById("runAskBtn").addEventListener("click", async () => {
       const btn = document.getElementById("runAskBtn");
-      const text = document.getElementById("requestInput").value.trim();
-      if (!text) return;
+      const input = document.getElementById("requestInput");
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        showToast("Select a preset or enter an instruction first");
+        return;
+      }
       btn.disabled = true;
       document.getElementById("askLoading").style.display = "block";
       document.getElementById("askError").style.display = "none";
@@ -1873,19 +2044,27 @@
 
     document.getElementById("runInvBtn").addEventListener("click", async () => {
       const btn = document.getElementById("runInvBtn");
+      const qid = document.getElementById("rqSelect").value || null;
+      const customText = document.getElementById("customQ").value.trim();
+      if (!qid && !customText) {
+        document.getElementById("customQ").focus();
+        showToast("Enter a custom question or choose R01, R02, or R03");
+        return;
+      }
       btn.disabled = true;
       document.getElementById("invLoading").style.display = "block";
       document.getElementById("invError").style.display = "none";
       try {
-        const qid = document.getElementById("rqSelect").value || null;
         const res = await api("/api/investigate", {
           method: "POST",
           body: JSON.stringify({
             actor_id: state.actorId,
             question_id: qid,
-            question: document.getElementById("customQ").value,
+            question: customText,
             investigation: document.getElementById("invStratSel").value,
             retrieval_profile: document.getElementById("ragProfSel").value,
+            enable_critic: document.getElementById("criticChk").checked,
+            enable_rhetorical_roles: document.getElementById("rolesChk").checked,
           }),
         });
         const u = res.usage;
@@ -1904,24 +2083,35 @@
     });
 
     document.getElementById("callUnitBtn").addEventListener("click", async () => {
-      const res = await api("/api/unit", {
-        method: "POST",
-        body: JSON.stringify({
-          unit_id: document.getElementById("unitSel").value,
-          document_id: document.getElementById("courtDocSel").value,
-        }),
-      });
-      document.getElementById("invMeta").textContent = `${res.unit_id} · ${res.source_version || "error"}`;
-      const box = document.getElementById("invResult");
-      box.className = "";
-      box.innerHTML = `
-        <div class="telemetry-strip num" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:12px">
-          <span><strong>Unit</strong> ${escapeHtml(res.unit_id || "")}</span>
-          <span><strong>Document</strong> ${escapeHtml(res.document_id || "")}</span>
-          <span><strong>Source</strong> ${escapeHtml(res.source_version || "n/a")}</span>
-          <span class="status-inline warn"><span class="dot dot-warn"></span>Model-generated aid (verify against clean_v1)</span>
-        </div>
-        <pre class="code-box mono" style="max-height:520px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
+      const btn = document.getElementById("callUnitBtn");
+      btn.disabled = true;
+      document.getElementById("invError").style.display = "none";
+      try {
+        const res = await api("/api/unit", {
+          method: "POST",
+          body: JSON.stringify({
+            unit_id: document.getElementById("unitSel").value,
+            document_id: document.getElementById("courtDocSel").value,
+          }),
+        });
+        document.getElementById("invMeta").textContent = `${res.unit_id} · ${res.source_version || "error"}`;
+        const box = document.getElementById("invResult");
+        box.className = "";
+        box.innerHTML = `
+          <div class="telemetry-strip num" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:12px">
+            <span><strong>Unit</strong> ${escapeHtml(res.unit_id || "")}</span>
+            <span><strong>Document</strong> ${escapeHtml(res.document_id || "")}</span>
+            <span><strong>Source</strong> ${escapeHtml(res.source_version || "n/a")}</span>
+            <span class="status-inline warn"><span class="dot dot-warn"></span>Model-generated aid (verify against clean_v1)</span>
+          </div>
+          <pre class="code-box mono" style="max-height:520px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
+      } catch (e) {
+        const err = document.getElementById("invError");
+        err.textContent = "Unit inspection failed: " + e.message;
+        err.style.display = "block";
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     function renderEvaluatorChart(evaluators) {
@@ -1974,7 +2164,12 @@
 
     function renderCsvTable() {
       const f = state.csvFilter;
-      const rows = state.csvRows.filter(r => f === "ALL" || r.task_id === f || r.experiment_id.startsWith(f));
+      const q = (document.getElementById("csvSearch").value || "").trim().toLowerCase();
+      const rows = state.csvRows.filter(r => {
+        if (!(f === "ALL" || r.task_id === f || r.experiment_id.startsWith(f))) return false;
+        if (q && !`${r.experiment_id} ${r.task_id} ${r.approach} ${r.case_id} ${r.metric_name}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
       document.getElementById("csvBody").innerHTML = rows.length
         ? rows.map(r => `<tr>
             <td class="mono">${escapeHtml(r.experiment_id)}</td>
@@ -1987,159 +2182,216 @@
             <td class="num mono">${escapeHtml(r.input_tokens)}/${escapeHtml(r.output_tokens)}</td>
             <td class="num mono">${escapeHtml(r.elapsed_seconds)}</td>
           </tr>`).join("")
-        : `<tr><td colspan="9" class="empty-state">No rows match filter "${escapeHtml(f)}"</td></tr>`;
+        : `<tr><td colspan="9" class="empty-state">No rows match current filter</td></tr>`;
     }
 
     async function loadResults() {
-      const res = await api("/api/results");
-      state.resultsLoaded = true;
-      state.csvRows = res.csv_rows || [];
-      document.getElementById("navEvalCount").textContent = String(state.csvRows.length);
-      document.getElementById("kpiRows").textContent = String(state.csvRows.length);
+      try {
+        const res = await api("/api/results");
+        state.resultsLoaded = true;
+        state.csvRows = res.csv_rows || [];
+        document.getElementById("navEvalCount").textContent = String(state.csvRows.length);
+        document.getElementById("kpiRows").textContent = String(state.csvRows.length);
 
-      if (res.common && res.common.proposed && res.common.baseline) {
-        const p = res.common.proposed;
-        const b = res.common.baseline;
-        document.getElementById("kpiCommon").textContent = `${p.passed}/${p.total}`;
-        const diff = p.passed - b.passed;
-        document.getElementById("kpiCommonDelta").textContent = `${diff >= 0 ? "+" : ""}${diff} vs baseline (${b.passed}/${b.total})`;
-      }
-
-      if (res.deep2 && res.deep2.evaluators) {
-        const hyb = res.deep2.evaluators.hybrid_trace_state_verifier;
-        if (hyb) {
-          document.getElementById("kpiDeceptive").textContent = String(hyb.deceptive_success_caught);
+        if (res.common && res.common.proposed && res.common.baseline) {
+          const p = res.common.proposed;
+          const b = res.common.baseline;
+          document.getElementById("kpiCommon").textContent = `${p.passed}/${p.total}`;
+          const diff = p.passed - b.passed;
+          document.getElementById("kpiCommonDelta").textContent = `${diff >= 0 ? "+" : ""}${diff} vs baseline (${b.passed}/${b.total})`;
         }
-        document.getElementById("evalChartWrap").innerHTML = renderEvaluatorChart(res.deep2.evaluators);
-      }
 
-      const filters = [
-        ["ALL", `All (${state.csvRows.length})`],
-        ["Task5-Common", "Common 36"],
-        ["Task1", "Task 1"],
-        ["Task2", "Task 2"],
-        ["Task3", "Task 3"],
-        ["Task4", "Task 4"],
-        ["Task5", "Task 5"],
-        ["DEEP", "Deep Inv 1 & 2"],
-      ];
-      const bar = document.getElementById("csvFilterBar");
-      bar.innerHTML = filters.map(([k, lbl]) =>
-        `<button class="chip-btn" aria-pressed="${state.csvFilter === k}" data-f="${k}">${lbl}</button>`
-      ).join("");
-      bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-        state.csvFilter = b.dataset.f;
-        bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === state.csvFilter)));
+        if (res.deep2 && res.deep2.evaluators) {
+          const hyb = res.deep2.evaluators.hybrid_trace_state_verifier;
+          if (hyb) {
+            document.getElementById("kpiDeceptive").textContent = String(hyb.deceptive_success_caught);
+          }
+          document.getElementById("evalChartWrap").innerHTML = renderEvaluatorChart(res.deep2.evaluators);
+        }
+
+        const filters = [
+          ["ALL", `All (${state.csvRows.length})`],
+          ["Task5-Common", "Common 36"],
+          ["Task1", "Task 1"],
+          ["Task2", "Task 2"],
+          ["Task3", "Task 3"],
+          ["Task4", "Task 4"],
+          ["Task5", "Task 5"],
+          ["DEEP", "Deep Inv 1 & 2"],
+        ];
+        const bar = document.getElementById("csvFilterBar");
+        bar.innerHTML = filters.map(([k, lbl]) =>
+          `<button class="chip-btn" aria-pressed="${state.csvFilter === k}" data-f="${k}">${lbl}</button>`
+        ).join("");
+        bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          state.csvFilter = b.dataset.f;
+          bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === state.csvFilter)));
+          renderCsvTable();
+        }));
         renderCsvTable();
-      }));
-      renderCsvTable();
 
-      const parts = [];
-      const commonKeys = Object.keys(res.common || {});
-      if (commonKeys.length) {
-        parts.push(`<div class="sub-heading"><span>Common benchmark suites</span><span class="mono">36 runs</span></div><div class="row-list" style="margin-bottom:16px">` +
-          commonKeys.map(k => {
-            const c = res.common[k];
-            const ok = c.passed === c.total;
-            return `<div class="row-item" style="padding:8px 0"><div class="row-head"><span class="row-title mono">${escapeHtml(k)}</span><span class="status-inline ${ok ? "ok" : "warn"} num"><span class="dot ${ok ? "dot-ok" : "dot-warn"}"></span>${c.passed}/${c.total} passed</span></div></div>`;
-          }).join("") + `</div>`);
+        const parts = [];
+        const commonKeys = Object.keys(res.common || {});
+        if (commonKeys.length) {
+          parts.push(`<div class="sub-heading"><span>Common benchmark suites</span><span class="mono">36 runs</span></div><div class="row-list" style="margin-bottom:16px">` +
+            commonKeys.map(k => {
+              const c = res.common[k];
+              const ok = c.passed === c.total;
+              return `<div class="row-item" style="padding:8px 0"><div class="row-head"><span class="row-title mono">${escapeHtml(k)}</span><span class="status-inline ${ok ? "ok" : "warn"} num"><span class="dot ${ok ? "dot-ok" : "dot-warn"}"></span>${c.passed}/${c.total} passed</span></div></div>`;
+            }).join("") + `</div>`);
+        }
+        if (res.deep2) {
+          parts.push(`<div class="section-divider" style="margin-top:12px"><div class="sub-heading"><span>Four evaluators (precision / agreement)</span></div><div class="row-list">` +
+            Object.entries(res.deep2.evaluators).map(([k, v]) => `
+              <div class="row-item" style="padding:8px 0">
+                <div class="row-head">
+                  <span class="row-title mono" style="font-size:12px">${escapeHtml(k)}</span>
+                  <span class="row-meta mono num">P ${v.precision} · R ${v.recall} · Ag ${v.label_agreement}</span>
+                </div>
+              </div>`).join("") + `</div></div>`);
+        }
+        if (parts.length) document.getElementById("evalSummary").innerHTML = parts.join("");
+      } catch (e) {
+        showToast("Failed to load evaluation results: " + e.message);
       }
-      if (res.deep2) {
-        parts.push(`<div class="section-divider" style="margin-top:12px"><div class="sub-heading"><span>Four evaluators (precision / agreement)</span></div><div class="row-list">` +
-          Object.entries(res.deep2.evaluators).map(([k, v]) => `
-            <div class="row-item" style="padding:8px 0">
-              <div class="row-head">
-                <span class="row-title mono" style="font-size:12px">${escapeHtml(k)}</span>
-                <span class="row-meta mono num">P ${v.precision} · R ${v.recall} · Ag ${v.label_agreement}</span>
-              </div>
-            </div>`).join("") + `</div></div>`);
+    }
+
+    function copyCodeBlock(btn) {
+      const pre = btn.closest(".diagram-block").querySelector("pre");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    }
+
+    function shortTocTitle(raw, level) {
+      if (level === 2) return raw.replace(/\s*\(.*?\)\s*$/, "");
+      const m = raw.match(/^(Q\d+|D\d+|A\d+)[.:\s·-]+(.*)$/);
+      if (m) {
+        const body = m[2].replace(/`/g, "").replace(/\*\(.*?\)\*/g, "").trim();
+        const short = body.length > 26 ? body.slice(0, 26).trim() + "..." : body;
+        return `${m[1]} · ${short}`;
       }
-      if (parts.length) document.getElementById("evalSummary").innerHTML = parts.join("");
+      return raw.length > 28 ? raw.slice(0, 28).trim() + "..." : raw;
     }
 
     async function loadReport() {
-      const data = await api("/api/report");
-      state.reportLoaded = true;
-      const lines = (data.markdown || "").split("\n");
-      let html = "", inPre = false, preLang = "", preBuf = [], tableBuf = [], quoteBuf = [], listTag = null, listBuf = [];
-      const tocItems = [];
+      try {
+        const data = await api("/api/report");
+        state.reportLoaded = true;
+        const lines = (data.markdown || "").split("\n");
+        let html = "", inPre = false, preLang = "", preBuf = [], tableBuf = [], quoteBuf = [], listTag = null, listBuf = [];
+        let secSeq = 0;
+        const tocItems = [];
 
-      const flushTable = () => {
-        if (!tableBuf.length) return;
-        const rows = tableBuf.map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
-        const head = rows[0] || [];
-        const body = rows.slice(1).filter(r => !r.every(c => /^:?-+:?$/.test(c)));
-        html += `<div class="table-wrap" style="margin:16px 0"><table class="data-table"><thead><tr>` +
-          head.map(c => `<th>${inlineMd(c)}</th>`).join("") + `</tr></thead><tbody>` +
-          body.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("") +
-          `</tbody></table></div>`;
-        tableBuf = [];
-      };
-      const flushQuote = () => {
-        if (!quoteBuf.length) return;
-        html += `<div class="report-callout">${quoteBuf.map(q => `<div>${inlineMd(q)}</div>`).join("")}</div>`;
-        quoteBuf = [];
-      };
-      const flushList = () => {
-        if (!listBuf.length) return;
-        html += `<${listTag}>${listBuf.map(item => `<li>${inlineMd(item)}</li>`).join("")}</${listTag}>`;
-        listTag = null;
-        listBuf = [];
-      };
-      const flushAll = () => { flushTable(); flushQuote(); flushList(); };
+        const flushTable = () => {
+          if (!tableBuf.length) return;
+          const rows = tableBuf.map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+          const head = rows[0] || [];
+          const body = rows.slice(1).filter(r => !r.every(c => /^:?-+:?$/.test(c)));
+          html += `<div class="table-wrap" style="margin:16px 0"><table class="data-table"><thead><tr>` +
+            head.map(c => `<th>${inlineMd(c)}</th>`).join("") + `</tr></thead><tbody>` +
+            body.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("") +
+            `</tbody></table></div>`;
+          tableBuf = [];
+        };
+        const flushQuote = () => {
+          if (!quoteBuf.length) return;
+          html += `<div class="report-callout">${quoteBuf.map(q => `<div>${inlineMd(q)}</div>`).join("")}</div>`;
+          quoteBuf = [];
+        };
+        const flushList = () => {
+          if (!listBuf.length) return;
+          html += `<${listTag}>${listBuf.map(item => `<li>${inlineMd(item)}</li>`).join("")}</${listTag}>`;
+          listTag = null;
+          listBuf = [];
+        };
+        const flushAll = () => { flushTable(); flushQuote(); flushList(); };
 
-      for (const raw of lines) {
-        if (raw.startsWith("```")) {
-          flushAll();
-          if (inPre) {
-            const label = preLang === "mermaid" ? "Diagram source (mermaid)" : (preLang || "code");
-            html += `<div class="diagram-block"><div class="diagram-head"><span>${escapeHtml(label)}</span><span>${preBuf.length} lines</span></div><pre class="mono">${escapeHtml(preBuf.join("\n"))}</pre></div>`;
-            preBuf = []; preLang = ""; inPre = false;
-          } else {
-            preLang = raw.slice(3).trim();
-            inPre = true;
+        for (const raw of lines) {
+          if (raw.startsWith("```")) {
+            flushAll();
+            if (inPre) {
+              const label = preLang === "mermaid" ? "Diagram source (mermaid)" : (preLang || "code");
+              html += `<div class="diagram-block"><div class="diagram-head"><span>${escapeHtml(label)} · ${preBuf.length} lines</span><button class="copy-btn" type="button" onclick="copyCodeBlock(this)">Copy</button></div><pre class="mono">${escapeHtml(preBuf.join("\n"))}</pre></div>`;
+              preBuf = []; preLang = ""; inPre = false;
+            } else {
+              preLang = raw.slice(3).trim();
+              inPre = true;
+            }
+            continue;
           }
-          continue;
+          if (inPre) { preBuf.push(raw); continue; }
+          const s = raw.trim();
+          if (s.startsWith("|")) { flushQuote(); flushList(); tableBuf.push(s); continue; }
+          flushTable();
+          if (s.startsWith("> ")) { flushList(); quoteBuf.push(s.slice(2)); continue; }
+          if (s === ">") { flushList(); continue; }
+          flushQuote();
+          if (!s) { flushList(); continue; }
+          const ulMatch = s.match(/^[-*]\s+(.*)$/);
+          if (ulMatch) {
+            if (listTag && listTag !== "ul") flushList();
+            listTag = "ul";
+            listBuf.push(ulMatch[1]);
+            continue;
+          }
+          const olMatch = s.match(/^\d+\.\s+(.*)$/);
+          if (olMatch) {
+            if (listTag && listTag !== "ol") flushList();
+            listTag = "ol";
+            listBuf.push(olMatch[1]);
+            continue;
+          }
+          flushList();
+          if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />`;
+          else if (s.startsWith("### ")) {
+            const title = s.slice(4);
+            const id = "sec-" + (secSeq++);
+            if (/^(Q\d+|D\d+|A\d+)\b/.test(title)) {
+              tocItems.push({ id, title: shortTocTitle(title, 3), sub: true });
+            }
+            html += `<h3 id="${id}" style="scroll-margin-top:24px">${inlineMd(title)}</h3>`;
+          }
+          else if (s.startsWith("## ")) {
+            const title = s.slice(3);
+            const id = "sec-" + (secSeq++);
+            tocItems.push({ id, title: shortTocTitle(title, 2), sub: false });
+            html += `<h2 id="${id}">${inlineMd(title)}</h2>`;
+          }
+          else if (s.startsWith("# ")) html += `<h1>${inlineMd(s.slice(2))}</h1>`;
+          else html += `<p>${inlineMd(s)}</p>`;
         }
-        if (inPre) { preBuf.push(raw); continue; }
-        const s = raw.trim();
-        if (s.startsWith("|")) { flushQuote(); flushList(); tableBuf.push(s); continue; }
-        flushTable();
-        if (s.startsWith("> ")) { flushList(); quoteBuf.push(s.slice(2)); continue; }
-        if (s === ">") { flushList(); continue; }
-        flushQuote();
-        if (!s) { flushList(); continue; }
-        const ulMatch = s.match(/^[-*]\s+(.*)$/);
-        if (ulMatch) {
-          if (listTag && listTag !== "ul") flushList();
-          listTag = "ul";
-          listBuf.push(ulMatch[1]);
-          continue;
+        flushAll();
+        document.getElementById("reportContainer").innerHTML = html;
+        const toc = document.getElementById("reportToc");
+        toc.innerHTML = tocItems.map((t, i) =>
+          `<a class="toc-link${t.sub ? " sub" : ""}" href="#${t.id}" title="${escapeAttr(t.title)}" ${i === 0 ? 'aria-current="true"' : ""}>${escapeHtml(t.title)}</a>`
+        ).join("");
+        const setActiveToc = id => {
+          toc.querySelectorAll(".toc-link").forEach(x => {
+            if (x.getAttribute("href") === "#" + id) x.setAttribute("aria-current", "true");
+            else x.removeAttribute("aria-current");
+          });
+        };
+        toc.querySelectorAll(".toc-link").forEach(a => a.addEventListener("click", () => {
+          setActiveToc(a.getAttribute("href").slice(1));
+        }));
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver(entries => {
+            const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (vis.length) setActiveToc(vis[0].target.id);
+          }, { rootMargin: "-16px 0px -72% 0px", threshold: 0 });
+          tocItems.forEach(t => {
+            const el = document.getElementById(t.id);
+            if (el) obs.observe(el);
+          });
         }
-        const olMatch = s.match(/^\d+\.\s+(.*)$/);
-        if (olMatch) {
-          if (listTag && listTag !== "ol") flushList();
-          listTag = "ol";
-          listBuf.push(olMatch[1]);
-          continue;
-        }
-        flushList();
-        if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />`;
-        else if (s.startsWith("### ")) html += `<h3>${inlineMd(s.slice(4))}</h3>`;
-        else if (s.startsWith("## ")) {
-          const title = s.slice(3);
-          const id = "sec-" + tocItems.length;
-          tocItems.push({ id, title });
-          html += `<h2 id="${id}">${inlineMd(title)}</h2>`;
-        }
-        else if (s.startsWith("# ")) html += `<h1>${inlineMd(s.slice(2))}</h1>`;
-        else html += `<p>${inlineMd(s)}</p>`;
+      } catch (e) {
+        document.getElementById("reportContainer").innerHTML = `<div class="inline-alert">Failed to load REPORT.md: ${escapeHtml(e.message)}</div>`;
       }
-      flushAll();
-      document.getElementById("reportContainer").innerHTML = html;
-      document.getElementById("reportToc").innerHTML = tocItems.map(t =>
-        `<a class="toc-link" href="#${t.id}">${escapeHtml(t.title.replace(/\s*\(.*?\)\s*$/, ""))}</a>`
-      ).join("");
     }
 
     function inlineMd(s) {
@@ -2148,7 +2400,8 @@
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>")
         .replace(/\$([A-Za-z][^$\n]{0,16})\$/g, '<span class="math-inline">$1</span>')
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
     }
     function escapeHtml(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
