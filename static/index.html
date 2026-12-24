@@ -2433,6 +2433,7 @@
           }
           flushList();
           if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />`;
+          else if (s.startsWith("#### ")) html += `<h4 style="font-size:13.5px;font-weight:500;margin:16px 0 8px;color:var(--ink-primary)">${inlineMd(s.slice(5))}</h4>`;
           else if (s.startsWith("### ")) {
             const title = s.slice(4);
             const id = "sec-" + (secSeq++);
