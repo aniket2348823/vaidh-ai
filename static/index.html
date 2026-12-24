@@ -17,10 +17,10 @@
       --bg-hover: rgba(23, 23, 22, 0.04);
       --bg-active: rgba(27, 54, 93, 0.08);
 
-      /* Three text roles only */
+      /* Three text roles only (all >= 4.5:1 WCAG AA on #ffffff and #f1f1ee) */
       --ink-primary: #171716;
-      --ink-secondary: #52524e;
-      --ink-muted: #767670;
+      --ink-secondary: #4e4e4a;
+      --ink-muted: #666660;
 
       /* Hairline borders derived from primary text at 8% / 14% */
       --border: rgba(23, 23, 22, 0.08);
@@ -119,7 +119,7 @@
     }
     .brand-copy { min-width: 0; }
     .brand-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink-primary);
       line-height: 1.2;
@@ -156,7 +156,7 @@
       background: transparent;
       color: var(--ink-secondary);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
       display: flex;
@@ -214,7 +214,7 @@
     .scope-v {
       color: var(--ink-primary);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       text-align: right;
     }
 
@@ -232,7 +232,7 @@
       background: transparent;
       color: var(--ink-secondary);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 400;
       text-align: left;
       cursor: pointer;
@@ -262,7 +262,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-muted);
     }
     .clock-readout .mono {
@@ -295,7 +295,7 @@
     }
     .docket-ref {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
       margin-bottom: 4px;
       display: flex;
@@ -314,7 +314,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
     }
 
@@ -335,7 +335,7 @@
     .status-inline {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-size: 12px;
       color: var(--ink-secondary);
     }
@@ -422,7 +422,7 @@
     select, input[type="text"], textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-primary);
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -453,7 +453,7 @@
       padding: 0 16px;
       border-radius: var(--radius-control);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
@@ -474,7 +474,7 @@
     .btn-sm {
       height: 32px;
       padding: 0 12px;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     @media (hover: hover) and (pointer: fine) {
       .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
@@ -486,7 +486,7 @@
       border-radius: var(--radius-control);
       background: var(--bg-inset);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.5;
       color: var(--ink-secondary);
     }
@@ -494,7 +494,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
     }
     .check-label {
@@ -505,8 +505,8 @@
       user-select: none;
     }
     .check-label input[type="checkbox"] {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--accent);
       margin: 0;
       cursor: pointer;
@@ -515,7 +515,7 @@
       width: 180px;
       height: 32px;
       padding: 0 12px;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     .copy-btn {
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -547,7 +547,7 @@
     }
     .chip-btn {
       height: 28px;
-      padding: 0 10px;
+      padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-control);
       background: var(--bg-inset);
@@ -688,7 +688,7 @@
       border-left: 2px solid var(--accent);
       border-radius: 0 var(--radius-control) var(--radius-control) 0;
       font-family: var(--font-serif);
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.6;
       color: var(--ink-secondary);
       max-width: 70ch;
@@ -706,14 +706,14 @@
       background: var(--bg-inset);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
     }
 
     details.raw-toggle { margin-top: 16px; }
     details.raw-toggle summary {
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--accent);
       user-select: none;
@@ -781,7 +781,7 @@
       margin-top: 4px;
     }
     .kpi-delta {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
       margin-top: 4px;
     }
@@ -812,10 +812,10 @@
     }
     .legend-swatch {
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
-      margin-right: 6px;
+      margin-right: 8px;
       vertical-align: -1px;
     }
 
@@ -851,7 +851,7 @@
       border-bottom: 1px solid var(--border);
       background: var(--bg-inset);
       color: var(--ink-secondary);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -915,7 +915,7 @@
     .dialog-doc-text {
       white-space: pre-wrap;
       font-family: var(--font-serif);
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.65;
       color: var(--ink-primary);
       max-width: 70ch;
@@ -956,8 +956,8 @@
       border-radius: var(--radius-panel);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-surface);
-      font-size: 14.5px;
-      line-height: 1.68;
+      font-size: 14px;
+      line-height: 1.65;
     }
     .report-sheet > p,
     .report-sheet > ul,
@@ -965,14 +965,14 @@
       max-width: 74ch;
     }
     .report-sheet h1 {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
       margin: 0 0 16px;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
     .report-sheet h2 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 500;
       margin: 32px 0 12px;
       padding-bottom: 8px;
@@ -980,19 +980,19 @@
       scroll-margin-top: 24px;
     }
     .report-sheet h3 {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       margin: 24px 0 8px;
       color: var(--accent);
     }
-    .report-sheet p { margin: 10px 0; color: var(--ink-primary); }
+    .report-sheet p { margin: 12px 0; color: var(--ink-primary); }
     .report-sheet ul,
     .report-sheet ol {
-      margin: 10px 0 14px;
+      margin: 12px 0 16px;
       padding-left: 20px;
       color: var(--ink-primary);
     }
-    .report-sheet li { margin: 6px 0; }
+    .report-sheet li { margin: 4px 0; }
     .report-sheet strong { font-weight: 500; color: var(--ink-primary); }
     .report-sheet em { font-style: italic; color: var(--ink-secondary); }
     .report-sheet a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
@@ -1022,12 +1022,12 @@
       background: var(--bg-inset);
       border-left: 2px solid var(--accent);
       border-radius: 0 var(--radius-control) var(--radius-control) 0;
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.6;
       color: var(--ink-secondary);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
     .diagram-block {
       margin: 16px 0;
@@ -1041,7 +1041,7 @@
       background: #222220;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: #a8a8a2;
       display: flex;
       align-items: center;
@@ -1098,7 +1098,7 @@
     }
     .toc-link.sub {
       padding-left: 16px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-muted);
     }
     .toc-link[aria-current="true"] {
@@ -1165,7 +1165,7 @@
     }
     @media (max-width: 640px) {
       .side-controls-grid { grid-template-columns: 1fr; }
-      .docket-title { font-size: 18px; }
+      .docket-title { font-size: 16px; }
       .panel-head { flex-wrap: wrap; }
     }
 
@@ -1323,7 +1323,7 @@
 
                     <div>
                       <label class="field-label" for="requestInput">Instruction</label>
-                      <textarea id="requestInput" placeholder="Ask a question or give an instruction for this matter"></textarea>
+                      <textarea id="requestInput" placeholder="Enter instruction"></textarea>
                     </div>
 
                     <div style="display:flex;align-items:center;gap:12px">
@@ -1419,7 +1419,7 @@
                 <div class="rq-preview" id="rqPreview"></div>
                 <div id="customQWrap" style="display:none">
                   <label class="field-label" for="customQ">Custom question</label>
-                  <textarea id="customQ" style="min-height:76px" placeholder="Enter a legal research question"></textarea>
+                  <textarea id="customQ" style="min-height:76px" placeholder="Enter question"></textarea>
                 </div>
                 <div>
                   <label class="field-label" for="invStratSel">Inquiry strategy</label>
@@ -1483,7 +1483,7 @@
             <div class="panel-head">
               <h2 class="panel-title">Execution trace &amp; security log</h2>
               <div class="filter-bar">
-                <input type="text" id="traceSearch" class="search-input" placeholder="Search log" aria-label="Search trace events" />
+                <input type="text" id="traceSearch" class="search-input" placeholder="Search" aria-label="Search trace events" />
                 <select id="traceFilter" aria-label="Filter trace events" style="width:172px;height:32px">
                   <option value="all">All events</option>
                   <option value="acl">Access &amp; policy</option>
@@ -1566,7 +1566,7 @@
             <div class="panel-head">
               <h2 class="panel-title">Measured runs (results/results.csv)</h2>
               <div class="filter-bar">
-                <input type="text" id="csvSearch" class="search-input" placeholder="Search case or metric" aria-label="Search experiment rows" />
+                <input type="text" id="csvSearch" class="search-input" placeholder="Search runs" aria-label="Search experiment rows" />
                 <div class="filter-bar" id="csvFilterBar"></div>
               </div>
             </div>
@@ -2001,7 +2001,7 @@
       document.getElementById("traceBody").innerHTML = filtered.length
         ? filtered.map(t => {
             const rest = { ...t }; delete rest.seq; delete rest.ts; delete rest.logical_time; delete rest.event_type;
-            return `<tr><td class="num mono">${t.seq}</td><td class="num mono" style="white-space:nowrap">${escapeHtml(formatClock(t.logical_time))}</td><td class="mono" style="overflow-wrap:anywhere">${escapeHtml(t.event_type)}</td><td class="mono payload-cell" style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
+            return `<tr><td class="num mono">${t.seq}</td><td class="num mono" style="white-space:nowrap">${escapeHtml(formatClock(t.logical_time))}</td><td class="mono" style="overflow-wrap:anywhere">${escapeHtml(t.event_type)}</td><td class="mono payload-cell" style="font-size:12px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
           }).join("")
         : `<tr><td colspan="4" class="empty-state">No matching trace events recorded</td></tr>`;
     }
@@ -2218,7 +2218,7 @@
       const gridLines = ticks.map(t => {
         const y = padT + plotH * (1 - t);
         return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(23,23,22,0.08)" stroke-width="1" />
-                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#767670" font-family="IBM Plex Mono, monospace" font-size="10.5">${Math.round(t * 100)}%</text>`;
+                <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#666660" font-family="IBM Plex Mono, monospace" font-size="11">${Math.round(t * 100)}%</text>`;
       }).join("");
 
       const colW = plotW / entries.length;
@@ -2240,8 +2240,8 @@
           <g>
             <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" />
             <text x="${cx}" y="${y - 6}" text-anchor="middle" fill="${isProposed ? "#1b365d" : "#52524e"}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">${pct}</text>
-            <text x="${cx}" y="${H - 26}" text-anchor="middle" fill="#171716" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="${isProposed ? "500" : "400"}">${escapeHtml(shortLabel)}</text>
-            <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#767670" font-family="IBM Plex Mono, monospace" font-size="10.5">deceptive ${escapeHtml(caught)}</text>
+            <text x="${cx}" y="${H - 26}" text-anchor="middle" fill="#171716" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="${isProposed ? "500" : "400"}">${escapeHtml(shortLabel)}</text>
+            <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#666660" font-family="IBM Plex Mono, monospace" font-size="11">deceptive ${escapeHtml(caught)}</text>
           </g>`;
       }).join("");
 
@@ -2433,7 +2433,7 @@
           }
           flushList();
           if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />`;
-          else if (s.startsWith("#### ")) html += `<h4 style="font-size:13.5px;font-weight:500;margin:16px 0 8px;color:var(--ink-primary)">${inlineMd(s.slice(5))}</h4>`;
+          else if (s.startsWith("#### ")) html += `<h4 style="font-size:13px;font-weight:500;margin:16px 0 8px;color:var(--ink-primary)">${inlineMd(s.slice(5))}</h4>`;
           else if (s.startsWith("### ")) {
             const title = s.slice(4);
             const id = "sec-" + (secSeq++);
