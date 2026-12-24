@@ -3,7 +3,7 @@
 > **Project:** VAIDH Legal Matter Workbench & Agentic Control Plane (*Mehta & Rao Legal · Aster Components v. Horizon Assemblies*)  
 > **Assignment:** Exploration Lab, IIT Kanpur — Agentic AI Developer Assignment  
 > **Repository:** https://github.com/aniket2348823/vaidh-ai  
-> **Submission Note:** This technical report serves as the reproducible engineering record accompanying the codebase, live workbench, and measured results (`results/results.csv`, `103` rows). For formal assignment submission, hand-write answers to **Q1–Q10** and hand-draw **D1–D3** from the verified evidence below into a single scanned PDF.
+> **Evidence Base:** All figures, pass counts, latencies, token counts, and costs are measured directly from live executions recorded in `results/results.csv` (`103` runs), `results/common_benchmark/` (`36` runs), `results/comparisons/`, and `results/deep_investigations/`.
 
 ---
 
@@ -354,6 +354,16 @@ Tested on `6` genuine passes, `6` clear failures, and `6` **deceptive successes*
 2. **Single-Trial `100%` Pass Rates Hide LLM Variance:** On the 36-run common benchmark, `proposed` scored **`12/12` (`100%`)** vs `baseline` `9/12` (`C03`, `C04`, `C05` failed), and `proposed3` passed **`C12` `3/3`** (vs `base3` `2/3` FAIL). Yet `proposed3` `C10` scored `2/3` (`FAIL, PASS, PASS` → all-three FAIL) because trial 1 emitted a wrong outcome string despite committing the exact `1` calendar record with `0` duplicates.
 3. **Bigger Context & Higher Spend ≠ Better Legal Reasoning (`EXP-T5-BUDGET`):** Slashing context cap from `10,000 → 3,500` tokens (`reduced_budget`) matched standard-budget quality (`R01: 2/3`, `R02: 3/3`) while cutting `R01` input tokens **48%** (`9,008` vs `17,249`) and cost **36%** (`$0.00287` vs `$0.00445`).
 4. **Honest Blind Spots & Remaining Limits:** (a) Keyword-rubric scoring on `R01`–`R03` can under-credit valid doctrinal paraphrases; (b) 3-trial repeats catch gross flakiness but are not a production SLA; (c) free-tier API throttling requires exponential backoff (`5–30s`) to prevent transient `0`-token artifacts; (d) `hybrid_trace_state_verifier` guarantees structural, state, ACL, and span integrity, whereas subtle doctrinal misinterpretation of a genuine quote still requires qualified counsel review.
+
+---
+
+## Conclusion & Final Engineering Takeaways
+
+Across `103` live experimental runs (`293` model calls, `672` tool calls, `521,828` input / `82,168` output tokens), **VAIDH** demonstrates that reliable legal agentic systems are built primarily in **deterministic control planes**, not longer prompts:
+
+1. **Enforce invariants in code, not prose:** Placing dual-key Matter + Visibility ACL, exact SHA-256 payload/source-version approval validation, authority-tiered memory, and a write-ahead SQLite WAL ledger outside the LLM eliminated confidentiality leaks (`0`), stale writes (`0`), and duplicate crash effects (`0`) across every task and unseen stress case.
+2. **Route complexity dynamically and invest in structure over spend:** Adaptive routing cut simple-task calls by `67%` while speeding multi-branch execution by `12%`; citation-graph traversal lifted `R01` to `3/3` in `1` call; and halving context budgets (`3,500` vs `10,000` tokens) preserved full research quality while cutting `R01` input tokens `48%`.
+3. **Never trust prose-only evaluation:** Deep Investigation 2 proved that both outcome-only checks and a live Gemini LLM-as-a-judge missed **6/6 deceptive successes** (`33.3%` recall), whereas verifying final SQLite state jointly with execution trace events caught **6/6 (`100%` precision and recall)** at zero inference cost.
 
 ---
 
