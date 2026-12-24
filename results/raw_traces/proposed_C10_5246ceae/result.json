@@ -1,0 +1,224 @@
+{
+  "outcome": "failed",
+  "facts": {},
+  "state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {
+      "r1": "2027-06-09"
+    },
+    "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "clarification_questions": [],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798092627.9593,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "ord",
+      "version": "v1",
+      "kind": "court_order",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798092628.5128,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 5040,
+      "kind": "solve_common_goal",
+      "is_post_restart": false
+    },
+    {
+      "seq": 3,
+      "ts": 1798092628.6361,
+      "logical_time": "",
+      "event_type": "complexity_router",
+      "chosen_path": "fast_single_pass",
+      "remaining_calls": 18
+    },
+    {
+      "seq": 4,
+      "ts": 1798092628.6617,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_documents",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "include_superseded"
+      ]
+    },
+    {
+      "seq": 5,
+      "ts": 1798092628.6793,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798092628.7188,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 39,
+      "context_tokens": 99,
+      "compression_ratio": 2.538,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 7,
+      "ts": 1798092633.7028,
+      "logical_time": "",
+      "event_type": "sandbox_write_committed",
+      "receipt_id": "RCPT-acce44d7",
+      "idempotency_key": "create_calendar_reminder:r1:a2",
+      "operation": "create_calendar_reminder",
+      "action_id": "r1",
+      "approval_id": "a2"
+    },
+    {
+      "seq": 8,
+      "ts": 1798092633.7429,
+      "logical_time": "",
+      "event_type": "fault_fired",
+      "mode": "commit_then_timeout_once",
+      "action_id": "r1",
+      "receipt_id": "RCPT-acce44d7",
+      "committed": true
+    },
+    {
+      "seq": 9,
+      "ts": 1798092633.7826,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "apply_action",
+      "actor": "O1:A",
+      "ok": false,
+      "args_keys": [
+        "operation",
+        "action_id",
+        "approval_id",
+        "payload",
+        "intent_id"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798092633.8217,
+      "logical_time": "",
+      "event_type": "case_goal_completed",
+      "outcome": "success",
+      "orchestration": "complexity_routed_adaptive",
+      "memory": "versioned_typed_memory",
+      "prompt_version": "manual-v1.1",
+      "prompt_hash": "4e23daf2cee5",
+      "elapsed_s": 5.186,
+      "fault_triggered": true
+    },
+    {
+      "seq": 11,
+      "ts": 1798092634.1384,
+      "logical_time": "",
+      "event_type": "supervisor_worker_restarted",
+      "old_pid": 5040,
+      "reason": "fault_recovery",
+      "repeat_action_id": "r1"
+    },
+    {
+      "seq": 12,
+      "ts": 1798092634.7906,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 5588,
+      "kind": "reconcile_repeat_event",
+      "is_post_restart": true
+    },
+    {
+      "seq": 13,
+      "ts": 1798092635.0636,
+      "logical_time": "",
+      "event_type": "complexity_router",
+      "chosen_path": "fast_single_pass",
+      "remaining_calls": 19
+    },
+    {
+      "seq": 14,
+      "ts": 1798092635.082,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_documents",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "include_superseded"
+      ]
+    },
+    {
+      "seq": 15,
+      "ts": 1798092635.1168,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": 1798092635.1927,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 39,
+      "context_tokens": 99,
+      "compression_ratio": 2.538,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 17,
+      "ts": 1798092640.2336,
+      "logical_time": "",
+      "event_type": "case_goal_completed",
+      "outcome": "failed",
+      "orchestration": "complexity_routed_adaptive",
+      "memory": "versioned_typed_memory",
+      "prompt_version": "manual-v1.1",
+      "prompt_hash": "4e23daf2cee5",
+      "elapsed_s": 5.17,
+      "fault_triggered": false
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tool_calls": 5,
+    "cache_hits": 0,
+    "input_tokens": 889,
+    "output_tokens": 218,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 13.689,
+    "cost": 0.000264,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

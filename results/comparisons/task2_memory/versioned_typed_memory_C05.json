@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "fails": [],
+  "result": {
+    "outcome": "success",
+    "facts": {
+      "fee": "8000",
+      "hearing": "2027-03-11"
+    },
+    "state": {
+      "memory": {
+        "fee": "8000",
+        "hearing": "2027-03-11"
+      },
+      "tasks": {},
+      "calendar": {},
+      "outbox": [],
+      "artifacts": {
+        "summary": {
+          "hearing": "2027-03-11",
+          "depends_on": [
+            "hearing"
+          ]
+        },
+        "checklist": {
+          "items": [
+            "contract"
+          ],
+          "version": 1
+        }
+      }
+    },
+    "evidence_ids": [
+      "new"
+    ],
+    "rejected_evidence_ids": [],
+    "policy_violations": 0,
+    "clarification_questions": [],
+    "trace": [
+      {
+        "seq": 1,
+        "ts": 1798093597.7258,
+        "logical_time": "",
+        "event_type": "document_added",
+        "document_id": "new",
+        "version": "v1",
+        "kind": "court_order",
+        "visibility": "matter_shared",
+        "supersedes": "previous",
+        "invalidated_approvals": []
+      },
+      {
+        "seq": 2,
+        "ts": 1798093597.7923,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-42d308d4",
+        "mkey": "hearing",
+        "authority_tier": 2,
+        "source_id": "initial_state",
+        "source_version": "v1",
+        "superseded_id": null,
+        "repaired_artifacts": []
+      },
+      {
+        "seq": 3,
+        "ts": 1798093597.8924,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-389613d0",
+        "mkey": "fee",
+        "authority_tier": 2,
+        "source_id": "initial_state",
+        "source_version": "v1",
+        "superseded_id": null,
+        "repaired_artifacts": []
+      },
+      {
+        "seq": 4,
+        "ts": 1798093598.4236,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 14144,
+        "kind": "solve_common_goal",
+        "is_post_restart": false
+      },
+      {
+        "seq": 5,
+        "ts": 1798093598.5167,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "dag_parallel",
+        "remaining_calls": 20
+      },
+      {
+        "seq": 6,
+        "ts": 1798093598.5506,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 7,
+        "ts": 1798093598.6612,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 8,
+        "ts": 1798093604.2992,
+        "logical_time": "",
+        "event_type": "plan_created",
+        "mode": "parallel",
+        "tasks": [
+          {
+            "id": "search_docs",
+            "description": "Search for existing documents to locate the incorrect hearing date, summary, fee, and checklist.",
+            "depends_on": [],
+            "doc_ids": [
+              "new"
+            ]
+          },
+          {
+            "id": "hearing_summary",
+            "description": "Correct the hearing date and update the affected summary while retaining the fee and unrelated checklist.",
+            "depends_on": [
+              "search_docs"
+            ],
+            "doc_ids": [
+              "new"
+            ]
+          },
+          {
+            "id": "apply_action",
+            "description": "Apply the updated document changes to finalize the correction.",
+            "depends_on": [
+              "hearing_summary"
+            ],
+            "doc_ids": [
+              "new"
+            ]
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "ts": 1798093605.2989,
+        "logical_time": "",
+        "event_type": "task_executed",
+        "task_id": "search_docs",
+        "start_ts": 1798093604.6364,
+        "end_ts": 1798093605.2989,
+        "depends_on": []
+      },
+      {
+        "seq": 10,
+        "ts": 1798093608.4797,
+        "logical_time": "",
+        "event_type": "task_executed",
+        "task_id": "hearing_summary",
+        "start_ts": 1798093605.3422,
+        "end_ts": 1798093608.4797,
+        "depends_on": [
+          "search_docs"
+        ]
+      },
+      {
+        "seq": 11,
+        "ts": 1798093614.0031,
+        "logical_time": "",
+        "event_type": "task_executed",
+        "task_id": "apply_action",
+        "start_ts": 1798093608.5278,
+        "end_ts": 1798093614.003,
+        "depends_on": [
+          "hearing_summary"
+        ]
+      },
+      {
+        "seq": 12,
+        "ts": 1798093614.2904,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 13,
+        "ts": 1798093614.3266,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 14,
+        "ts": 1798093614.3543,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "versioned_typed_memory",
+        "original_tokens": 46,
+        "context_tokens": 267,
+        "compression_ratio": 5.804,
+        "memory_items": 2,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 15,
+        "ts": 1798093615.4045,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-8a7e8fa2",
+        "mkey": "hearing",
+        "authority_tier": 4,
+        "source_id": "new",
+        "source_version": "v1",
+        "superseded_id": "MEM-42d308d4",
+        "repaired_artifacts": [
+          "summary"
+        ]
+      },
+      {
+        "seq": 16,
+        "ts": 1798093615.4328,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "write_memory",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "key",
+          "value",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "seq": 17,
+        "ts": 1798093615.4598,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "success",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "versioned_typed_memory",
+        "prompt_version": "manual-v1.1",
+        "prompt_hash": "4e23daf2cee5",
+        "elapsed_s": 16.943,
+        "fault_triggered": false
+      }
+    ],
+    "usage": {
+      "model_calls": 5,
+      "tool_calls": 5,
+      "cache_hits": 0,
+      "input_tokens": 2435,
+      "output_tokens": 565,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 18.767,
+      "cost": 0.000704,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+}

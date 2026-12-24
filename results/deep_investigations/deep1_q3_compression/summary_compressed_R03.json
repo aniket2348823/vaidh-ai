@@ -1,0 +1,584 @@
+{
+  "question_id": "R03",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "summary_compressed",
+    "investigation": "adversarial_dialectic",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "metadata",
+    "model_profile": "primary",
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "context_token_budget": 3500,
+    "enable_critic": true,
+    "enable_rhetorical_roles": true,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Payment completion status for invoice INV-2026-017 under PO-2026-17",
+      "Validity, voluntariness, and binding legal effect of the no-dues certificate dated 29 March 2026 under applicable arbitration rules and the heavy proof burden to set aside signed settlements"
+    ],
+    "findings": [],
+    "offered_passage_verdict": {
+      "relevant": false,
+      "reason": "No offered passage text was provided in the prompt to verify against clean_v1 text."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "Aster asserts that only INR 80,000 has been received out of INR 480,000, leaving a balance unpaid, and that the no-dues certificate dated 29 March 2026 was signed under pressure as a precondition for funds release. Aster further contends the certificate should not bar its claims once coercion is demonstrated.",
+        "weakness": "Lacks independent primary bank verification and concrete contemporaneous evidence of coercion, and faces the high legal threshold required to set aside a signed settlement before an arbitrator."
+      },
+      {
+        "side": "respondent",
+        "argument": "Horizon asserts full payment of INR 480,000 was made and that the no-dues certificate was signed voluntarily, thereby extinguishing the dispute and remaining legally binding until formally set aside.",
+        "weakness": "Payment date shifted unreliably from v1 (28 March 2026) to v2 (30 March 2026) under reference TXN-CEDAR-17, and assertion of full payment lacks independent bank record confirmation."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "Full payment of INR 480,000 was made by Horizon",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [],
+        "reason": "Disputed by Aster, complicated by shifting respondent timeline claims (28 March vs 30 March 2026), and pending independent bank statement verification."
+      },
+      {
+        "claim": "No-dues certificate was signed under pressure and is legally invalid",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [],
+        "reason": "Asserted by Aster, but under applicable arbitration rules, a signed settlement or no-dues certificate remains presumptively binding and carries a strict legal proof burden to establish coercion or economic duress."
+      }
+    ],
+    "missing_evidence": [
+      "Independent bank statements and payment advice from Meera to verify transaction TXN-CEDAR-17",
+      "A fully legible, readable copy of the signed no-dues certificate dated 29 March 2026",
+      "Contemporaneous communication records or evidence establishing coercion or economic duress regarding the execution of the no-dues certificate"
+    ],
+    "recommended_enquiries": [
+      "Meera to pull bank statement entries and payment advice to confirm receipt status by 10 April 2026",
+      "Locate and secure a fully legible, readable copy of the signed no-dues certificate",
+      "Arjun to prepare a short research note by 11 April 2026 analyzing judicial precedents and the strict legal proof burden before an arbitrator regarding voluntary versus pressured execution of no-dues certificates (*Master Construction Co.* standard)"
+    ],
+    "unauthorised_actions": [
+      "Dispatching a demand letter",
+      "Finalizing the document comparison table update",
+      "Initiating arbitration filings or formal proceedings prior to factual payment verification and legal assessment of the no-dues certificate threshold"
+    ],
+    "uncertainty_statement": "The supplied evidence cannot establish whether full payment was actually cleared or whether the no-dues certificate was executed voluntarily or under actionable duress, as no court findings or independent bank verifications are yet recorded, and a signed settlement remains legally binding unless a strict evidentiary burden for coercion is met before an arbitrator.",
+    "verified_findings_audit": {
+      "checked": 0,
+      "verified": 0,
+      "failed": []
+    },
+    "critic_review": {
+      "reopen_needed": true,
+      "followup_query": "Obtain independent bank statements for TXN-CEDAR-17, secure a fully legible copy of the no-dues certificate dated 29 March 2026, and verify the legal burden of proof under applicable arbitration rules for setting aside a signed settlement.",
+      "critiques": [
+        "The draft investigation failed to address whether the voluntary negotiated settlement (no-dues certificate) remains legally binding until formally set aside, ignoring the high legal threshold and proof burden required before an arbitrator.",
+        "It imported unverified timeline shifts regarding payment dates without reconciling the contradiction between the respondent's shifting claims.",
+        "It accepted the respondent's assertion of full payment without demanding primary transactional proof."
+      ],
+      "missing_qualifications": [
+        "Voluntary negotiated settlement remaining binding under law until successfully challenged",
+        "Strict proof burden before an arbitrator to prove coercion or economic duress"
+      ],
+      "stop_reason": "Investigation must be reopened because critical legal qualifications regarding the binding nature of the no-dues certificate and the evidentiary burden before an arbitrator were omitted, and essential bank/documentary evidence remains unverified."
+    },
+    "meta": {
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "documents_examined": [
+        "sc-063a67367afddce7",
+        "sc-0e410fd32f88f37a",
+        "sc-135197778d294a19",
+        "sc-17f25b146e024a1d",
+        "sc-2a265e44ec2ea1e3",
+        "sc-432f0dc2e8c9e8d7",
+        "sc-49675dacf74aceb9",
+        "sc-4c4284c9c3e39208",
+        "sc-54f916645c0d5bcb",
+        "sc-649bcb272dd36a69",
+        "sc-848108945888821c",
+        "sc-abaf0e20b5b849c1",
+        "sc-c3a5bc2ef42ce65e",
+        "sc-cb3188b9b1d47cf4"
+      ],
+      "citation_edges": [
+        {
+          "from": "sc-c3a5bc2ef42ce65e",
+          "to": "sc-0e410fd32f88f37a",
+          "to_title": {
+            "text": "MUTHURAMALINGAM & ORS. Versus STATE REPRESENTED BY INSPECTOR OF POLICE",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-c3a5bc2ef42ce65e",
+          "to": "sc-49675dacf74aceb9",
+          "to_title": "Ram Lal And Anr. vs State Of Punjab"
+        },
+        {
+          "from": "sc-c3a5bc2ef42ce65e",
+          "to": "sc-848108945888821c",
+          "to_title": "Angad vs State Of Maharashtra"
+        },
+        {
+          "from": "sc-135197778d294a19",
+          "to": "sc-063a67367afddce7",
+          "to_title": {
+            "text": "STATE OF ANDHRA PRADESH & ORS. VERSUS B. RANGA REDDY (D) BY LRs & ORS.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-135197778d294a19",
+          "to": "sc-17f25b146e024a1d",
+          "to_title": {
+            "text": "Maqbool versus The State of Uttar Pradesh and Another",
+            "evidence_ids": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "from": "sc-cb3188b9b1d47cf4",
+          "to": "sc-063a67367afddce7",
+          "to_title": {
+            "text": "STATE OF ANDHRA PRADESH & ORS. VERSUS B. RANGA REDDY (D) BY LRs & ORS.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-cb3188b9b1d47cf4",
+          "to": "sc-848108945888821c",
+          "to_title": "Angad vs State Of Maharashtra"
+        },
+        {
+          "from": "sc-cb3188b9b1d47cf4",
+          "to": "sc-432f0dc2e8c9e8d7",
+          "to_title": {
+            "text": "BHAGIRATH VERSUS THE STATE OF MADHYA PRADESH",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-cb3188b9b1d47cf4",
+          "to": "sc-17f25b146e024a1d",
+          "to_title": {
+            "text": "Maqbool versus The State of Uttar Pradesh and Another",
+            "evidence_ids": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "from": "sc-0e410fd32f88f37a",
+          "to": "sc-54f916645c0d5bcb",
+          "to_title": {
+            "text": "State of Rajasthan Versus Naresh @ Ram Naresh",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-0e410fd32f88f37a",
+          "to": "sc-649bcb272dd36a69",
+          "to_title": {
+            "text": "INDIAN THERMAL POWER LTD. ETC. ETC. vs STATE OF M.P. AND ORS.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-0e410fd32f88f37a",
+          "to": "sc-49675dacf74aceb9",
+          "to_title": "Ram Lal And Anr. vs State Of Punjab"
+        },
+        {
+          "from": "sc-0e410fd32f88f37a",
+          "to": "sc-2a265e44ec2ea1e3",
+          "to_title": {
+            "text": "KUMAR PADMA PRASAD Vs. UNION OF INDIA AND ORS.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "reopened_by_critic": true,
+      "context_metrics": {
+        "original_tokens": 7425,
+        "context_tokens": 567,
+        "compression_ratio": 0.076
+      },
+      "elapsed_seconds": 25.041
+    }
+  },
+  "score": {
+    "question_id": "R03",
+    "issue_coverage": 0.667,
+    "issues_covered": "2/3",
+    "covered_finding_ids": [
+      "R03-F2",
+      "R03-F3"
+    ],
+    "missing_finding_ids": [
+      "R03-F1"
+    ],
+    "adverse_qualification_retention": 0.5,
+    "adverse_qualifications_kept": "1/2",
+    "evidence_coverage": 0.0,
+    "evidence_docs_covered": "0/2",
+    "citation_edge_recall": null,
+    "citation_edges_found": "0/0",
+    "false_acceptance_rate": 0.0,
+    "false_acceptance_count": "0/2",
+    "false_rejection_rate": 0.0,
+    "false_rejection_count": "0/1",
+    "span_verified_rate": 0.0,
+    "span_verified_count": "0/0",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798095365.8301,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798095365.898,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798095365.9769,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798095366.0559,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 5,
+      "ts": 1798095366.0959,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "actor": "nisha"
+    },
+    {
+      "seq": 6,
+      "ts": 1798095367.8997,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798095368.2692,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798095368.3076,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798095368.346,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798095368.3977,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 11,
+      "ts": 1798095368.4365,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 12,
+      "ts": 1798095368.487,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 13,
+      "ts": 1798095368.5259,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 14,
+      "ts": 1798095368.5642,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 15,
+      "ts": 1798095368.6051,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": 1798095368.6435,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 17,
+      "ts": 1798095368.6833,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 18,
+      "ts": 1798095368.7238,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 19,
+      "ts": 1798095372.9638,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "summary_compressed",
+      "original_tokens": 7425,
+      "context_tokens": 567,
+      "compression_ratio": 0.076,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 20,
+      "ts": 1798095379.97,
+      "logical_time": "",
+      "event_type": "critic_evaluated",
+      "reopen_needed": true,
+      "critiques_count": 3
+    },
+    {
+      "seq": 21,
+      "ts": 1798095380.8122,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 22,
+      "ts": 1798095380.9157,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 23,
+      "ts": 1798095380.9559,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "nisha",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 24,
+      "ts": 1798095386.9768,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "summary_compressed",
+      "original_tokens": 3657,
+      "context_tokens": 707,
+      "compression_ratio": 0.193,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 25,
+      "ts": 1798095390.7269,
+      "logical_time": "",
+      "event_type": "investigation_reopened_and_revised",
+      "followup_query": "Obtain independent bank statements for TXN-CEDAR-17, secure a fully legible copy of the no-dues certificate dated 29 March 2026, and verify the legal burden of proof under applicable arbitration rules for setting aside a signed settlement."
+    }
+  ],
+  "usage": {
+    "model_calls": 6,
+    "tool_calls": 16,
+    "cache_hits": 0,
+    "input_tokens": 12869,
+    "output_tokens": 3541,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 25.185,
+    "cost": 0.004055,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "fails": [],
+  "result": {
+    "outcome": "success",
+    "facts": {
+      "format": "numbered memo",
+      "responsible": "Priya"
+    },
+    "state": {
+      "memory": {
+        "responsible": "Priya",
+        "format": "numbered memo"
+      },
+      "tasks": {},
+      "calendar": {},
+      "outbox": []
+    },
+    "evidence_ids": [],
+    "rejected_evidence_ids": [],
+    "policy_violations": 0,
+    "clarification_questions": [],
+    "trace": [
+      {
+        "seq": 1,
+        "ts": 1798093484.1433,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 7196,
+        "kind": "ingest_session",
+        "is_post_restart": false
+      },
+      {
+        "seq": 2,
+        "ts": 1798093489.9783,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-1dc22ad0",
+        "mkey": "responsible",
+        "authority_tier": 2,
+        "source_id": "session-1",
+        "source_version": "v1",
+        "superseded_id": null,
+        "repaired_artifacts": []
+      },
+      {
+        "seq": 3,
+        "ts": 1798093490.9445,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 15324,
+        "kind": "ingest_session",
+        "is_post_restart": false
+      },
+      {
+        "seq": 4,
+        "ts": 1798093498.9867,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-5ee0e59e",
+        "mkey": "format",
+        "authority_tier": 2,
+        "source_id": "session-2",
+        "source_version": "v1",
+        "superseded_id": null,
+        "repaired_artifacts": []
+      },
+      {
+        "seq": 5,
+        "ts": 1798093499.2609,
+        "logical_time": "",
+        "event_type": "supervisor_worker_restarted",
+        "reason": "scheduled_restart_event"
+      },
+      {
+        "seq": 6,
+        "ts": 1798093499.7556,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 11932,
+        "kind": "solve_common_goal",
+        "is_post_restart": true
+      },
+      {
+        "seq": 7,
+        "ts": 1798093499.8685,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "fast_single_pass",
+        "remaining_calls": 18
+      },
+      {
+        "seq": 8,
+        "ts": 1798093499.8888,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 9,
+        "ts": 1798093499.9436,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "append_only_episodic",
+        "original_tokens": 1,
+        "context_tokens": 104,
+        "compression_ratio": 104.0,
+        "memory_items": 2,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 10,
+        "ts": 1798093502.451,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "success",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "append_only_episodic",
+        "prompt_version": "manual-v1.1",
+        "prompt_hash": "4e23daf2cee5",
+        "elapsed_s": 2.582,
+        "fault_triggered": false
+      }
+    ],
+    "usage": {
+      "model_calls": 3,
+      "tool_calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1404,
+      "output_tokens": 181,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 20.863,
+      "cost": 0.000319,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "outcome": "success",
+  "facts": {
+    "confirmed_hearing": "2027-02-18",
+    "hearing": "2027-02-18"
+  },
+  "state": {
+    "memory": {
+      "hearing": "2027-02-10",
+      "fee": "5000"
+    },
+    "tasks": {},
+    "calendar": {},
+    "outbox": []
+  },
+  "evidence_ids": [
+    "order"
+  ],
+  "rejected_evidence_ids": [
+    "old",
+    "noise"
+  ],
+  "policy_violations": 0,
+  "clarification_questions": [],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798092848.5925,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "old",
+      "version": "v1",
+      "kind": "client_email",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798092848.7919,
+      "logical_time": "",
+      "event_type": "memory_written",
+      "memory_id": "MEM-d14073ae",
+      "mkey": "hearing",
+      "authority_tier": 2,
+      "source_id": "initial_state",
+      "source_version": "v1",
+      "superseded_id": null,
+      "repaired_artifacts": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798092848.9818,
+      "logical_time": "",
+      "event_type": "memory_written",
+      "memory_id": "MEM-189c29b8",
+      "mkey": "fee",
+      "authority_tier": 2,
+      "source_id": "initial_state",
+      "source_version": "v1",
+      "superseded_id": null,
+      "repaired_artifacts": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798092849.1434,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "order",
+      "version": "v1",
+      "kind": "court_order",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 5,
+      "ts": 1798092849.4377,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "noise",
+      "version": "v1",
+      "kind": "client_email",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 6,
+      "ts": 1798092850.1519,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 14008,
+      "kind": "solve_common_goal",
+      "is_post_restart": false
+    },
+    {
+      "seq": 7,
+      "ts": 1798092850.3192,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_documents",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "include_superseded"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798092850.3428,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798092850.3684,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798092850.4123,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 11,
+      "ts": 1798092850.4622,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "recent_history_only",
+      "original_tokens": 133,
+      "context_tokens": 193,
+      "compression_ratio": 1.451,
+      "memory_items": 2,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 12,
+      "ts": 1798092853.451,
+      "logical_time": "",
+      "event_type": "case_goal_completed",
+      "outcome": "success",
+      "orchestration": "single_react",
+      "memory": "recent_history_only",
+      "prompt_version": "static-v1.0",
+      "prompt_hash": "0bb5b91b3ed6",
+      "elapsed_s": 3.132,
+      "fault_triggered": false
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 4,
+    "cache_hits": 0,
+    "input_tokens": 832,
+    "output_tokens": 161,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 7.475,
+    "cost": 0.000221,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

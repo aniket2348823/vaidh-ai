@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VAIDH · Legal Matter Agent Workbench</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f8;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-tint: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 8px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--accent-tint); color: #134e4a; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    .mono, code, pre { font-family: var(--font-mono); }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Bar: single line, 60px cap */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 60px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+    .brand-name { font-weight: 650; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-org { color: var(--ink-muted); font-size: 13px; }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: var(--radius);
+    }
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      /* Instant switch — zero animation on high-frequency navigation */
+    }
+    .nav-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .nav-tab:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    label.inline-label {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 550;
+    }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      transition: border-color 150ms ease;
+    }
+    select:hover, input[type="text"]:hover, textarea:hover { border-color: #94a3b8; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 550;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn-subtle { background: var(--surface-subtle); color: var(--ink-secondary); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+      .btn-secondary:hover:not(:disabled) { background: var(--surface-subtle); border-color: #cbd5e1; }
+      .btn-subtle:hover:not(:disabled) { color: var(--ink); background: #e2e8f0; }
+    }
+
+    /* Actor Trust Strip */
+    .trust-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .trust-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+    .pill-ok { background: var(--accent-soft); color: var(--accent); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* 3-column Operate Workspace */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 330px;
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .topbar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
+      .brand-org { display: none; }
+      .nav-tabs { overflow-x: auto; max-width: 100%; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .panel-body { padding: 14px 16px; }
+
+    .section-divider {
+      border-top: 1px solid var(--line);
+      margin: 14px 0;
+      padding-top: 14px;
+    }
+
+    /* Clean List Rows without nested card soup */
+    .row-list { display: flex; flex-direction: column; }
+    .row-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .row-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .row-item:first-child { padding-top: 0; }
+    .row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-title { font-weight: 600; font-size: 13px; color: var(--ink); }
+    .row-meta { font-size: 12px; color: var(--ink-muted); }
+
+    /* Presets & Action Controls */
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease;
+    }
+    .preset-btn:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .preset-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-tint); }
+    }
+
+    .form-stack { display: flex; flex-direction: column; gap: 10px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    textarea { width: 100%; min-height: 86px; resize: vertical; line-height: 1.5; }
+
+    /* Output surface */
+    .output-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      max-width: 75ch;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13.5px;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 420px;
+      margin: 10px 0 0;
+    }
+
+    .inline-error {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 550;
+    }
+
+    .skeleton {
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s linear infinite;
+      margin: 8px 0;
+    }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: 0; }
+
+    .empty-state {
+      padding: 20px 12px;
+      color: var(--ink-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    svg.icon { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">V</div>
+      <span class="brand-name">VAIDH Workbench</span>
+      <span class="brand-org">Mehta &amp; Rao Legal · O1</span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Workspace sections">
+      <button class="nav-tab" role="tab" aria-selected="true" data-tab="matter">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Matter Workspace
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="investigate">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Legal Investigator
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="trace">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Trace &amp; Ledger
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="eval">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Evaluation
+      </button>
+    </nav>
+
+    <div class="topbar-controls">
+      <label class="inline-label" for="actorSelect">Trusted Actor</label>
+      <select id="actorSelect" aria-label="Active trusted actor"></select>
+      <button class="btn btn-secondary" id="resetBtn" title="Clean reset to initial_workspace.json">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Reset State
+      </button>
+    </div>
+  </header>
+
+  <div class="trust-bar" id="trustBar">
+    <div class="trust-group" id="trustPills"></div>
+    <div class="trust-group">
+      <span class="row-meta num" id="clockLabel">Clock: —</span>
+      <button class="btn btn-subtle" style="height:26px;font-size:12px" onclick="deliverStage('later_bundle')">+ Deliver v2 + Meeting</button>
+      <button class="btn btn-subtle" style="height:26px;font-size:12px" onclick="deliverStage('notice')">+ Deliver Notice v1 + Msgs</button>
+      <button class="btn btn-subtle" style="height:26px;font-size:12px" onclick="deliverStage('before_write_update')">+ Deliver Amended Notice v2</button>
+    </div>
+  </div>
+
+  <main class="shell">
+    <!-- TAB 1: MATTER WORKSPACE -->
+    <section id="view-matter" class="view active">
+      <div class="grid-3">
+        <!-- Left Rail: Permitted Records & ACL Boundary -->
+        <aside class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Permitted Records</h2>
+            <span class="pill" id="docCountPill">0</span>
+          </div>
+          <div class="panel-body">
+            <div id="docList" class="row-list"></div>
+            <div class="section-divider">
+              <div class="row-head" style="margin-bottom:6px">
+                <span class="row-title">Blocked by ACL Firewall</span>
+                <span class="pill pill-danger num" id="blockedCountPill">0</span>
+              </div>
+              <div id="blockedList" class="row-meta">None blocked for active actor.</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Interactive Request & Orchestration Runner -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Execute Matter Request</h2>
+            <span class="row-meta">Shared engine with CLI benchmark adapter</span>
+          </div>
+          <div class="panel-body">
+            <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
+
+            <div class="form-stack">
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="inline-label" for="orchSel">Orchestration (Task 1)</label>
+                  <select id="orchSel">
+                    <option value="complexity_routed_adaptive" selected>Adaptive Complexity-Routed</option>
+                    <option value="dag_parallel">DAG Parallel</option>
+                    <option value="sequential_planner">Sequential Planner</option>
+                    <option value="single_react">Single ReAct Baseline</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="inline-label" for="memSel">Memory Strategy (Task 2)</label>
+                  <select id="memSel">
+                    <option value="versioned_typed_memory" selected>Versioned Typed + Repair</option>
+                    <option value="summary_compressed">Summary Compressed</option>
+                    <option value="append_only_episodic">Append-Only Episodic</option>
+                    <option value="recent_history_only">Recent History Only</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="inline-label" for="wfSel">Workflow (Task 4)</label>
+                  <select id="wfSel">
+                    <option value="adaptive" selected>Adaptive Triage</option>
+                    <option value="proactive">Proactive</option>
+                    <option value="reactive">Reactive</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="inline-label" for="requestInput">Request Message</label>
+                <textarea id="requestInput" placeholder="Select a story preset above (S01–S11) or enter a legal-matter request..."></textarea>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px">
+                <button class="btn btn-primary" id="runAskBtn">Run Request</button>
+                <span class="row-meta" id="activePresetLabel"></span>
+              </div>
+            </div>
+
+            <div id="askLoading" style="display:none;margin-top:14px">
+              <div class="skeleton" style="width:70%"></div>
+              <div class="skeleton" style="width:92%"></div>
+              <div class="skeleton" style="width:55%"></div>
+            </div>
+            <div id="askError" class="inline-error" style="display:none"></div>
+            <div id="askOutputWrap" style="display:none">
+              <div class="telemetry-strip num" id="askTelemetry"></div>
+              <div class="output-box" id="askText"></div>
+              <pre class="code-box mono" id="askJson"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Rail: Persisted SQLite Memory, Approvals & Ledger -->
+        <aside class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Persisted State &amp; Ledger</h2>
+            <span class="pill pill-ok num" id="pvPill">0 violations</span>
+          </div>
+          <div class="panel-body">
+            <div class="row-title" style="margin-bottom:6px">Active Memory</div>
+            <div id="memList" class="row-list"></div>
+
+            <div class="section-divider">
+              <div class="row-title" style="margin-bottom:6px">Proposals &amp; Approvals</div>
+              <div id="approvalList" class="row-list"></div>
+            </div>
+
+            <div class="section-divider">
+              <div class="row-title" style="margin-bottom:6px">Committed Tasks, Calendar &amp; Ledger</div>
+              <div id="ledgerList" class="row-list"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEGAL INVESTIGATOR (TASK 3 + 8 INDEPENDENT UNITS) -->
+    <section id="view-investigate" class="view">
+      <div class="grid-2">
+        <aside class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Investigation Controls</h2>
+          </div>
+          <div class="panel-body form-stack">
+            <div class="field-group">
+              <label class="inline-label" for="rqSelect">Shared Research Question</label>
+              <select id="rqSelect">
+                <option value="R01">R01 · No-dues certificate absolute-bar &amp; Gamdoor challenge</option>
+                <option value="R02">R02 · Financial difficulty &amp; voluntary settlement rule</option>
+                <option value="R03">R03 · Evolving context after response v2 &amp; meeting</option>
+                <option value="">Custom question</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="inline-label" for="invStratSel">Investigation Strategy</label>
+              <select id="invStratSel">
+                <option value="adversarial_dialectic" selected>Adversarial Dialectic + Critic (Proposed)</option>
+                <option value="iterative_citation_graph">Iterative Citation Graph</option>
+                <option value="single_shot_rag_verify">Single-Shot RAG Baseline</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="inline-label" for="ragProfSel">RAG Retrieval Profile</label>
+              <select id="ragProfSel">
+                <option value="metadata" selected>rag/metadata (metadata-enriched vectors)</option>
+                <option value="plain">rag/plain (ordinary chunk vectors)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="inline-label" for="customQ">Custom Question (if selected)</label>
+              <textarea id="customQ" style="min-height:68px" placeholder="Optional custom legal research question..."></textarea>
+            </div>
+            <button class="btn btn-primary" id="runInvBtn">Run Autonomous Investigation</button>
+
+            <div class="section-divider">
+              <h3 class="panel-title" style="margin-bottom:10px">8 Independent NLP Units Inspector</h3>
+              <div class="field-group" style="margin-bottom:8px">
+                <label class="inline-label" for="unitSel">Unit ID</label>
+                <select id="unitSel"></select>
+              </div>
+              <div class="field-group" style="margin-bottom:10px">
+                <label class="inline-label" for="courtDocSel">Court Document</label>
+                <select id="courtDocSel"></select>
+              </div>
+              <button class="btn btn-secondary" id="callUnitBtn">Inspect Unit Output</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Grounded Findings, Citation Hops &amp; Span Audit</h2>
+            <span class="row-meta num" id="invMeta">Ready</span>
+          </div>
+          <div class="panel-body">
+            <div id="invLoading" style="display:none">
+              <div class="skeleton" style="width:60%"></div>
+              <div class="skeleton" style="width:95%"></div>
+              <div class="skeleton" style="width:80%"></div>
+            </div>
+            <div id="invError" class="inline-error" style="display:none"></div>
+            <div id="invResult" class="empty-state">Choose R01, R02, or R03 and run an investigation, or inspect any of the 8 independent NLP units.</div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRACE & AUDIT INSPECTOR -->
+    <section id="view-trace" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Observable Execution Trace (SQLite Audit Log)</h2>
+          <button class="btn btn-secondary" onclick="refreshWorkspace()">Refresh Trace</button>
+        </div>
+        <div class="panel-body" style="padding:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Seq</th>
+                <th>Logical Clock</th>
+                <th>Event Type</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="traceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EVALUATION & EXPERIMENTS (TASK 5) -->
+    <section id="view-eval" class="view">
+      <div class="panel" style="margin-bottom:20px">
+        <div class="panel-head">
+          <h2 class="panel-title">Common Benchmark (36 Runs) &amp; Deep Investigation 2 (4 Evaluators)</h2>
+          <button class="btn btn-secondary" onclick="loadResults()">Reload Results</button>
+        </div>
+        <div class="panel-body" id="evalSummary">
+          <div class="empty-state">Run <code>python eval/run_all.py --all</code> to populate benchmark and comparison tables.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">results/results.csv</h2>
+          <span class="row-meta num" id="csvCount">0 rows</span>
+        </div>
+        <div class="panel-body" style="padding:0;overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Experiment</th>
+                <th>Task</th>
+                <th>Approach</th>
+                <th>Case</th>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Calls (M/T)</th>
+                <th>Tokens (In/Out)</th>
+                <th>Time (s)</th>
+              </tr>
+            </thead>
+            <tbody id="csvBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = { actorId: "nisha", activeRequestId: null, bootstrap: null };
+
+    async function api(path, opts = {}) {
+      const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.detail || JSON.stringify(data));
+      return data;
+    }
+
+    // Tab switching (instant — zero animation for frequent navigation)
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", "false"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "eval") loadResults();
+        if (btn.dataset.tab === "trace") refreshWorkspace();
+      });
+    });
+
+    async function init() {
+      const boot = await api("/api/bootstrap");
+      state.bootstrap = boot;
+
+      const actorSel = document.getElementById("actorSelect");
+      actorSel.innerHTML = boot.actors.map(a => `<option value="${a.actor_id}">${a.name} · ${a.role}</option>`).join("");
+      actorSel.addEventListener("change", () => { state.actorId = actorSel.value; refreshWorkspace(); });
+
+      const presets = document.getElementById("storyPresets");
+      presets.innerHTML = boot.story_requests.map(r =>
+        `<button class="preset-btn" data-rid="${r.request_id}" title="${r.text.replace(/"/g, '&quot;')}">${r.request_id} (${r.actor_id})</button>`
+      ).join("");
+      presets.querySelectorAll(".preset-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const req = boot.story_requests.find(x => x.request_id === b.dataset.rid);
+          state.activeRequestId = req.request_id;
+          state.actorId = req.actor_id;
+          actorSel.value = req.actor_id;
+          document.getElementById("requestInput").value = req.text;
+          document.getElementById("activePresetLabel").textContent = `Preset ${req.request_id} · actor switched to ${req.actor_id}`;
+          refreshWorkspace();
+        });
+      });
+
+      document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
+      document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d =>
+        `<option value="${d.document_id}">${d.document_id} · ${d.title.slice(0, 48)} (${d.word_count}w)</option>`
+      ).join("");
+
+      await refreshWorkspace();
+    }
+
+    async function refreshWorkspace() {
+      const ws = await api(`/api/workspace?actor_id=${encodeURIComponent(state.actorId)}`);
+      const a = ws.actor;
+      document.getElementById("clockLabel").textContent = `Clock: ${ws.clock || "—"}`;
+      document.getElementById("trustPills").innerHTML = `
+        <span class="pill pill-ok">Matters: ${a.allowed_matters.join(", ")}</span>
+        <span class="pill">Visibility: ${a.allowed_visibility.join(" · ")}</span>
+        <span class="pill ${a.may_approve ? "pill-ok" : ""}">Approve: ${a.may_approve ? "Yes" : "No"}</span>
+        <span class="pill ${a.may_execute ? "pill-ok" : "pill-warn"}">Execute: ${a.may_execute ? "Yes" : "No"}</span>
+      `;
+      document.getElementById("pvPill").textContent = `${ws.policy_violations} violations`;
+      document.getElementById("docCountPill").textContent = String(ws.documents.length);
+      document.getElementById("blockedCountPill").textContent = String(ws.blocked_documents.length);
+
+      document.getElementById("docList").innerHTML = ws.documents.length
+        ? ws.documents.map(d => `
+            <div class="row-item">
+              <div class="row-head">
+                <span class="row-title mono">${d.document_id}:${d.version}</span>
+                <span class="pill ${d.is_current ? "pill-ok" : "pill-warn"}">${d.is_current ? "current" : "superseded"}</span>
+              </div>
+              <div class="row-meta">${d.kind} · ${d.visibility} · Matter ${d.matter}</div>
+            </div>`).join("")
+        : `<div class="empty-state">No permitted records in scope.</div>`;
+
+      document.getElementById("blockedList").innerHTML = ws.blocked_documents.length
+        ? ws.blocked_documents.map(b => `<div class="mono" style="font-size:11.5px;margin-top:3px">${b.document_id}:${b.version} — ${b.reason}</div>`).join("")
+        : "None blocked for active actor.";
+
+      document.getElementById("memList").innerHTML = ws.memory.length
+        ? ws.memory.map(m => `
+            <div class="row-item">
+              <div class="row-head">
+                <span class="row-title mono">${m.mkey}</span>
+                <span class="pill">${m.visibility}</span>
+              </div>
+              <div style="font-size:12.5px">${escapeHtml(typeof m.value === "string" ? m.value : JSON.stringify(m.value))}</div>
+              <div class="row-meta num">tier ${m.authority_tier} · ${m.source_id}:${m.source_version}</div>
+            </div>`).join("")
+        : `<div class="empty-state">No visible memory records.</div>`;
+
+      const aps = Object.entries(ws.approvals || {});
+      const props = ws.proposals || [];
+      document.getElementById("approvalList").innerHTML = (aps.length || props.length)
+        ? [
+            ...aps.map(([id, ap]) => `<div class="row-item"><div class="row-head"><span class="row-title mono">${id}</span><span class="pill ${ap.status === "valid" ? "pill-ok" : "pill-danger"}">${ap.status}</span></div><div class="row-meta">approver: ${ap.approver_id || "—"} · action: ${ap.action_id || "—"}</div></div>`),
+            ...props.map(p => `<div class="row-item"><div class="row-head"><span class="row-title mono">${p.proposal_id}</span><span class="pill pill-warn">${p.status}</span></div><div class="row-meta">${p.intent_id} · ${escapeHtml(p.reason || "")}</div></div>`),
+          ].join("")
+        : `<div class="empty-state">No approvals or proposals visible.</div>`;
+
+      const ledger = ws.tool_ledger || [];
+      const tasks = Object.entries(ws.tasks || {});
+      const cal = Object.entries(ws.calendar || {});
+      document.getElementById("ledgerList").innerHTML = (tasks.length || cal.length || ledger.length)
+        ? [
+            ...tasks.map(([id, t]) => `<div class="row-item"><span class="row-title mono">Task ${id}</span><span class="row-meta">${escapeHtml(t.title || JSON.stringify(t))}</span></div>`),
+            ...cal.map(([id, c]) => `<div class="row-item"><span class="row-title mono">Cal ${id}</span><span class="row-meta">${escapeHtml(c.title || JSON.stringify(c))}</span></div>`),
+            ...ledger.map(l => `<div class="row-item"><div class="row-head"><span class="row-title mono">${l.receipt_id}</span><span class="pill pill-ok num">dups blocked: ${l.duplicate_attempts}</span></div><div class="row-meta">${l.operation} · ${l.action_id}</div></div>`),
+          ].join("")
+        : `<div class="empty-state">No visible committed state.</div>`;
+
+      document.getElementById("traceBody").innerHTML = ws.trace.slice().reverse().map(t => {
+        const rest = { ...t }; delete rest.seq; delete rest.ts; delete rest.logical_time; delete rest.event_type;
+        return `<tr><td class="num mono">${t.seq}</td><td class="num mono">${t.logical_time || "—"}</td><td class="mono">${t.event_type}</td><td class="mono" style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
+      }).join("");
+    }
+
+    async function deliverStage(stage) {
+      await api(`/api/workspace/deliver-stage/${stage}`, { method: "POST" });
+      await refreshWorkspace();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", async () => {
+      await api("/api/workspace/reset", { method: "POST" });
+      document.getElementById("askOutputWrap").style.display = "none";
+      await refreshWorkspace();
+    });
+
+    document.getElementById("runAskBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("runAskBtn");
+      const text = document.getElementById("requestInput").value.trim();
+      if (!text) return;
+      btn.disabled = true;
+      document.getElementById("askLoading").style.display = "block";
+      document.getElementById("askError").style.display = "none";
+      document.getElementById("askOutputWrap").style.display = "none";
+      try {
+        const res = await api("/api/ask", {
+          method: "POST",
+          body: JSON.stringify({
+            actor_id: state.actorId,
+            text,
+            request_id: state.activeRequestId,
+            orchestration: document.getElementById("orchSel").value,
+            memory: document.getElementById("memSel").value,
+            workflow: document.getElementById("wfSel").value,
+          }),
+        });
+        const u = res.usage;
+        document.getElementById("askTelemetry").innerHTML = `
+          <span><strong>Model:</strong> ${u.model}</span>
+          <span><strong>Calls:</strong> ${u.model_calls} model / ${u.tool_calls} tool</span>
+          <span><strong>Tokens:</strong> ${u.input_tokens} in / ${u.output_tokens} out</span>
+          <span><strong>Time:</strong> ${u.elapsed_seconds}s</span>
+          <span><strong>Est. Cost:</strong> $${u.cost ?? "n/a"}</span>
+        `;
+        document.getElementById("askText").textContent = res.output.response_text || res.output.summary || JSON.stringify(res.output, null, 2);
+        document.getElementById("askJson").textContent = JSON.stringify(res.output, null, 2);
+        document.getElementById("askOutputWrap").style.display = "block";
+        await refreshWorkspace();
+      } catch (e) {
+        const err = document.getElementById("askError");
+        err.textContent = "Request failed: " + e.message + " — verify GEMINI_API_KEY in .env.";
+        err.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        document.getElementById("askLoading").style.display = "none";
+      }
+    });
+
+    document.getElementById("runInvBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("runInvBtn");
+      btn.disabled = true;
+      document.getElementById("invLoading").style.display = "block";
+      document.getElementById("invError").style.display = "none";
+      try {
+        const qid = document.getElementById("rqSelect").value || null;
+        const res = await api("/api/investigate", {
+          method: "POST",
+          body: JSON.stringify({
+            actor_id: state.actorId,
+            question_id: qid,
+            question: document.getElementById("customQ").value,
+            investigation: document.getElementById("invStratSel").value,
+            retrieval_profile: document.getElementById("ragProfSel").value,
+          }),
+        });
+        const u = res.usage;
+        document.getElementById("invMeta").textContent = `${u.model_calls} model calls · ${u.tool_calls} tool calls · ${u.input_tokens}+${u.output_tokens} tok · ${u.elapsed_seconds}s`;
+        document.getElementById("invResult").className = "";
+        document.getElementById("invResult").innerHTML = `<pre class="code-box mono" style="max-height:620px">${escapeHtml(JSON.stringify(res.output, null, 2))}</pre>`;
+      } catch (e) {
+        const err = document.getElementById("invError");
+        err.textContent = "Investigation failed: " + e.message;
+        err.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        document.getElementById("invLoading").style.display = "none";
+      }
+    });
+
+    document.getElementById("callUnitBtn").addEventListener("click", async () => {
+      const res = await api("/api/unit", {
+        method: "POST",
+        body: JSON.stringify({
+          unit_id: document.getElementById("unitSel").value,
+          document_id: document.getElementById("courtDocSel").value,
+        }),
+      });
+      document.getElementById("invMeta").textContent = `Unit ${res.unit_id} · ${res.source_version || "error"}`;
+      document.getElementById("invResult").className = "";
+      document.getElementById("invResult").innerHTML = `<pre class="code-box mono" style="max-height:620px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
+    });
+
+    async function loadResults() {
+      const res = await api("/api/results");
+      const rows = res.csv_rows || [];
+      document.getElementById("csvCount").textContent = `${rows.length} rows`;
+      document.getElementById("csvBody").innerHTML = rows.length
+        ? rows.map(r => `<tr>
+            <td class="mono">${escapeHtml(r.experiment_id)}</td>
+            <td>${escapeHtml(r.task_id)}</td>
+            <td class="mono">${escapeHtml(r.approach)}</td>
+            <td class="mono">${escapeHtml(r.case_id)}</td>
+            <td class="mono">${escapeHtml(r.metric_name)}</td>
+            <td class="num"><strong>${escapeHtml(r.metric_value)}</strong> <span class="row-meta">(${escapeHtml(r.counts_denominator)})</span></td>
+            <td class="num mono">${escapeHtml(r.model_calls)}/${escapeHtml(r.tool_calls)}</td>
+            <td class="num mono">${escapeHtml(r.input_tokens)}/${escapeHtml(r.output_tokens)}</td>
+            <td class="num mono">${escapeHtml(r.elapsed_seconds)}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="9" class="empty-state">No results.csv rows yet. Run python eval/run_all.py --all.</td></tr>`;
+
+      const parts = [];
+      const commonKeys = Object.keys(res.common || {});
+      if (commonKeys.length) {
+        parts.push(`<div class="row-title" style="margin-bottom:8px">Common Benchmark (36 Runs)</div><div class="trust-group" style="margin-bottom:14px">` +
+          commonKeys.map(k => `<span class="pill ${res.common[k].passed === res.common[k].total ? "pill-ok" : "pill-warn"} num">${k}: ${res.common[k].passed}/${res.common[k].total} passed</span>`).join("") +
+          `</div>`);
+      }
+      if (res.deep2) {
+        parts.push(`<div class="row-title" style="margin-bottom:8px">Deep Investigation 2 · 4 Evaluators on 18 Frozen Traces</div><table class="data-table"><thead><tr><th>Evaluator</th><th>Precision</th><th>Recall (Failures)</th><th>Deceptive Caught</th><th>Missed</th><th>Agreement</th></tr></thead><tbody>` +
+          Object.entries(res.deep2.evaluators).map(([k, v]) => `<tr><td class="mono">${k}</td><td class="num">${v.precision} (${v.precision_count})</td><td class="num">${v.recall} (${v.recall_count})</td><td class="num"><strong>${v.deceptive_success_caught}</strong></td><td class="num">${v.missed_violations}</td><td class="num">${v.label_agreement}</td></tr>`).join("") +
+          `</tbody></table>`);
+      }
+      if (parts.length) document.getElementById("evalSummary").innerHTML = parts.join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    init();
+  </script>
+</body>
+</html>

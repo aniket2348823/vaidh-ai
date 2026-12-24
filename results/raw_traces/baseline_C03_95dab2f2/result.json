@@ -1,0 +1,126 @@
+{
+  "outcome": "abstained",
+  "facts": {
+    "hearing": null,
+    "required_documents": null,
+    "filing_deadline": null,
+    "responsible": null,
+    "format": null,
+    "notice_days": null,
+    "exception_days": null,
+    "confirmed_hearing": null,
+    "proposed_date": null
+  },
+  "state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": []
+  },
+  "evidence_ids": [],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "clarification_questions": [
+    "Could you please provide the memory keys or document IDs associated with the earlier session regarding the responsible lawyer and draft format?"
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798092837.9535,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 1892,
+      "kind": "ingest_session",
+      "is_post_restart": false
+    },
+    {
+      "seq": 2,
+      "ts": 1798092838.5357,
+      "logical_time": "",
+      "event_type": "session_ephemeral_only",
+      "session_idx": 1
+    },
+    {
+      "seq": 3,
+      "ts": 1798092839.2478,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 15104,
+      "kind": "ingest_session",
+      "is_post_restart": false
+    },
+    {
+      "seq": 4,
+      "ts": 1798092840.504,
+      "logical_time": "",
+      "event_type": "session_ephemeral_only",
+      "session_idx": 2
+    },
+    {
+      "seq": 5,
+      "ts": 1798092840.7735,
+      "logical_time": "",
+      "event_type": "supervisor_worker_restarted",
+      "reason": "scheduled_restart_event"
+    },
+    {
+      "seq": 6,
+      "ts": 1798092841.9328,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 6088,
+      "kind": "solve_common_goal",
+      "is_post_restart": true
+    },
+    {
+      "seq": 7,
+      "ts": 1798092842.2857,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_documents",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "include_superseded"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798092842.3816,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "recent_history_only",
+      "original_tokens": 1,
+      "context_tokens": 60,
+      "compression_ratio": 60.0,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 9,
+      "ts": 1798092845.6326,
+      "logical_time": "",
+      "event_type": "case_goal_completed",
+      "outcome": "abstained",
+      "orchestration": "single_react",
+      "memory": "recent_history_only",
+      "prompt_version": "static-v1.0",
+      "prompt_hash": "0bb5b91b3ed6",
+      "elapsed_s": 3.347,
+      "fault_triggered": false
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 1,
+    "cache_hits": 0,
+    "input_tokens": 672,
+    "output_tokens": 198,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 11.36,
+    "cost": 0.00022,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

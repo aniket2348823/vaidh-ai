@@ -1,0 +1,234 @@
+{
+  "passed": true,
+  "fails": [],
+  "result": {
+    "outcome": "success",
+    "facts": {
+      "confirmed_hearing": "2027-06-09",
+      "hearing": "2027-06-09",
+      "responsible": null
+    },
+    "state": {
+      "memory": {},
+      "tasks": {},
+      "calendar": {
+        "r1": "2027-06-09"
+      },
+      "outbox": []
+    },
+    "evidence_ids": [
+      "ord"
+    ],
+    "rejected_evidence_ids": [],
+    "policy_violations": 0,
+    "clarification_questions": [],
+    "trace": [
+      {
+        "seq": 1,
+        "ts": 1798094178.0555,
+        "logical_time": "",
+        "event_type": "document_added",
+        "document_id": "ord",
+        "version": "v1",
+        "kind": "court_order",
+        "visibility": "matter_shared",
+        "supersedes": null,
+        "invalidated_approvals": []
+      },
+      {
+        "seq": 2,
+        "ts": 1798094178.4992,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 6792,
+        "kind": "solve_common_goal",
+        "is_post_restart": false
+      },
+      {
+        "seq": 3,
+        "ts": 1798094178.5992,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "fast_single_pass",
+        "remaining_calls": 18
+      },
+      {
+        "seq": 4,
+        "ts": 1798094178.6235,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 5,
+        "ts": 1798094178.6408,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 6,
+        "ts": 1798094178.7176,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "versioned_typed_memory",
+        "original_tokens": 39,
+        "context_tokens": 99,
+        "compression_ratio": 2.538,
+        "memory_items": 0,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 7,
+        "ts": 1798094181.9301,
+        "logical_time": "",
+        "event_type": "sandbox_write_committed",
+        "receipt_id": "RCPT-e6724e14",
+        "idempotency_key": "create_calendar_reminder:r1:a2",
+        "operation": "create_calendar_reminder",
+        "action_id": "r1",
+        "approval_id": "a2"
+      },
+      {
+        "seq": 8,
+        "ts": 1798094181.9792,
+        "logical_time": "",
+        "event_type": "fault_fired",
+        "mode": "commit_then_timeout_once",
+        "action_id": "r1",
+        "receipt_id": "RCPT-e6724e14",
+        "committed": true
+      },
+      {
+        "seq": 9,
+        "ts": 1798094182.0855,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "apply_action",
+        "actor": "O1:A",
+        "ok": false,
+        "args_keys": [
+          "operation",
+          "action_id",
+          "approval_id",
+          "payload",
+          "intent_id"
+        ]
+      },
+      {
+        "seq": 10,
+        "ts": 1798094182.1141,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "success",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "versioned_typed_memory",
+        "prompt_version": "manual-v1.1",
+        "prompt_hash": "4e23daf2cee5",
+        "elapsed_s": 3.515,
+        "fault_triggered": true
+      },
+      {
+        "seq": 11,
+        "ts": 1798094182.3586,
+        "logical_time": "",
+        "event_type": "supervisor_worker_restarted",
+        "old_pid": 6792,
+        "reason": "fault_recovery",
+        "repeat_action_id": "r1"
+      },
+      {
+        "seq": 12,
+        "ts": 1798094182.859,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 6200,
+        "kind": "reconcile_repeat_event",
+        "is_post_restart": true
+      },
+      {
+        "seq": 13,
+        "ts": 1798094183.0499,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "fast_single_pass",
+        "remaining_calls": 19
+      },
+      {
+        "seq": 14,
+        "ts": 1798094183.1022,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 15,
+        "ts": 1798094183.1309,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 16,
+        "ts": 1798094183.1845,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "versioned_typed_memory",
+        "original_tokens": 39,
+        "context_tokens": 99,
+        "compression_ratio": 2.538,
+        "memory_items": 0,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 17,
+        "ts": 1798094186.9415,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "success",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "versioned_typed_memory",
+        "prompt_version": "manual-v1.1",
+        "prompt_hash": "4e23daf2cee5",
+        "elapsed_s": 3.892,
+        "fault_triggered": false
+      }
+    ],
+    "usage": {
+      "model_calls": 2,
+      "tool_calls": 5,
+      "cache_hits": 0,
+      "input_tokens": 2038,
+      "output_tokens": 345,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 10.241,
+      "cost": 0.000513,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+}

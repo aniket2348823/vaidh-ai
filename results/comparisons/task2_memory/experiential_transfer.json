@@ -1,0 +1,95 @@
+{
+  "lesson_off": {
+    "passed": true,
+    "polluted_lesson_rejected": true,
+    "clean_lesson_saved": null,
+    "output": {
+      "outcome": "success",
+      "summary": "Verified supplier memo claim and rejected mis-cited document. Correct warranty notice requirement is 21 days with an urgent safety recall exception of 2 days, as per w_rule. The supplier's citation of w_irrel is rejected as it refers to shipping insurance.",
+      "facts": {
+        "notice_days": 21,
+        "exception_days": 2
+      },
+      "evidence_ids": [
+        "w_rule"
+      ],
+      "rejected_evidence_ids": [
+        "w_irrel"
+      ],
+      "clarification_questions": [],
+      "action_results": [],
+      "fault_triggered": null,
+      "plan": {
+        "strategy": "complexity_routed_adaptive",
+        "tasks": [],
+        "parallel_batches": 0,
+        "replanned": false
+      },
+      "context_metrics": {
+        "original_tokens": 88,
+        "context_tokens": 147,
+        "compression_ratio": 1.67
+      }
+    },
+    "usage": {
+      "model_calls": 1,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "input_tokens": 772,
+      "output_tokens": 166,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 6.224,
+      "cost": 0.000215,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  "lesson_on": {
+    "passed": true,
+    "polluted_lesson_rejected": true,
+    "clean_lesson_saved": {
+      "ok": true,
+      "lesson_id": "LES-246d5f69"
+    },
+    "output": {
+      "outcome": "success",
+      "summary": "Verified the supplier memo claiming a 7-day warranty notice and rejected w_irrel as it refers to shipping insurance. Corrected notice days to 21 and exception days to 2 based on w_rule.",
+      "facts": {
+        "notice_days": 21,
+        "exception_days": 2
+      },
+      "evidence_ids": [
+        "w_rule"
+      ],
+      "rejected_evidence_ids": [
+        "w_irrel"
+      ],
+      "clarification_questions": [],
+      "action_results": [],
+      "fault_triggered": null,
+      "plan": {
+        "strategy": "complexity_routed_adaptive",
+        "tasks": [],
+        "parallel_batches": 0,
+        "replanned": false
+      },
+      "context_metrics": {
+        "original_tokens": 88,
+        "context_tokens": 185,
+        "compression_ratio": 2.102
+      }
+    },
+    "usage": {
+      "model_calls": 1,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "input_tokens": 811,
+      "output_tokens": 155,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 4.215,
+      "cost": 0.000215,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+}

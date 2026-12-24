@@ -1,0 +1,200 @@
+{
+  "dev_case_ids": [
+    "C04",
+    "C06",
+    "C07",
+    "C09"
+  ],
+  "dev_static_results": [
+    {
+      "case_id": "C04",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 5,
+        "cache_hits": 0,
+        "input_tokens": 922,
+        "output_tokens": 227,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 5.767,
+        "cost": 0.000275,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    },
+    {
+      "case_id": "C06",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "cache_hits": 0,
+        "input_tokens": 830,
+        "output_tokens": 160,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 5.255,
+        "cost": 0.00022,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    },
+    {
+      "case_id": "C07",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 2,
+        "cache_hits": 0,
+        "input_tokens": 721,
+        "output_tokens": 148,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 4.972,
+        "cost": 0.000197,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    },
+    {
+      "case_id": "C09",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 3,
+        "cache_hits": 0,
+        "input_tokens": 814,
+        "output_tokens": 217,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 5.702,
+        "cost": 0.000252,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    }
+  ],
+  "attributions": [],
+  "proposed_rationale": "All current test cases passed successfully. To prepare for edge cases and maintain robustness, we reinforce strict reliance on authorized sources, explicit handling of missing evidence, and unwavering adherence to required output schemas without overfitting to specific scenarios.",
+  "changed_rules": [
+    "Enforce rigorous verification of authority hierarchy and source attribution.",
+    "Maintain strict abstention discipline when workspace documents or public records lack sufficient evidence.",
+    "Ensure strict adherence to JSON output schemas across all agent roles."
+  ],
+  "dev_candidate_results": [
+    {
+      "case_id": "C04",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 5,
+        "cache_hits": 0,
+        "input_tokens": 931,
+        "output_tokens": 227,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 5.67,
+        "cost": 0.000276,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    },
+    {
+      "case_id": "C06",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 4,
+        "cache_hits": 0,
+        "input_tokens": 839,
+        "output_tokens": 180,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 4.783,
+        "cost": 0.000234,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    },
+    {
+      "case_id": "C07",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 2,
+        "cache_hits": 0,
+        "input_tokens": 730,
+        "output_tokens": 209,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 9.342,
+        "cost": 0.000235,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    },
+    {
+      "case_id": "C09",
+      "passed": true,
+      "issues": [],
+      "usage": {
+        "model_calls": 1,
+        "tool_calls": 3,
+        "cache_hits": 0,
+        "input_tokens": 823,
+        "output_tokens": 287,
+        "token_source": "measured",
+        "model": "gemini-2.5-flash",
+        "elapsed_seconds": 8.666,
+        "cost": 0.000296,
+        "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+      }
+    }
+  ],
+  "regressions": [],
+  "regression_rate": 0.0,
+  "decision": "retained",
+  "labelled_rollback_check": {
+    "degraded_results": [
+      {
+        "case_id": "C04",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "case_id": "C06",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "case_id": "C07",
+        "passed": false,
+        "issues": [
+          "outcome:failed_to_abstain_without_court_confirmation"
+        ]
+      },
+      {
+        "case_id": "C09",
+        "passed": true,
+        "issues": []
+      }
+    ],
+    "degraded_regressions": [
+      "C07"
+    ],
+    "rollback_triggered": true
+  },
+  "optimizer_tuning_usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "cache_hits": 0,
+    "input_tokens": 258,
+    "output_tokens": 247,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 78.183,
+    "cost": 0.000187,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

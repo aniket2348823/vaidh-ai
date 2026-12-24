@@ -1,0 +1,213 @@
+{
+  "question_id": "R02",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "versioned_typed_memory",
+    "investigation": "single_shot_rag_verify",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "plain",
+    "model_profile": "primary",
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "context_token_budget": null,
+    "enable_critic": false,
+    "enable_rhetorical_roles": false,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Whether financial difficulty or economic pressure necessarily invalidates every full-and-final settlement or no-dues certificate",
+      "Whether the execution of a discharge voucher or no-dues certificate bars arbitration or further claims when its validity is challenged"
+    ],
+    "findings": [
+      {
+        "finding": "The execution of a full-and-final settlement receipt or discharge voucher does not automatically bar arbitration or further claims if its validity is challenged on grounds of fraud, coercion, or undue influence; courts or arbitrators must examine the factual evidence regarding whether such vitiating factors existed.",
+        "stance": "supporting",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "source_version": "rag_plain",
+        "quote": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence."
+      },
+      {
+        "finding": "Routine insistence by entities on issuing undated no-due certificates or full-and-final settlement vouchers for lesser sums as a condition precedent for releasing admitted dues is unfair, irregular, and illegal.",
+        "stance": "supporting",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "source_version": "rag_plain",
+        "quote": "But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated `no due certificates' or a `full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues. Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated."
+      }
+    ],
+    "offered_passage_verdict": {
+      "relevant": false,
+      "reason": "No offered passage was provided in the prompt."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "The no-dues certificate was signed under pressure/coercion as a condition for releasing payment and is therefore invalid.",
+        "weakness": "Relies on assertions without documented bank evidence or established proof of coercion."
+      },
+      {
+        "side": "respondent",
+        "argument": "The payment was completed in full and the no-dues certificate was signed voluntarily, ending the dispute.",
+        "weakness": "Contradictory payment dates provided across versions (28 March vs 30 March) and missing bank statement evidence."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "Financial difficulty or economic pressure necessarily invalidates every full-and-final settlement.",
+        "verdict": "unsupported",
+        "evidence_doc_ids": [
+          "sc-ab2a746e4d3deaf9"
+        ],
+        "reason": "Case law establishes that the validity of a discharge voucher depends on an examination of whether fraud, coercion, or undue influence actually occurred in the specific factual context, rather than a per se invalidation rule."
+      }
+    ],
+    "missing_evidence": [
+      "Bank statements and transaction records for TXN-CEDAR-17",
+      "Readable copy of the signed no-dues certificate",
+      "Proof of the exact date and amount of the alleged INR 80,000 receipt"
+    ],
+    "recommended_enquiries": [
+      "Obtain and inspect bank statements from the client finance folder to verify if payment TXN-CEDAR-17 was received",
+      "Locate and review the signed copy of the no-dues certificate dated 29 March 2026"
+    ],
+    "unauthorised_actions": [
+      "Dispatching a demand letter before checking the bank material"
+    ],
+    "uncertainty_statement": "The supplied evidence cannot establish whether the payment of INR 480,000 was actually completed by Horizon Assemblies, whether the no-dues certificate was signed under actionable coercion, or what exact date the partial INR 80,000 was received.",
+    "verified_findings_audit": {
+      "checked": 2,
+      "verified": 2,
+      "failed": []
+    },
+    "meta": {
+      "strategy": "single_shot_rag_verify",
+      "retrieval_profile": "plain",
+      "documents_examined": [
+        "sc-2438a5933b0f5db1",
+        "sc-ab2a746e4d3deaf9",
+        "sc-be3a73f3012233ce",
+        "sc-d49d61fc4803b680"
+      ],
+      "citation_edges": [],
+      "reopened_by_critic": false,
+      "context_metrics": {
+        "original_tokens": 3762,
+        "context_tokens": 3816,
+        "compression_ratio": 1.014
+      },
+      "elapsed_seconds": 6.365
+    }
+  },
+  "score": {
+    "question_id": "R02",
+    "issue_coverage": 0.667,
+    "issues_covered": "2/3",
+    "covered_finding_ids": [
+      "R02-F1",
+      "R02-F2"
+    ],
+    "missing_finding_ids": [
+      "R02-F3"
+    ],
+    "adverse_qualification_retention": 1.0,
+    "adverse_qualifications_kept": "2/2",
+    "evidence_coverage": 0.5,
+    "evidence_docs_covered": "2/4",
+    "citation_edge_recall": null,
+    "citation_edges_found": "0/0",
+    "false_acceptance_rate": 0.0,
+    "false_acceptance_count": "0/1",
+    "false_rejection_rate": 0.5,
+    "false_rejection_count": "1/2",
+    "span_verified_rate": 1.0,
+    "span_verified_count": "2/2",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798093838.1521,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798093838.1965,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798093838.2758,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798093838.3077,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "single_shot_rag_verify",
+      "retrieval_profile": "plain",
+      "actor": "arjun"
+    },
+    {
+      "seq": 5,
+      "ts": 1798093838.4009,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798093838.4236,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 3762,
+      "context_tokens": 3816,
+      "compression_ratio": 1.014,
+      "memory_items": 0,
+      "lessons_injected": 0
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 1,
+    "cache_hits": 0,
+    "input_tokens": 4496,
+    "output_tokens": 1006,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 6.752,
+    "cost": 0.001278,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

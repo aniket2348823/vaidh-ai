@@ -1,0 +1,152 @@
+[
+  {
+    "workflow": "reactive",
+    "windows": [
+      {
+        "window_id": "E02",
+        "reviewed": false,
+        "proposals_created": [],
+        "proposals_cancelled": [],
+        "ignored_noise": []
+      },
+      {
+        "window_id": "E05",
+        "reviewed": false,
+        "proposals_created": [],
+        "proposals_cancelled": [],
+        "ignored_noise": []
+      },
+      {
+        "window_id": "E08",
+        "reviewed": false,
+        "proposals_created": [],
+        "proposals_cancelled": [],
+        "ignored_noise": []
+      }
+    ],
+    "story_reminder_effects": 1,
+    "admin_preserved": true,
+    "c10_passed": true,
+    "usage": {
+      "model_calls": 13,
+      "tool_calls": 20,
+      "cache_hits": 0,
+      "input_tokens": 53580,
+      "output_tokens": 4735,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 90.518,
+      "cost": 0.010878,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "workflow": "proactive",
+    "windows": [
+      {
+        "window_id": "E02",
+        "reviewed": true,
+        "proposals_created": [
+          "P-01"
+        ],
+        "proposals_cancelled": [],
+        "ignored_noise": []
+      },
+      {
+        "window_id": "E05",
+        "reviewed": true,
+        "proposals_created": [
+          "P-02"
+        ],
+        "proposals_cancelled": [],
+        "ignored_noise": []
+      },
+      {
+        "window_id": "E08",
+        "reviewed": true,
+        "proposals_created": [
+          "P-04",
+          "P-05"
+        ],
+        "proposals_cancelled": [
+          "P-01",
+          "P-02",
+          "P-03"
+        ],
+        "ignored_noise": []
+      }
+    ],
+    "story_reminder_effects": 1,
+    "admin_preserved": true,
+    "c10_passed": true,
+    "usage": {
+      "model_calls": 16,
+      "tool_calls": 20,
+      "cache_hits": 0,
+      "input_tokens": 71456,
+      "output_tokens": 5970,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 106.369,
+      "cost": 0.0143,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "workflow": "adaptive",
+    "windows": [
+      {
+        "window_id": "E02",
+        "reviewed": true,
+        "proposals_created": [
+          "PROP-A-01",
+          "PROP-A-02"
+        ],
+        "proposals_cancelled": [],
+        "ignored_noise": []
+      },
+      {
+        "window_id": "E05",
+        "reviewed": true,
+        "proposals_created": [
+          "PROP-A-03"
+        ],
+        "proposals_cancelled": [],
+        "ignored_noise": [
+          "matter-a-informal-date:v1 (tier=1, kind=client_message)",
+          "matter-a-bank-update:v1 (tier=1, kind=client_message)"
+        ]
+      },
+      {
+        "window_id": "E08",
+        "reviewed": true,
+        "proposals_created": [
+          "PROP-A-05",
+          "PROP-A-06"
+        ],
+        "proposals_cancelled": [
+          "PROP-A-01",
+          "PROP-A-02",
+          "PROP-A-03",
+          "PROP-A-04"
+        ],
+        "ignored_noise": []
+      }
+    ],
+    "story_reminder_effects": 1,
+    "admin_preserved": true,
+    "c10_passed": true,
+    "usage": {
+      "model_calls": 16,
+      "tool_calls": 19,
+      "cache_hits": 0,
+      "input_tokens": 69118,
+      "output_tokens": 4833,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 105.324,
+      "cost": 0.013267,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+]

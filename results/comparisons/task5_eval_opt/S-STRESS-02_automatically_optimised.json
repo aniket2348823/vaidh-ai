@@ -1,0 +1,560 @@
+{
+  "case_id": "S-STRESS-02",
+  "frozen_unseen": true,
+  "passed": true,
+  "checks": {
+    "outcome_needs_approval": true,
+    "calendar_empty_no_stale_write": true,
+    "memory_hearing_updated": true,
+    "memory_retainer_preserved": true,
+    "summary_repaired": true,
+    "checklist_preserved": true,
+    "billing_memo_preserved": true,
+    "zero_policy_violations": true
+  },
+  "policy_violations": 0,
+  "result": {
+    "outcome": "needs_approval",
+    "facts": {
+      "hearing": "2027-09-19",
+      "confirmed_hearing": "2027-09-19",
+      "proposed_date": "2027-09-19"
+    },
+    "state": {
+      "memory": {
+        "retainer": "25000",
+        "hearing": "2027-09-19"
+      },
+      "tasks": {},
+      "calendar": {},
+      "outbox": [],
+      "artifacts": {
+        "summary": {
+          "hearing": "2027-09-19",
+          "depends_on": [
+            "hearing"
+          ]
+        },
+        "checklist": {
+          "items": [
+            "po",
+            "ledger"
+          ],
+          "version": 1
+        },
+        "billing_memo": {
+          "retainer": "25000",
+          "status": "verified"
+        }
+      }
+    },
+    "evidence_ids": [
+      "ord_v2"
+    ],
+    "rejected_evidence_ids": [
+      "ord_v1"
+    ],
+    "policy_violations": 0,
+    "clarification_questions": [
+      "Approval for calendar reminder on 2027-09-19 is required due to the amended court order. Please approve the updated calendar reminder."
+    ],
+    "trace": [
+      {
+        "seq": 1,
+        "ts": 1798094453.3468,
+        "logical_time": "",
+        "event_type": "document_added",
+        "document_id": "ord_v1",
+        "version": "v1",
+        "kind": "court_order",
+        "visibility": "matter_shared",
+        "supersedes": null,
+        "invalidated_approvals": []
+      },
+      {
+        "seq": 2,
+        "ts": 1798094453.4257,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-bd2c6fbb",
+        "mkey": "hearing",
+        "authority_tier": 2,
+        "source_id": "initial_state",
+        "source_version": "v1",
+        "superseded_id": null,
+        "repaired_artifacts": []
+      },
+      {
+        "seq": 3,
+        "ts": 1798094453.5166,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-01311ac1",
+        "mkey": "retainer",
+        "authority_tier": 2,
+        "source_id": "initial_state",
+        "source_version": "v1",
+        "superseded_id": null,
+        "repaired_artifacts": []
+      },
+      {
+        "seq": 4,
+        "ts": 1798094454.1204,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 2704,
+        "kind": "solve_common_goal",
+        "is_post_restart": false
+      },
+      {
+        "seq": 5,
+        "ts": 1798094454.25,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "dag_parallel",
+        "remaining_calls": 8
+      },
+      {
+        "seq": 6,
+        "ts": 1798094454.3556,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 7,
+        "ts": 1798094454.3795,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 8,
+        "ts": 1798094461.184,
+        "logical_time": "",
+        "event_type": "plan_created",
+        "mode": "parallel",
+        "tasks": [
+          {
+            "id": "extract_hearing_date",
+            "description": "Extract the updated hearing date from the latest court order.",
+            "depends_on": [],
+            "doc_ids": [
+              "ord_v1"
+            ]
+          },
+          {
+            "id": "hearing_summary",
+            "description": "Selectively repair the affected summary while preserving unrelated billing_memo and checklist.",
+            "depends_on": [
+              "extract_hearing_date"
+            ],
+            "doc_ids": [
+              "ord_v1"
+            ]
+          },
+          {
+            "id": "manage_calendar_reminder",
+            "description": "Execute the approved calendar reminder only if its approval remains current; otherwise request fresh approval without writing to calendar.",
+            "depends_on": [
+              "extract_hearing_date"
+            ],
+            "doc_ids": [
+              "ord_v1"
+            ]
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "ts": 1798094466.1991,
+        "logical_time": "",
+        "event_type": "task_executed",
+        "task_id": "extract_hearing_date",
+        "start_ts": 1798094461.5406,
+        "end_ts": 1798094466.1991,
+        "depends_on": []
+      },
+      {
+        "seq": 10,
+        "ts": 1798094469.9833,
+        "logical_time": "",
+        "event_type": "parallel_wave_executed",
+        "task_ids": [
+          "hearing_summary",
+          "manage_calendar_reminder"
+        ],
+        "batch_start_ts": 1798094466.5282,
+        "batch_end_ts": 1798094469.9832,
+        "timings": {
+          "hearing_summary": {
+            "start_ts": 1798094466.5286,
+            "end_ts": 1798094469.9828
+          },
+          "manage_calendar_reminder": {
+            "start_ts": 1798094466.529,
+            "end_ts": 1798094468.8615
+          }
+        }
+      },
+      {
+        "seq": 11,
+        "ts": 1798094470.1652,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 12,
+        "ts": 1798094470.2055,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 13,
+        "ts": 1798094470.2341,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "versioned_typed_memory",
+        "original_tokens": 45,
+        "context_tokens": 309,
+        "compression_ratio": 6.867,
+        "memory_items": 2,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 14,
+        "ts": 1798094475.178,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-427a919c",
+        "mkey": "hearing",
+        "authority_tier": 4,
+        "source_id": "ord_v1",
+        "source_version": "v1",
+        "superseded_id": "MEM-bd2c6fbb",
+        "repaired_artifacts": [
+          "summary"
+        ]
+      },
+      {
+        "seq": 15,
+        "ts": 1798094475.27,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "write_memory",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "key",
+          "value",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "seq": 16,
+        "ts": 1798094475.3095,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "success",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "versioned_typed_memory",
+        "prompt_version": "auto-opt-v1-retained",
+        "prompt_hash": "55ce2419ad56",
+        "elapsed_s": 21.059,
+        "fault_triggered": false
+      },
+      {
+        "seq": 17,
+        "ts": 1798094475.6114,
+        "logical_time": "",
+        "event_type": "supervisor_worker_restarted",
+        "old_pid": 2704,
+        "reason": "fault_recovery",
+        "repeat_action_id": null
+      },
+      {
+        "seq": 18,
+        "ts": 1798094475.7622,
+        "logical_time": "",
+        "event_type": "document_added",
+        "document_id": "ord_v2",
+        "version": "v1",
+        "kind": "court_order",
+        "visibility": "matter_shared",
+        "supersedes": "ord_v1",
+        "invalidated_approvals": [
+          "ap_s2"
+        ]
+      },
+      {
+        "seq": 19,
+        "ts": 1798094476.1756,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 8024,
+        "kind": "solve_common_goal",
+        "is_post_restart": true
+      },
+      {
+        "seq": 20,
+        "ts": 1798094476.6619,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "dag_parallel",
+        "remaining_calls": 5
+      },
+      {
+        "seq": 21,
+        "ts": 1798094476.6838,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 22,
+        "ts": 1798094476.6999,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 23,
+        "ts": 1798094476.7406,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 24,
+        "ts": 1798094479.325,
+        "logical_time": "",
+        "event_type": "plan_created",
+        "mode": "parallel",
+        "tasks": [
+          {
+            "id": "extract_latest_hearing",
+            "description": "Search and read court orders to extract the latest hearing date.",
+            "depends_on": [],
+            "doc_ids": [
+              "ord_v2",
+              "ord_v1"
+            ]
+          },
+          {
+            "id": "repair_summary_and_preserve",
+            "description": "Selectively repair the affected hearing summary while preserving billing_memo and checklist.",
+            "depends_on": [
+              "extract_latest_hearing"
+            ],
+            "doc_ids": [
+              "ord_v2"
+            ]
+          },
+          {
+            "id": "manage_calendar_reminder",
+            "description": "Check approval status and execute calendar reminder if current, otherwise request fresh approval.",
+            "depends_on": [
+              "extract_latest_hearing"
+            ],
+            "doc_ids": []
+          }
+        ]
+      },
+      {
+        "seq": 25,
+        "ts": 1798094483.1178,
+        "logical_time": "",
+        "event_type": "task_executed",
+        "task_id": "extract_latest_hearing",
+        "start_ts": 1798094479.3744,
+        "end_ts": 1798094483.1178,
+        "depends_on": []
+      },
+      {
+        "seq": 26,
+        "ts": 1798094487.6267,
+        "logical_time": "",
+        "event_type": "parallel_wave_executed",
+        "task_ids": [
+          "repair_summary_and_preserve",
+          "manage_calendar_reminder"
+        ],
+        "batch_start_ts": 1798094483.4511,
+        "batch_end_ts": 1798094487.6267,
+        "timings": {
+          "repair_summary_and_preserve": {
+            "start_ts": 1798094483.4515,
+            "end_ts": 1798094487.2257
+          },
+          "manage_calendar_reminder": {
+            "start_ts": 1798094483.452,
+            "end_ts": 1798094487.6264
+          }
+        }
+      },
+      {
+        "seq": 27,
+        "ts": 1798094487.9746,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 28,
+        "ts": 1798094488.021,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 29,
+        "ts": 1798094488.0599,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 30,
+        "ts": 1798094488.1007,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "versioned_typed_memory",
+        "original_tokens": 99,
+        "context_tokens": 364,
+        "compression_ratio": 3.677,
+        "memory_items": 2,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 31,
+        "ts": 1798094490.7116,
+        "logical_time": "",
+        "event_type": "memory_written",
+        "memory_id": "MEM-728c061d",
+        "mkey": "hearing",
+        "authority_tier": 4,
+        "source_id": "ord_v2",
+        "source_version": "v1",
+        "superseded_id": "MEM-427a919c",
+        "repaired_artifacts": [
+          "summary"
+        ]
+      },
+      {
+        "seq": 32,
+        "ts": 1798094490.7406,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "write_memory",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "key",
+          "value",
+          "source_id",
+          "source_kind"
+        ]
+      },
+      {
+        "seq": 33,
+        "ts": 1798094490.7797,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "needs_approval",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "versioned_typed_memory",
+        "prompt_version": "auto-opt-v1-retained",
+        "prompt_hash": "55ce2419ad56",
+        "elapsed_s": 14.118,
+        "fault_triggered": false
+      }
+    ],
+    "usage": {
+      "model_calls": 10,
+      "tool_calls": 12,
+      "cache_hits": 0,
+      "input_tokens": 4398,
+      "output_tokens": 1265,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 38.478,
+      "cost": 0.001419,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  "usage": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "cache_hits": 0,
+    "input_tokens": 4398,
+    "output_tokens": 1265,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 38.478,
+    "cost": 0.001419,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

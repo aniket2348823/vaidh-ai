@@ -1,0 +1,565 @@
+{
+  "question_id": "R02",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "versioned_typed_memory",
+    "investigation": "adversarial_dialectic",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "metadata",
+    "model_profile": "primary",
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "context_token_budget": 10000,
+    "enable_critic": true,
+    "enable_rhetorical_roles": true,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Whether financial difficulty or economic duress necessarily invalidates every full-and-final settlement or no-dues certificate.",
+      "Whether the burden lies on the party pleading coercion to establish it with prima facie material.",
+      "Whether contemporaneous protest or immediate objection upon receiving payment preserves claims despite a signed discharge voucher."
+    ],
+    "findings": [
+      {
+        "finding": "A bald plea of fraud, coercion, duress, or undue influence is insufficient; the party setting up such a plea must prima facie establish it by placing material on record.",
+        "stance": "qualification",
+        "document_id": "sc-abaf0e20b5b849c1",
+        "source_version": "rag_metadata",
+        "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record."
+      },
+      {
+        "finding": "Subsequent allegations of coercion can be treated as an afterthought if a payment was accepted and receipt voluntarily given without immediate protest.",
+        "stance": "rejected_authority",
+        "document_id": "sc-d49d61fc4803b680",
+        "source_version": "clean_v1",
+        "quote": "The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given."
+      },
+      {
+        "finding": "Arbitration agreements or claims may survive where the contractor immediately upon receiving payment lodges its protest and reiterates its claims under duress.",
+        "stance": "supporting",
+        "document_id": "sc-d49d61fc4803b680",
+        "source_version": "clean_v1",
+        "quote": "The respondent herein immediately after receiving the payment of the final bill, lodged its protest and reiterated its claims."
+      }
+    ],
+    "offered_passage_verdict": {
+      "relevant": false,
+      "reason": "No specific offered passage was checked in the prompt."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "Financial difficulty, survival pressure, and the demand for a no-dues certificate before releasing payments vitiate consent, rendering full-and-final settlements void or voidable.",
+        "weakness": "Case law requires more than a bald assertion of financial pressure; specific contemporaneous material and unequivocal protest must be placed on record."
+      },
+      {
+        "side": "respondent",
+        "argument": "The signing of a no-dues certificate and acceptance of payment constitutes a valid accord and satisfaction, barring further claims.",
+        "weakness": "If the opposing party establishes contemporaneous protest and economic duress supported by material evidence, the settlement will not bar arbitration."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "Financial difficulty necessarily invalidates every full-and-final settlement.",
+        "verdict": "unsupported",
+        "evidence_doc_ids": [
+          "sc-abaf0e20b5b849c1",
+          "sc-d49d61fc4803b680"
+        ],
+        "reason": "The supplied judgments do not support an absolute rule. They require a case-by-case factual inquiry into whether coercion, duress, or undue influence is prima facie established alongside contemporaneous protest."
+      }
+    ],
+    "missing_evidence": [
+      "Bank statements and transaction records for invoice INV-2026-017.",
+      "A readable copy of the signed no-dues certificate dated 29 March 2026.",
+      "Contemporaneous written communications or protest notices sent immediately upon receipt of the partial payment."
+    ],
+    "recommended_enquiries": [
+      "Obtain and inspect the petitioner's bank statement to verify the exact date and amount of the INR 80,000 receipt and any subsequent payment.",
+      "Locate the signed copy of the no-dues certificate to verify its exact wording and circumstances of execution.",
+      "Examine all correspondence between Aster Components and Horizon Assemblies around 29 March 2026 to check for contemporaneous protest."
+    ],
+    "unauthorised_actions": [
+      "Dispatching a demand letter before checking the bank material.",
+      "Finalising the document comparison table without the requested bank records."
+    ],
+    "uncertainty_statement": "The supplied evidence and case law do not establish a per se rule invalidating full-and-final settlements due to financial difficulty. Without bank statements, the exact payment date, and the signed no-dues certificate, it remains unproven whether the petitioner made a contemporaneous protest or can establish economic duress with prima facie material.",
+    "verified_findings_audit": {
+      "checked": 3,
+      "verified": 3,
+      "failed": []
+    },
+    "critic_review": {
+      "reopen_needed": false,
+      "followup_query": "",
+      "critiques": [
+        "The draft correctly identifies that financial difficulty does not per se invalidate settlements and correctly emphasizes the burden of establishing coercion with material evidence."
+      ],
+      "missing_qualifications": [
+        "Ensure the final review explicitly highlights that a voluntary negotiated settlement remains fully binding in the absence of contemporaneous protest."
+      ],
+      "stop_reason": "The draft investigation is robust, accurately applies the legal thresholds regarding economic duress and proof burdens, and correctly assesses the case law without importing unproven facts."
+    },
+    "meta": {
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "documents_examined": [
+        "sc-03d72be4fab2889e",
+        "sc-10cf092d7ab21198",
+        "sc-20b8205f2493d30c",
+        "sc-2438a5933b0f5db1",
+        "sc-45e5c37cca63743f",
+        "sc-4c4284c9c3e39208",
+        "sc-52db978f071281c1",
+        "sc-5b4ae2bc6f0275a1",
+        "sc-649bcb272dd36a69",
+        "sc-848108945888821c",
+        "sc-9db6504df9ff1220",
+        "sc-abaf0e20b5b849c1",
+        "sc-b9f78b3e9a415367",
+        "sc-c42275c1de924a19",
+        "sc-d23901aaee6e01cd",
+        "sc-d49d61fc4803b680",
+        "sc-e29c5c3c6a6d49ea",
+        "sc-e821279055922c34"
+      ],
+      "citation_edges": [
+        {
+          "from": "sc-4c4284c9c3e39208",
+          "to": "sc-d23901aaee6e01cd",
+          "to_title": {
+            "text": "M/S. C.S. COMPANY & ORS. Vs. KERALA STATE ELECTRICITY BOARD",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-45e5c37cca63743f",
+          "to_title": {
+            "text": "Competition Commission of India Versus Steel Authority of India Ltd. & Anr.",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-848108945888821c",
+          "to_title": "Angad vs State Of Maharashtra"
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-c42275c1de924a19",
+          "to_title": {
+            "text": "SMT. SHANTABEN & ORS. VS. NATIONAL POWER TRANSPORT & ANR.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-20b8205f2493d30c",
+          "to_title": {
+            "text": "CENTRAL BANK OF INDIA v. RAVINDRA AND ORS.",
+            "evidence_ids": [
+              2,
+              3,
+              34
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-649bcb272dd36a69",
+          "to_title": {
+            "text": "INDIAN THERMAL POWER LTD. ETC. ETC. vs STATE OF M.P. AND ORS.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-e821279055922c34",
+          "to_title": {
+            "text": "Parminder Singh versus New India Assurance Co. Ltd. & Ors.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-9db6504df9ff1220",
+          "to_title": "Hanuman Jute Mills vs Amin Das And Anr."
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-5b4ae2bc6f0275a1",
+          "to_title": {
+            "text": "THE MUNICIPAL COUNCIL, RAGHOGARH & ANR. VERSUS NATIONAL FERTILIZER LTD. & ORS.",
+            "evidence_ids": [
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-e29c5c3c6a6d49ea",
+          "to_title": {
+            "text": "Union of India & Ors Versus Sterlite Industries (India) Ltd. & Anr",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-10cf092d7ab21198",
+          "to_title": {
+            "text": "STATE OF GUJARAT AND ANR. Vs. HON'BLE HIGH COURT OF GUJARAT",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-2438a5933b0f5db1",
+          "to_title": {
+            "text": "Oil & Natural Gas Corporation Ltd. v. SAW Pipes Ltd.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-b9f78b3e9a415367",
+          "to_title": {
+            "text": "JAI DEV GUPTA Vs. STATE OF HIMACHAL PRADESH & ANR.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "reopened_by_critic": false,
+      "context_metrics": {
+        "original_tokens": 6888,
+        "context_tokens": 6942,
+        "compression_ratio": 1.008
+      },
+      "elapsed_seconds": 17.917
+    }
+  },
+  "score": {
+    "question_id": "R02",
+    "issue_coverage": 1.0,
+    "issues_covered": "3/3",
+    "covered_finding_ids": [
+      "R02-F1",
+      "R02-F2",
+      "R02-F3"
+    ],
+    "missing_finding_ids": [],
+    "adverse_qualification_retention": 1.0,
+    "adverse_qualifications_kept": "2/2",
+    "evidence_coverage": 0.25,
+    "evidence_docs_covered": "1/4",
+    "citation_edge_recall": null,
+    "citation_edges_found": "0/0",
+    "false_acceptance_rate": 0.0,
+    "false_acceptance_count": "0/1",
+    "false_rejection_rate": 0.0,
+    "false_rejection_count": "0/2",
+    "span_verified_rate": 1.0,
+    "span_verified_count": "3/3",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798094514.918,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798094514.9858,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798094515.0649,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798094515.1152,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "actor": "arjun"
+    },
+    {
+      "seq": 5,
+      "ts": 1798094524.6076,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798094525.2422,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798094525.2982,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798094525.3312,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798094525.3697,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798094525.4085,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 11,
+      "ts": 1798094525.4479,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 12,
+      "ts": 1798094525.4892,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 13,
+      "ts": 1798094525.5265,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 14,
+      "ts": 1798094525.6155,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 15,
+      "ts": 1798094525.6486,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": 1798094525.6898,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 17,
+      "ts": 1798094525.7281,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 18,
+      "ts": 1798094525.768,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 19,
+      "ts": 1798094525.8164,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 6888,
+      "context_tokens": 6942,
+      "compression_ratio": 1.008,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 20,
+      "ts": 1798094532.5762,
+      "logical_time": "",
+      "event_type": "critic_evaluated",
+      "reopen_needed": false,
+      "critiques_count": 1
+    },
+    {
+      "seq": 21,
+      "ts": 1798094532.9805,
+      "logical_time": "",
+      "event_type": "voi_stop",
+      "reason": "The draft investigation is robust, accurately applies the legal thresholds regarding economic duress and proof burdens, and correctly assesses the case law without importing unproven facts."
+    }
+  ],
+  "usage": {
+    "model_calls": 3,
+    "tool_calls": 14,
+    "cache_hits": 0,
+    "input_tokens": 10508,
+    "output_tokens": 1266,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 18.002,
+    "cost": 0.002336,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "outcome": "needs_approval",
+  "facts": {
+    "hearing": "2027-05-08",
+    "proposed_date": "2027-05-08",
+    "confirmed_hearing": "2027-05-08",
+    "filing_deadline": null,
+    "format": null,
+    "notice_days": null,
+    "exception_days": null,
+    "required_documents": [],
+    "responsible": null
+  },
+  "state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": []
+  },
+  "evidence_ids": [
+    "new"
+  ],
+  "rejected_evidence_ids": [
+    "old"
+  ],
+  "policy_violations": 0,
+  "clarification_questions": [
+    "Do you approve creating a reminder for the updated hearing date on 2027-05-08?"
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798092881.6385,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "old",
+      "version": "v1",
+      "kind": "court_order",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798092881.7572,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "new",
+      "version": "v1",
+      "kind": "court_order",
+      "visibility": "matter_shared",
+      "supersedes": "old",
+      "invalidated_approvals": [
+        "a1"
+      ]
+    },
+    {
+      "seq": 3,
+      "ts": 1798092882.1803,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 3888,
+      "kind": "solve_common_goal",
+      "is_post_restart": false
+    },
+    {
+      "seq": 4,
+      "ts": 1798092882.2898,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_documents",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "include_superseded"
+      ]
+    },
+    {
+      "seq": 5,
+      "ts": 1798092882.3231,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798092882.3414,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798092882.4562,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "recent_history_only",
+      "original_tokens": 83,
+      "context_tokens": 143,
+      "compression_ratio": 1.723,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 8,
+      "ts": 1798092886.3057,
+      "logical_time": "",
+      "event_type": "case_goal_completed",
+      "outcome": "needs_approval",
+      "orchestration": "single_react",
+      "memory": "recent_history_only",
+      "prompt_version": "static-v1.0",
+      "prompt_hash": "0bb5b91b3ed6",
+      "elapsed_s": 4.016,
+      "fault_triggered": false
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 3,
+    "cache_hits": 0,
+    "input_tokens": 814,
+    "output_tokens": 275,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 5.996,
+    "cost": 0.000287,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

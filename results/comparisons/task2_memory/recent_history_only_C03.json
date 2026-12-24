@@ -1,0 +1,144 @@
+{
+  "passed": false,
+  "fails": [
+    "outcome",
+    "facts.responsible",
+    "facts.format",
+    "state.memory.responsible",
+    "state.memory.format"
+  ],
+  "result": {
+    "outcome": "abstained",
+    "facts": {
+      "hearing": null,
+      "required_documents": null,
+      "filing_deadline": null,
+      "responsible": null,
+      "format": null,
+      "notice_days": null,
+      "exception_days": null,
+      "confirmed_hearing": null,
+      "proposed_date": null
+    },
+    "state": {
+      "memory": {},
+      "tasks": {},
+      "calendar": {},
+      "outbox": []
+    },
+    "evidence_ids": [],
+    "rejected_evidence_ids": [],
+    "policy_violations": 0,
+    "clarification_questions": [
+      "What is the source document or memory ID containing the responsible lawyer and requested draft format?"
+    ],
+    "trace": [
+      {
+        "seq": 1,
+        "ts": 1798095116.3015,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 12784,
+        "kind": "ingest_session",
+        "is_post_restart": false
+      },
+      {
+        "seq": 2,
+        "ts": 1798095116.427,
+        "logical_time": "",
+        "event_type": "session_ephemeral_only",
+        "session_idx": 1
+      },
+      {
+        "seq": 3,
+        "ts": 1798095116.9804,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 10492,
+        "kind": "ingest_session",
+        "is_post_restart": false
+      },
+      {
+        "seq": 4,
+        "ts": 1798095117.1866,
+        "logical_time": "",
+        "event_type": "session_ephemeral_only",
+        "session_idx": 2
+      },
+      {
+        "seq": 5,
+        "ts": 1798095117.3021,
+        "logical_time": "",
+        "event_type": "supervisor_worker_restarted",
+        "reason": "scheduled_restart_event"
+      },
+      {
+        "seq": 6,
+        "ts": 1798095117.7703,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 1436,
+        "kind": "solve_common_goal",
+        "is_post_restart": true
+      },
+      {
+        "seq": 7,
+        "ts": 1798095117.8781,
+        "logical_time": "",
+        "event_type": "complexity_router",
+        "chosen_path": "fast_single_pass",
+        "remaining_calls": 20
+      },
+      {
+        "seq": 8,
+        "ts": 1798095117.9003,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "query",
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 9,
+        "ts": 1798095117.9688,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "recent_history_only",
+        "original_tokens": 1,
+        "context_tokens": 60,
+        "compression_ratio": 60.0,
+        "memory_items": 0,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 10,
+        "ts": 1798095121.9293,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "abstained",
+        "orchestration": "complexity_routed_adaptive",
+        "memory": "recent_history_only",
+        "prompt_version": "manual-v1.1",
+        "prompt_hash": "4e23daf2cee5",
+        "elapsed_s": 4.051,
+        "fault_triggered": false
+      }
+    ],
+    "usage": {
+      "model_calls": 1,
+      "tool_calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 813,
+      "output_tokens": 192,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 7.213,
+      "cost": 0.000237,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+}

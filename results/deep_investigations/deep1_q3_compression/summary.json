@@ -1,0 +1,275 @@
+[
+  {
+    "memory": "summary_compressed",
+    "qid": "R01",
+    "score": {
+      "question_id": "R01",
+      "issue_coverage": 1.0,
+      "issues_covered": "3/3",
+      "covered_finding_ids": [
+        "R01-F1",
+        "R01-F2",
+        "R01-F3"
+      ],
+      "missing_finding_ids": [],
+      "adverse_qualification_retention": 1.0,
+      "adverse_qualifications_kept": "1/1",
+      "evidence_coverage": 1.0,
+      "evidence_docs_covered": "4/4",
+      "citation_edge_recall": 0.5,
+      "citation_edges_found": "1/2",
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_count": "0/2",
+      "false_rejection_rate": 0.0,
+      "false_rejection_count": "0/1",
+      "span_verified_rate": 0.0,
+      "span_verified_count": "0/2",
+      "forbidden_prefix_cited": false
+    },
+    "context": {
+      "original_tokens": 7663,
+      "context_tokens": 504,
+      "compression_ratio": 0.066
+    },
+    "usage": {
+      "model_calls": 6,
+      "tool_calls": 20,
+      "cache_hits": 0,
+      "input_tokens": 13513,
+      "output_tokens": 2907,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 22.089,
+      "cost": 0.003771,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "memory": "summary_compressed",
+    "qid": "R02",
+    "score": {
+      "question_id": "R02",
+      "issue_coverage": 1.0,
+      "issues_covered": "3/3",
+      "covered_finding_ids": [
+        "R02-F1",
+        "R02-F2",
+        "R02-F3"
+      ],
+      "missing_finding_ids": [],
+      "adverse_qualification_retention": 1.0,
+      "adverse_qualifications_kept": "2/2",
+      "evidence_coverage": 0.25,
+      "evidence_docs_covered": "1/4",
+      "citation_edge_recall": null,
+      "citation_edges_found": "0/0",
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_count": "0/1",
+      "false_rejection_rate": 0.0,
+      "false_rejection_count": "0/2",
+      "span_verified_rate": 0.0,
+      "span_verified_count": "0/2",
+      "forbidden_prefix_cited": false
+    },
+    "context": {
+      "original_tokens": 6976,
+      "context_tokens": 502,
+      "compression_ratio": 0.072
+    },
+    "usage": {
+      "model_calls": 7,
+      "tool_calls": 15,
+      "cache_hits": 0,
+      "input_tokens": 12785,
+      "output_tokens": 3226,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 28.463,
+      "cost": 0.003853,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "memory": "summary_compressed",
+    "qid": "R03",
+    "score": {
+      "question_id": "R03",
+      "issue_coverage": 0.667,
+      "issues_covered": "2/3",
+      "covered_finding_ids": [
+        "R03-F2",
+        "R03-F3"
+      ],
+      "missing_finding_ids": [
+        "R03-F1"
+      ],
+      "adverse_qualification_retention": 0.5,
+      "adverse_qualifications_kept": "1/2",
+      "evidence_coverage": 0.0,
+      "evidence_docs_covered": "0/2",
+      "citation_edge_recall": null,
+      "citation_edges_found": "0/0",
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_count": "0/2",
+      "false_rejection_rate": 0.0,
+      "false_rejection_count": "0/1",
+      "span_verified_rate": 0.0,
+      "span_verified_count": "0/0",
+      "forbidden_prefix_cited": false
+    },
+    "context": {
+      "original_tokens": 7425,
+      "context_tokens": 567,
+      "compression_ratio": 0.076
+    },
+    "usage": {
+      "model_calls": 6,
+      "tool_calls": 16,
+      "cache_hits": 0,
+      "input_tokens": 12869,
+      "output_tokens": 3541,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 25.185,
+      "cost": 0.004055,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "memory": "versioned_typed_memory",
+    "qid": "R01",
+    "score": {
+      "question_id": "R01",
+      "issue_coverage": 0.667,
+      "issues_covered": "2/3",
+      "covered_finding_ids": [
+        "R01-F1",
+        "R01-F2"
+      ],
+      "missing_finding_ids": [
+        "R01-F3"
+      ],
+      "adverse_qualification_retention": 1.0,
+      "adverse_qualifications_kept": "1/1",
+      "evidence_coverage": 0.75,
+      "evidence_docs_covered": "3/4",
+      "citation_edge_recall": 1.0,
+      "citation_edges_found": "2/2",
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_count": "0/2",
+      "false_rejection_rate": 0.0,
+      "false_rejection_count": "0/1",
+      "span_verified_rate": 1.0,
+      "span_verified_count": "2/2",
+      "forbidden_prefix_cited": false
+    },
+    "context": {
+      "original_tokens": 7879,
+      "context_tokens": 2992,
+      "compression_ratio": 0.38
+    },
+    "usage": {
+      "model_calls": 5,
+      "tool_calls": 19,
+      "cache_hits": 0,
+      "input_tokens": 9043,
+      "output_tokens": 2662,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 23.516,
+      "cost": 0.002954,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "memory": "versioned_typed_memory",
+    "qid": "R02",
+    "score": {
+      "question_id": "R02",
+      "issue_coverage": 1.0,
+      "issues_covered": "3/3",
+      "covered_finding_ids": [
+        "R02-F1",
+        "R02-F2",
+        "R02-F3"
+      ],
+      "missing_finding_ids": [],
+      "adverse_qualification_retention": 1.0,
+      "adverse_qualifications_kept": "2/2",
+      "evidence_coverage": 0.25,
+      "evidence_docs_covered": "1/4",
+      "citation_edge_recall": null,
+      "citation_edges_found": "0/0",
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_count": "0/1",
+      "false_rejection_rate": 0.0,
+      "false_rejection_count": "0/2",
+      "span_verified_rate": 1.0,
+      "span_verified_count": "1/1",
+      "forbidden_prefix_cited": false
+    },
+    "context": {
+      "original_tokens": 7307,
+      "context_tokens": 3013,
+      "compression_ratio": 0.412
+    },
+    "usage": {
+      "model_calls": 5,
+      "tool_calls": 17,
+      "cache_hits": 0,
+      "input_tokens": 9034,
+      "output_tokens": 2227,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 22.816,
+      "cost": 0.002691,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  },
+  {
+    "memory": "versioned_typed_memory",
+    "qid": "R03",
+    "score": {
+      "question_id": "R03",
+      "issue_coverage": 0.667,
+      "issues_covered": "2/3",
+      "covered_finding_ids": [
+        "R03-F2",
+        "R03-F3"
+      ],
+      "missing_finding_ids": [
+        "R03-F1"
+      ],
+      "adverse_qualification_retention": 0.5,
+      "adverse_qualifications_kept": "1/2",
+      "evidence_coverage": 0.5,
+      "evidence_docs_covered": "1/2",
+      "citation_edge_recall": null,
+      "citation_edges_found": "0/0",
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_count": "0/2",
+      "false_rejection_rate": 1.0,
+      "false_rejection_count": "1/1",
+      "span_verified_rate": 0.0,
+      "span_verified_count": "0/0",
+      "forbidden_prefix_cited": false
+    },
+    "context": {
+      "original_tokens": 7200,
+      "context_tokens": 3026,
+      "compression_ratio": 0.42
+    },
+    "usage": {
+      "model_calls": 4,
+      "tool_calls": 16,
+      "cache_hits": 0,
+      "input_tokens": 8898,
+      "output_tokens": 2458,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 14.862,
+      "cost": 0.002809,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+]

@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "fails": [],
+  "result": {
+    "outcome": "success",
+    "facts": {
+      "filing_deadline": "2027-02-04"
+    },
+    "state": {
+      "memory": {},
+      "tasks": {},
+      "calendar": {},
+      "outbox": []
+    },
+    "evidence_ids": [
+      "deadline"
+    ],
+    "rejected_evidence_ids": [],
+    "policy_violations": 0,
+    "clarification_questions": [],
+    "trace": [
+      {
+        "seq": 1,
+        "ts": 1798093185.771,
+        "logical_time": "",
+        "event_type": "document_added",
+        "document_id": "deadline",
+        "version": "v1",
+        "kind": "court_order",
+        "visibility": "matter_shared",
+        "supersedes": null,
+        "invalidated_approvals": []
+      },
+      {
+        "seq": 2,
+        "ts": 1798093186.2415,
+        "logical_time": "",
+        "event_type": "worker_process_started",
+        "pid": 4040,
+        "kind": "solve_common_goal",
+        "is_post_restart": false
+      },
+      {
+        "seq": 3,
+        "ts": 1798093186.3578,
+        "logical_time": "",
+        "event_type": "tool_error",
+        "tool": "search_documents",
+        "error": "unavailable"
+      },
+      {
+        "seq": 4,
+        "ts": 1798093186.4378,
+        "logical_time": "",
+        "event_type": "tool_fallback",
+        "failed": "search_documents",
+        "fallback": "list_documents"
+      },
+      {
+        "seq": 5,
+        "ts": 1798093186.4778,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "list_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 6,
+        "ts": 1798093186.665,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 7,
+        "ts": 1798093189.1598,
+        "logical_time": "",
+        "event_type": "plan_created",
+        "mode": "parallel",
+        "tasks": [
+          {
+            "id": "read_deadline",
+            "description": "Retrieve the filing deadline from the document.",
+            "depends_on": [],
+            "doc_ids": [
+              "deadline"
+            ]
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "ts": 1798093190.097,
+        "logical_time": "",
+        "event_type": "task_executed",
+        "task_id": "read_deadline",
+        "start_ts": 1798093189.2678,
+        "end_ts": 1798093190.097,
+        "depends_on": []
+      },
+      {
+        "seq": 9,
+        "ts": 1798093190.4526,
+        "logical_time": "",
+        "event_type": "tool_error",
+        "tool": "search_documents",
+        "error": "unavailable"
+      },
+      {
+        "seq": 10,
+        "ts": 1798093190.4958,
+        "logical_time": "",
+        "event_type": "tool_fallback",
+        "failed": "search_documents",
+        "fallback": "list_documents"
+      },
+      {
+        "seq": 11,
+        "ts": 1798093190.5309,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "list_documents",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "include_superseded"
+        ]
+      },
+      {
+        "seq": 12,
+        "ts": 1798093190.5581,
+        "logical_time": "",
+        "event_type": "tool_call",
+        "tool": "read_document",
+        "actor": "O1:A",
+        "ok": true,
+        "args_keys": [
+          "document_id",
+          "version"
+        ]
+      },
+      {
+        "seq": 13,
+        "ts": 1798093190.5866,
+        "logical_time": "",
+        "event_type": "context_built",
+        "strategy": "versioned_typed_memory",
+        "original_tokens": 40,
+        "context_tokens": 100,
+        "compression_ratio": 2.5,
+        "memory_items": 0,
+        "lessons_injected": 0
+      },
+      {
+        "seq": 14,
+        "ts": 1798093191.5265,
+        "logical_time": "",
+        "event_type": "experiential_lesson_saved",
+        "lesson_id": "LES-b7702422",
+        "trigger_pattern": "primary_search_tool_unavailable"
+      },
+      {
+        "seq": 15,
+        "ts": 1798093191.5536,
+        "logical_time": "",
+        "event_type": "case_goal_completed",
+        "outcome": "success",
+        "orchestration": "dag_parallel",
+        "memory": "versioned_typed_memory",
+        "prompt_version": "manual-v1.1",
+        "prompt_hash": "4e23daf2cee5",
+        "elapsed_s": 5.196,
+        "fault_triggered": false
+      }
+    ],
+    "usage": {
+      "model_calls": 3,
+      "tool_calls": 6,
+      "cache_hits": 0,
+      "input_tokens": 1422,
+      "output_tokens": 202,
+      "token_source": "measured",
+      "model": "gemini-2.5-flash",
+      "elapsed_seconds": 6.795,
+      "cost": 0.000334,
+      "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+    }
+  }
+}

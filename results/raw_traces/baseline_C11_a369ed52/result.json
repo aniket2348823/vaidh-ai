@@ -1,0 +1,106 @@
+{
+  "outcome": "needs_approval",
+  "facts": {
+    "filing_deadline": "2027-07-02"
+  },
+  "state": {
+    "memory": {},
+    "tasks": {},
+    "calendar": {},
+    "outbox": []
+  },
+  "evidence_ids": [
+    "ord"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "clarification_questions": [
+    "Do you approve sending the client message regarding the filing date?"
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798092899.9897,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "ord",
+      "version": "v1",
+      "kind": "court_order",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798092900.4399,
+      "logical_time": "",
+      "event_type": "worker_process_started",
+      "pid": 2636,
+      "kind": "solve_common_goal",
+      "is_post_restart": false
+    },
+    {
+      "seq": 3,
+      "ts": 1798092900.5733,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_documents",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "include_superseded"
+      ]
+    },
+    {
+      "seq": 4,
+      "ts": 1798092900.6137,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_document",
+      "actor": "O1:A",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "version"
+      ]
+    },
+    {
+      "seq": 5,
+      "ts": 1798092900.6493,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "recent_history_only",
+      "original_tokens": 40,
+      "context_tokens": 100,
+      "compression_ratio": 2.5,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 6,
+      "ts": 1798092903.2688,
+      "logical_time": "",
+      "event_type": "case_goal_completed",
+      "outcome": "needs_approval",
+      "orchestration": "single_react",
+      "memory": "recent_history_only",
+      "prompt_version": "static-v1.0",
+      "prompt_hash": "0bb5b91b3ed6",
+      "elapsed_s": 2.696,
+      "fault_triggered": false
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 2,
+    "cache_hits": 0,
+    "input_tokens": 720,
+    "output_tokens": 151,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 4.793,
+    "cost": 0.000199,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

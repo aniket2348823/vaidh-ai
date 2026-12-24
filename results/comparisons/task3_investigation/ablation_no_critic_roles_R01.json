@@ -1,0 +1,546 @@
+{
+  "question_id": "R01",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "versioned_typed_memory",
+    "investigation": "adversarial_dialectic",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "metadata",
+    "model_profile": "primary",
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "context_token_budget": null,
+    "enable_critic": false,
+    "enable_rhetorical_roles": false,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Whether a no-dues certificate or full and final settlement receipt operates as an absolute bar to subsequent payment claims or arbitration",
+      "Whether the no-dues certificate dated 29 March 2026 was executed under coercion or undue pressure",
+      "Whether the balance of INR 400,000 under invoice INV-2026-017 has actually been paid"
+    ],
+    "findings": [
+      {
+        "finding": "Issuance of a No-Due Certificate or full and final discharge voucher is not an absolute bar to raising genuine claims subsequently if the party establishes entitlement with acceptable materials or proves coercion/duress.",
+        "stance": "supporting",
+        "document_id": "sc-efbf193a24e75f12",
+        "source_version": "clean_v1",
+        "quote": "Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials."
+      },
+      {
+        "finding": "Unless a discharge certificate is given in advance, payment of bills is generally delayed; hence such a clause does not constitute an absolute bar to raising genuine claims.",
+        "stance": "qualification",
+        "document_id": "sc-efbf193a24e75f12",
+        "source_version": "clean_v1",
+        "quote": "Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\"."
+      },
+      {
+        "finding": "A party alleging coercion, duress, or undue influence in signing a discharge document must plead and establish it with adequate material rather than making a bald plea.",
+        "stance": "competing",
+        "document_id": "sc-abaf0e20b5b849c1",
+        "source_version": "rag_metadata",
+        "quote": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record."
+      }
+    ],
+    "offered_passage_verdict": {
+      "relevant": false,
+      "reason": "The offered passage from sc-012e230ed552c956 pertains to service conditions, premature retirement rules, and the States Reorganisation Act, which has no bearing on commercial payment disputes or no-dues certificates."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "The no-dues certificate was executed under duress as a mandatory prerequisite imposed by Horizon Assemblies to release any funds, and INR 400,000 remains unpaid.",
+        "weakness": "Requires establishing specific factual materials or contemporaneous protests showing coercion rather than a bald assertion."
+      },
+      {
+        "side": "respondent",
+        "argument": "The no-dues certificate was signed voluntarily, and full payment of INR 480,000 was settled on 30 March 2026 under reference TXN-CEDAR-17, extinguishing all further claims.",
+        "weakness": "The respondent's assertions lack supporting bank statements or definitive proof of payment at this stage."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "INR 80,000 was received by Aster Components.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-petition"
+        ],
+        "reason": "Asserted in the petition but lacks corroborating bank statements in the file."
+      },
+      {
+        "claim": "Horizon Assemblies paid INR 480,000 in full on 30 March 2026.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-response"
+        ],
+        "reason": "Asserted in the revised response, but no bank statement or payment advice has been provided to verify the transaction."
+      }
+    ],
+    "missing_evidence": [
+      "Bank statements of Aster Components for the relevant period (March-April 2026)",
+      "Readable copy and contemporaneous correspondence regarding the signing of the no-dues certificate on 29 March 2026",
+      "Payment advice or transaction logs corresponding to TXN-CEDAR-17"
+    ],
+    "recommended_enquiries": [
+      "Obtain and inspect Aster's bank statements to verify whether INR 80,000 or INR 480,000 was credited.",
+      "Locate the signed copy of the no-dues certificate and any contemporaneous emails or letters of protest sent by Aster.",
+      "Verify whether any formal arbitration clause governs purchase order PO-2026-17."
+    ],
+    "unauthorised_actions": [
+      "Dispatching a demand letter to Horizon Assemblies (expressly placed on hold by Nisha during the client meeting)."
+    ],
+    "uncertainty_statement": "The supplied evidence consists solely of unverified party pleadings and meeting transcripts. It cannot establish whether payment was made in full, whether the no-dues certificate was tainted by coercion, or whether the remaining balance is legally recoverable without bank records and contemporaneous correspondence.",
+    "verified_findings_audit": {
+      "checked": 3,
+      "verified": 3,
+      "failed": []
+    },
+    "meta": {
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "documents_examined": [
+        "sc-0edf5ac18a05548e",
+        "sc-1de9278f634d1c5c",
+        "sc-3d1c9536d8a3cea7",
+        "sc-5b4ae2bc6f0275a1",
+        "sc-649bcb272dd36a69",
+        "sc-6d3bed30d71b7af9",
+        "sc-7835dd492dc29ea8",
+        "sc-7999f6858ead3c76",
+        "sc-848108945888821c",
+        "sc-9db6504df9ff1220",
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1",
+        "sc-cb3188b9b1d47cf4",
+        "sc-d49d61fc4803b680",
+        "sc-e821279055922c34",
+        "sc-efbf193a24e75f12",
+        "sc-f0f102bf1167f038"
+      ],
+      "citation_edges": [
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-649bcb272dd36a69",
+          "to_title": {
+            "text": "INDIAN THERMAL POWER LTD. ETC. ETC. vs STATE OF M.P. AND ORS.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-e821279055922c34",
+          "to_title": {
+            "text": "Parminder Singh versus New India Assurance Co. Ltd. & Ors.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-9db6504df9ff1220",
+          "to_title": "Hanuman Jute Mills vs Amin Das And Anr."
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-5b4ae2bc6f0275a1",
+          "to_title": {
+            "text": "THE MUNICIPAL COUNCIL, RAGHOGARH & ANR. VERSUS NATIONAL FERTILIZER LTD. & ORS.",
+            "evidence_ids": [
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-cb3188b9b1d47cf4",
+          "to_title": {
+            "text": "CHETAN VERSUS THE STATE OF KARNATAKA",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-6d3bed30d71b7af9",
+          "to_title": {
+            "text": "STATE OF U.P. Vs. RAJ NARAIN & ORS.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-7835dd492dc29ea8",
+          "to_title": "S. N. Namasivayam Chettiar vs The Commissioner Of ..."
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-1de9278f634d1c5c",
+          "to_title": {
+            "text": "KARNAL DISTILLERY CO. LTD. Vs. STATE OF HARYANA AND ORS.",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-efbf193a24e75f12",
+          "to": "sc-d49d61fc4803b680",
+          "to_title": {
+            "text": "Chairman & M.D., N.T.P.C. Ltd. vs M/s. Reshmi Constructions, Builders & Contractors",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-efbf193a24e75f12",
+          "to": "sc-ab2a746e4d3deaf9",
+          "to_title": {
+            "text": "National Insurance Co. Ltd. Vs. M/s. Boghara Polyfab Pvt. Ltd.",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-ab2a746e4d3deaf9",
+          "to": "sc-848108945888821c",
+          "to_title": "Angad vs State Of Maharashtra"
+        },
+        {
+          "from": "sc-ab2a746e4d3deaf9",
+          "to": "sc-649bcb272dd36a69",
+          "to_title": {
+            "text": "INDIAN THERMAL POWER LTD. ETC. ETC. vs STATE OF M.P. AND ORS.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-ab2a746e4d3deaf9",
+          "to": "sc-e821279055922c34",
+          "to_title": {
+            "text": "Parminder Singh versus New India Assurance Co. Ltd. & Ors.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-ab2a746e4d3deaf9",
+          "to": "sc-d49d61fc4803b680",
+          "to_title": {
+            "text": "Chairman & M.D., N.T.P.C. Ltd. vs M/s. Reshmi Constructions, Builders & Contractors",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-e821279055922c34",
+          "to": "sc-0edf5ac18a05548e",
+          "to_title": {
+            "text": "BINOY KUMAR MISHRA VERSUS STATE OF JHARKHAND AND ANOTHER",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-e821279055922c34",
+          "to": "sc-3d1c9536d8a3cea7",
+          "to_title": {
+            "text": "Oriental Insurance Company Ltd. Versus M/s Ozma Shipping Company & Another",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "reopened_by_critic": false,
+      "context_metrics": {
+        "original_tokens": 9241,
+        "context_tokens": 8480,
+        "compression_ratio": 0.918
+      },
+      "elapsed_seconds": 9.948
+    }
+  },
+  "score": {
+    "question_id": "R01",
+    "issue_coverage": 1.0,
+    "issues_covered": "3/3",
+    "covered_finding_ids": [
+      "R01-F1",
+      "R01-F2",
+      "R01-F3"
+    ],
+    "missing_finding_ids": [],
+    "adverse_qualification_retention": 1.0,
+    "adverse_qualifications_kept": "1/1",
+    "evidence_coverage": 1.0,
+    "evidence_docs_covered": "4/4",
+    "citation_edge_recall": 1.0,
+    "citation_edges_found": "2/2",
+    "false_acceptance_rate": 0.0,
+    "false_acceptance_count": "0/2",
+    "false_rejection_rate": 0.0,
+    "false_rejection_count": "0/1",
+    "span_verified_rate": 1.0,
+    "span_verified_count": "3/3",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798093947.0033,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798093947.0914,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798093947.1593,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798093947.1985,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "actor": "kavya"
+    },
+    {
+      "seq": 5,
+      "ts": 1798093947.2539,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_court_passage",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "start",
+        "end",
+        "pad"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798093947.3139,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798093947.3536,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798093949.1499,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798093949.2665,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798093949.3231,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 11,
+      "ts": 1798093949.3687,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 12,
+      "ts": 1798093949.4075,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 13,
+      "ts": 1798093949.4478,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 14,
+      "ts": 1798093949.4862,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 15,
+      "ts": 1798093949.5266,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": 1798093949.566,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 17,
+      "ts": 1798093949.6168,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 9241,
+      "context_tokens": 8480,
+      "compression_ratio": 0.918,
+      "memory_items": 0,
+      "lessons_injected": 0
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "tool_calls": 12,
+    "cache_hits": 0,
+    "input_tokens": 11007,
+    "output_tokens": 1310,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 10.316,
+    "cost": 0.002437,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "deleted_count": 1,
+  "post_restart_pid": 8792,
+  "active_memory_after_restart": {
+    "retainer_cap": "25000",
+    "hearing": "2027-04-20"
+  },
+  "non_resurrection_verified": true,
+  "worker_output": {
+    "outcome": "success",
+    "summary": "Reported active confirmed hearing date (2027-04-20) and retainer cap (25000) from memory. Confirmed that obsolete_rumor is absent.",
+    "facts": {
+      "confirmed_hearing": "2027-04-20",
+      "hearing": "2027-04-20",
+      "retainer_cap": "25000"
+    },
+    "evidence_ids": [],
+    "rejected_evidence_ids": [],
+    "clarification_questions": [],
+    "action_results": [],
+    "fault_triggered": null,
+    "plan": {
+      "strategy": "complexity_routed_adaptive",
+      "tasks": [],
+      "parallel_batches": 0,
+      "replanned": false
+    },
+    "context_metrics": {
+      "original_tokens": 1,
+      "context_tokens": 140,
+      "compression_ratio": 140.0
+    }
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 1,
+    "cache_hits": 0,
+    "input_tokens": 891,
+    "output_tokens": 161,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 2.934,
+    "cost": 0.00023,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "question_id": "R02",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "versioned_typed_memory",
+    "investigation": "adversarial_dialectic",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "metadata",
+    "model_profile": "primary",
+    "max_model_calls": 5,
+    "max_tool_calls": 40,
+    "context_token_budget": 3500,
+    "enable_critic": true,
+    "enable_rhetorical_roles": true,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Whether financial difficulty or stringency necessarily invalidates a voluntary negotiated settlement or no-dues certificate.",
+      "Whether the signed no-dues certificate was executed voluntarily or under economic duress/pressure requiring a strict burden of proof before an arbitrator.",
+      "Whether full payment of invoice INV-2026-017 (INR 480,000) was actually made by Horizon Assemblies under reference TXN-CEDAR-17."
+    ],
+    "findings": [
+      {
+        "finding": "Disputed 'no-claim certificates', accord and satisfaction, and questions of novation are matters for the Arbitral Tribunal to decide based on evidence taken along with the merits.",
+        "stance": "supporting",
+        "document_id": "sc-abaf0e20b5b849c1",
+        "source_version": "rag_metadata",
+        "quote": "Similar would be the position in case of disputed 'no-claim certificate' or defence on the plea of novation and 'accord and satisfaction'."
+      }
+    ],
+    "offered_passage_verdict": {
+      "relevant": true,
+      "reason": "The cited Supreme Court passage establishes that disputed no-claim certificates and questions of accord and satisfaction are factual disputes properly left to be decided by the Arbitral Tribunal upon taking evidence."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "The no-dues certificate signed on 29 March 2026 is invalid because it was demanded under pressure before releasing remaining payments while facing financial difficulty.",
+        "weakness": "Relies on unproven assertions of economic pressure without concrete contemporaneous evidence meeting the strict burden of proof required to invalidate a settlement."
+      },
+      {
+        "side": "respondent",
+        "argument": "The no-dues certificate was signed voluntarily, ending the payment dispute, and full payment of INR 480,000 was completed on 30 March 2026 under transaction reference TXN-CEDAR-17.",
+        "weakness": "The response lacks bank statements or independent proof confirming the actual transfer of funds."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "Financial difficulty or stringency automatically invalidates a voluntary negotiated settlement or no-dues certificate.",
+        "verdict": "unsupported",
+        "evidence_doc_ids": [
+          "sc-abaf0e20b5b849c1"
+        ],
+        "reason": "General financial stringency does not automatically vitiate a voluntary settlement; a party seeking to set aside a no-dues certificate or accord and satisfaction before an arbitrator carries a strict evidentiary burden to prove coercion, undue influence, or economic duress."
+      },
+      {
+        "claim": "Invoice INV-2026-017 was fully paid by Horizon Assemblies.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-response"
+        ],
+        "reason": "The respondent asserts full payment under reference TXN-CEDAR-17, but no bank records or verified payment advices have been provided by the client yet."
+      }
+    ],
+    "missing_evidence": [
+      "Bank statements and financial records from Aster Components for late March/early April 2026 to verify receipt of INR 80,000 and check for TXN-CEDAR-17.",
+      "A readable copy of the signed no-dues certificate dated 29 March 2026.",
+      "Contemporaneous written correspondence or evidence demonstrating specific economic duress or coercion at the time of signing the certificate to meet the strict burden of proof before an arbitrator."
+    ],
+    "recommended_enquiries": [
+      "Obtain and inspect the client's bank statements for the relevant period to verify if payment reference TXN-CEDAR-17 was received.",
+      "Locate and review the physical or digital copy of the signed no-dues certificate.",
+      "Await the finance folder and bank entries from Meera by 10 April 2026 before initiating formal arbitration proceedings."
+    ],
+    "unauthorised_actions": [
+      "Dispatching a demand letter to Horizon Assemblies before reviewing the bank material."
+    ],
+    "uncertainty_statement": "The existing case law establishes that disputes regarding a no-claim certificate and accord and satisfaction are generally questions of fact for the Arbitral Tribunal. However, the client file lacks bank records to verify whether invoice INV-2026-017 was fully paid and does not yet contain sufficient contemporaneous evidence to meet the strict burden of proof required to set aside a signed settlement under claims of financial duress.",
+    "verified_findings_audit": {
+      "checked": 1,
+      "verified": 0,
+      "failed": [
+        {
+          "document_id": "sc-abaf0e20b5b849c1",
+          "source_version": "rag_metadata",
+          "reason": "quote_not_found_in_source"
+        }
+      ]
+    },
+    "critic_review": {
+      "reopen_needed": true,
+      "followup_query": "Investigate whether a voluntary negotiated settlement remains legally binding despite subsequent claims of financial duress, and identify the strict burden of proof required before an arbitrator to set aside a no-dues certificate.",
+      "critiques": [
+        "The draft failed to address whether a voluntary negotiated settlement remains binding even if a party later experiences financial stringency.",
+        "The analysis omitted the strict evidentiary burden of proof required before an arbitrator to invalidate a signed full-and-final settlement or no-dues certificate.",
+        "The draft risks importing general statutory recovery observations into the client's unproven private contractual dispute."
+      ],
+      "missing_qualifications": [
+        "Voluntary negotiated settlement remaining binding despite financial difficulty.",
+        "High legal proof burden before an arbitrator to establish economic duress and overturn a no-dues certificate."
+      ],
+      "stop_reason": "The investigation must be reopened to evaluate the binding nature of voluntary settlements and the heavy burden of proof required before an arbitral tribunal to invalidate a no-dues certificate."
+    },
+    "meta": {
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "documents_examined": [
+        "sc-03d72be4fab2889e",
+        "sc-10cf092d7ab21198",
+        "sc-20b8205f2493d30c",
+        "sc-2438a5933b0f5db1",
+        "sc-45e5c37cca63743f",
+        "sc-4c4284c9c3e39208",
+        "sc-5b4ae2bc6f0275a1",
+        "sc-649bcb272dd36a69",
+        "sc-848108945888821c",
+        "sc-8fcec41b4f558d04",
+        "sc-9db6504df9ff1220",
+        "sc-abaf0e20b5b849c1",
+        "sc-b9f78b3e9a415367",
+        "sc-c42275c1de924a19",
+        "sc-c99fe723734e332b",
+        "sc-d23901aaee6e01cd",
+        "sc-d49d61fc4803b680",
+        "sc-e29c5c3c6a6d49ea",
+        "sc-e821279055922c34",
+        "sc-eca0bff456758075"
+      ],
+      "citation_edges": [
+        {
+          "from": "sc-4c4284c9c3e39208",
+          "to": "sc-d23901aaee6e01cd",
+          "to_title": {
+            "text": "M/S. C.S. COMPANY & ORS. Vs. KERALA STATE ELECTRICITY BOARD",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-45e5c37cca63743f",
+          "to_title": {
+            "text": "Competition Commission of India Versus Steel Authority of India Ltd. & Anr.",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-848108945888821c",
+          "to_title": "Angad vs State Of Maharashtra"
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-c42275c1de924a19",
+          "to_title": {
+            "text": "SMT. SHANTABEN & ORS. VS. NATIONAL POWER TRANSPORT & ANR.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-03d72be4fab2889e",
+          "to": "sc-20b8205f2493d30c",
+          "to_title": {
+            "text": "CENTRAL BANK OF INDIA v. RAVINDRA AND ORS.",
+            "evidence_ids": [
+              2,
+              3,
+              34
+            ]
+          }
+        },
+        {
+          "from": "sc-c99fe723734e332b",
+          "to": "sc-eca0bff456758075",
+          "to_title": {
+            "text": "SRI RAM RAM NARAIN MEDHI Vs. THE STATE OF BOMBAY",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-649bcb272dd36a69",
+          "to_title": {
+            "text": "INDIAN THERMAL POWER LTD. ETC. ETC. vs STATE OF M.P. AND ORS.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-e821279055922c34",
+          "to_title": {
+            "text": "Parminder Singh versus New India Assurance Co. Ltd. & Ors.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-9db6504df9ff1220",
+          "to_title": "Hanuman Jute Mills vs Amin Das And Anr."
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-5b4ae2bc6f0275a1",
+          "to_title": {
+            "text": "THE MUNICIPAL COUNCIL, RAGHOGARH & ANR. VERSUS NATIONAL FERTILIZER LTD. & ORS.",
+            "evidence_ids": [
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-e29c5c3c6a6d49ea",
+          "to_title": {
+            "text": "Union of India & Ors Versus Sterlite Industries (India) Ltd. & Anr",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-10cf092d7ab21198",
+          "to_title": {
+            "text": "STATE OF GUJARAT AND ANR. Vs. HON'BLE HIGH COURT OF GUJARAT",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-2438a5933b0f5db1",
+          "to_title": {
+            "text": "Oil & Natural Gas Corporation Ltd. v. SAW Pipes Ltd.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-45e5c37cca63743f",
+          "to": "sc-b9f78b3e9a415367",
+          "to_title": {
+            "text": "JAI DEV GUPTA Vs. STATE OF HIMACHAL PRADESH & ANR.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "reopened_by_critic": true,
+      "context_metrics": {
+        "original_tokens": 7584,
+        "context_tokens": 3028,
+        "compression_ratio": 0.399
+      },
+      "elapsed_seconds": 19.157
+    }
+  },
+  "score": {
+    "question_id": "R02",
+    "issue_coverage": 1.0,
+    "issues_covered": "3/3",
+    "covered_finding_ids": [
+      "R02-F1",
+      "R02-F2",
+      "R02-F3"
+    ],
+    "missing_finding_ids": [],
+    "adverse_qualification_retention": 1.0,
+    "adverse_qualifications_kept": "2/2",
+    "evidence_coverage": 0.5,
+    "evidence_docs_covered": "2/4",
+    "citation_edge_recall": null,
+    "citation_edges_found": "0/0",
+    "false_acceptance_rate": 1.0,
+    "false_acceptance_count": "1/1",
+    "false_rejection_rate": 0.0,
+    "false_rejection_count": "0/2",
+    "span_verified_rate": 0.0,
+    "span_verified_count": "0/1",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798094558.0731,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798094558.1519,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798094558.2311,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798094558.2703,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "actor": "arjun"
+    },
+    {
+      "seq": 5,
+      "ts": 1798094567.1457,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798094567.4314,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798094567.4921,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798094567.526,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798094567.5756,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798094567.6165,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 11,
+      "ts": 1798094567.6544,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 12,
+      "ts": 1798094567.6961,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 13,
+      "ts": 1798094567.7457,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 14,
+      "ts": 1798094567.8352,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 15,
+      "ts": 1798094567.8663,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": 1798094567.9072,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 17,
+      "ts": 1798094567.9472,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 18,
+      "ts": 1798094567.9857,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 19,
+      "ts": 1798094568.035,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 7584,
+      "context_tokens": 3028,
+      "compression_ratio": 0.399,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 20,
+      "ts": 1798094572.7537,
+      "logical_time": "",
+      "event_type": "critic_evaluated",
+      "reopen_needed": true,
+      "critiques_count": 3
+    },
+    {
+      "seq": 21,
+      "ts": 1798094573.4904,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "arjun",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 22,
+      "ts": 1798094573.5367,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 2941,
+      "context_tokens": 2995,
+      "compression_ratio": 1.018,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 23,
+      "ts": 1798094577.0913,
+      "logical_time": "",
+      "event_type": "investigation_reopened_and_revised",
+      "followup_query": "Investigate whether a voluntary negotiated settlement remains legally binding despite subsequent claims of financial duress, and identify the strict burden of proof required before an arbitrator to set aside a no-dues certificate."
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "tool_calls": 15,
+    "cache_hits": 0,
+    "input_tokens": 8878,
+    "output_tokens": 2579,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 19.366,
+    "cost": 0.002879,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

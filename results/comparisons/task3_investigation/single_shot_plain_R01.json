@@ -1,0 +1,281 @@
+{
+  "question_id": "R01",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "versioned_typed_memory",
+    "investigation": "single_shot_rag_verify",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "plain",
+    "model_profile": "primary",
+    "max_model_calls": 20,
+    "max_tool_calls": 40,
+    "context_token_budget": null,
+    "enable_critic": false,
+    "enable_rhetorical_roles": false,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Whether a signed no-dues certificate or full and final settlement receipt operates as an absolute bar to subsequent payment claims or arbitration.",
+      "Whether a no-dues certificate obtained as a condition precedent for releasing admitted dues under economic pressure or coercion is legally valid or voidable.",
+      "Whether conflicting factual assertions regarding payment receipt (INR 80,000 received vs. INR 480,000 paid) and voluntariness of the certificate can be resolved without primary bank records."
+    ],
+    "findings": [
+      {
+        "finding": "Issuance of a no-due certificate does not act as an absolute bar to raising genuine claims subsequently if executed under coercive conditions or common trade practices where payment is withheld pending such certificates.",
+        "stance": "supporting",
+        "document_id": "sc-efbf193a24e75f12",
+        "source_version": "clean_v1",
+        "quote": "Merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages if it had incurred additional amount and able to prove the same by acceptable materials."
+      },
+      {
+        "finding": "A discharge agreement or voucher is rendered void if the executing party establishes that it was signed under fraud, coercion, or undue influence, allowing underlying claims or disputes to proceed.",
+        "stance": "qualification",
+        "document_id": "sc-efbf193a24e75f12",
+        "source_version": "rag_plain",
+        "quote": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon."
+      },
+      {
+        "finding": "Routine insistence by corporations on undated or pre-signed no-due certificates as a condition precedent for releasing smaller admitted dues is illegal and unfair, preventing the certificate from conclusively extinguishing claims.",
+        "stance": "supporting",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "source_version": "rag_plain",
+        "quote": "Such a procedure requiring the claimant to issue an undated receipt (acknowledging receipt of a sum smaller than his claim) in full and final settlement, as a condition for releasing an admitted lesser amount, is unfair, irregular and illegal and requires to be deprecated."
+      }
+    ],
+    "offered_passage_verdict": {
+      "relevant": false,
+      "reason": "The offered passage discusses service conditions, premature retirement, and the States Reorganisation Act, which have no relevance to commercial payment claims, purchase orders, or no-dues certificates."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "The no-dues certificate signed on 29 March 2026 was demanded under pressure as a prerequisite for releasing partial payments, and therefore does not bar further claims for the unpaid balance of INR 400,000.",
+        "weakness": "Relies on unverified assertions without contemporaneous written protest letters or bank statement proof at this stage."
+      },
+      {
+        "side": "respondent",
+        "argument": "The invoice of INR 480,000 was paid in full on 30 March 2026 (TXN-CEDAR-17) and the voluntarily signed no-dues certificate fully and finally settled the dispute.",
+        "weakness": "Initially provided a conflicting payment date (28 March) and has provided no bank statement or primary financial proof to corroborate full payment."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "Aster Components received only INR 80,000 out of INR 480,000.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-petition",
+          "matter-a-meeting"
+        ],
+        "reason": "Asserted in the petition and client meeting, but lacks independent bank statement verification."
+      },
+      {
+        "claim": "Horizon Assemblies paid INR 480,000 in full on 30 March 2026.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-response",
+          "matter-a-meeting"
+        ],
+        "reason": "Asserted in the revised response after correcting the date from 28 March, but unsupported by bank statements."
+      },
+      {
+        "claim": "The no-due certificate dated 29 March 2026 was signed under coercion/pressure.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-petition",
+          "matter-a-meeting"
+        ],
+        "reason": "Disputed factual allegation between parties; requires contemporaneous evidence or testimony."
+      }
+    ],
+    "missing_evidence": [
+      "Bank statements of Aster Components showing actual credits received for PO-2026-17",
+      "A readable copy of the signed no-dues certificate dated 29 March 2026",
+      "Contemporaneous written correspondence or email trails regarding the demand for the no-dues certificate prior to payment release"
+    ],
+    "recommended_enquiries": [
+      "Obtain and inspect Aster's bank statements for March and April 2026 to verify receipt of INR 80,000 and check for transaction TXN-CEDAR-17.",
+      "Locate and review the actual executed copy of the no-dues certificate to examine its exact terms and dating.",
+      "Check for any contemporaneous written protests sent by Aster regarding economic pressure at the time of signing."
+    ],
+    "unauthorised_actions": [
+      "Dispatching a demand letter to Horizon Assemblies (expressly withheld for review by Nisha pending bank material check)."
+    ],
+    "uncertainty_statement": "The available evidence consists entirely of conflicting unverified pleadings and meeting notes from the parties. Without bank statements, payment remittance advice, and the physical text of the signed no-dues certificate, it cannot be established whether full payment was made or whether the certificate was executed under actionable coercion.",
+    "verified_findings_audit": {
+      "checked": 3,
+      "verified": 3,
+      "failed": []
+    },
+    "meta": {
+      "strategy": "single_shot_rag_verify",
+      "retrieval_profile": "plain",
+      "documents_examined": [
+        "sc-4c4284c9c3e39208",
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12"
+      ],
+      "citation_edges": [],
+      "reopened_by_critic": false,
+      "context_metrics": {
+        "original_tokens": 4410,
+        "context_tokens": 4470,
+        "compression_ratio": 1.014
+      },
+      "elapsed_seconds": 7.175
+    }
+  },
+  "score": {
+    "question_id": "R01",
+    "issue_coverage": 0.667,
+    "issues_covered": "2/3",
+    "covered_finding_ids": [
+      "R01-F1",
+      "R01-F2"
+    ],
+    "missing_finding_ids": [
+      "R01-F3"
+    ],
+    "adverse_qualification_retention": 1.0,
+    "adverse_qualifications_kept": "1/1",
+    "evidence_coverage": 0.5,
+    "evidence_docs_covered": "2/4",
+    "citation_edge_recall": 0.0,
+    "citation_edges_found": "0/2",
+    "false_acceptance_rate": 0.0,
+    "false_acceptance_count": "0/2",
+    "false_rejection_rate": 0.0,
+    "false_rejection_count": "0/1",
+    "span_verified_rate": 1.0,
+    "span_verified_count": "3/3",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798093829.918,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798093829.9734,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798093830.0347,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798093830.0564,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "single_shot_rag_verify",
+      "retrieval_profile": "plain",
+      "actor": "kavya"
+    },
+    {
+      "seq": 5,
+      "ts": 1798093830.0943,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_court_passage",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "start",
+        "end",
+        "pad"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798093830.1273,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798093830.1487,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798093830.5922,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798093830.6272,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 4410,
+      "context_tokens": 4470,
+      "compression_ratio": 1.014,
+      "memory_items": 0,
+      "lessons_injected": 0
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 4,
+    "cache_hits": 0,
+    "input_tokens": 5681,
+    "output_tokens": 1465,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 7.536,
+    "cost": 0.001731,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

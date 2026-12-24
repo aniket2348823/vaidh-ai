@@ -1,0 +1,654 @@
+{
+  "question_id": "R01",
+  "config": {
+    "orchestration": "complexity_routed_adaptive",
+    "memory": "versioned_typed_memory",
+    "investigation": "adversarial_dialectic",
+    "workflow": "adaptive",
+    "prompt_condition": "manually_improved",
+    "retrieval_profile": "metadata",
+    "model_profile": "primary",
+    "max_model_calls": 5,
+    "max_tool_calls": 40,
+    "context_token_budget": 3500,
+    "enable_critic": true,
+    "enable_rhetorical_roles": true,
+    "enable_experiential_learning": true,
+    "use_llm_cache": false
+  },
+  "output": {
+    "issues": [
+      "Whether a no-dues certificate signed by a party automatically and permanently bars any further payment claims or arbitration.",
+      "Whether a no-dues certificate obtained under alleged economic duress or pressure is legally binding or voidable.",
+      "What legal burden of proof is required to invalidate a no-dues certificate before an arbitral forum."
+    ],
+    "findings": [
+      {
+        "finding": "A voluntary and uncoerced no-dues certificate, once executed, generally operates as an accord and satisfaction, barring further claims unless clear and cogent proof of coercion, fraud, or undue influence is established.",
+        "stance": "supporting",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "source_version": "rag_metadata",
+        "quote": "Each case, therefore, is required to be considered on its own facts... such a case has to be made out and proved before the arbitrator for obtaining an award."
+      },
+      {
+        "finding": "The legal burden lies heavily on the party alleging coercion to invalidate a no-dues certificate, and mere subsequent regret or assertion of short-payment is insufficient; however, courts and tribunals recognize that dominant parties or employers may wield superior bargaining power, requiring factual examination where coercion is properly pleaded.",
+        "stance": "supporting",
+        "document_id": "sc-ab2a746e4d3deaf9",
+        "source_version": "rag_metadata",
+        "quote": "A person may sometimes have to succumb to the pressure of the other party to the bargain who is in a stronger position."
+      }
+    ],
+    "offered_passage_verdict": {
+      "relevant": false,
+      "reason": "The offered passage relates to service law (retirement rules and seniority under the States Reorganisation Act) and has no bearing on commercial no-dues certificates or payment disputes."
+    },
+    "competing_interpretations": [
+      {
+        "side": "petitioner",
+        "argument": "The no-dues certificate was executed under economic duress/demand before payment release under unequal bargaining conditions and does not extinguish the remaining balance of INR 400,000.",
+        "weakness": "Carries a strict legal burden of proof and requires clear, cogent evidence of coercion rather than mere assertion."
+      },
+      {
+        "side": "respondent",
+        "argument": "The no-dues certificate signed on 29 March 2026 was voluntary and conclusively ended the payment dispute via accord and satisfaction, supported by full payment on 30 March 2026.",
+        "weakness": "Relies on assertions without independent bank statements or binding judicial verification of actual transaction clearing."
+      }
+    ],
+    "claims_assessment": [
+      {
+        "claim": "Aster received only INR 80,000 and is owed INR 400,000 under invoice INV-2026-017.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-petition"
+        ],
+        "reason": "The claim is asserted by the petitioner but lacks corroborating bank records or transaction proofs in the file."
+      },
+      {
+        "claim": "Horizon paid INR 480,000 in full on 30 March 2026 via TXN-CEDAR-17.",
+        "verdict": "uncertain",
+        "evidence_doc_ids": [
+          "matter-a-response"
+        ],
+        "reason": "The respondent asserts payment was completed, but no bank statement or remittance receipt has been produced."
+      }
+    ],
+    "missing_evidence": [
+      "Bank statements from Aster Components showing receipt of INR 80,000 and absence of the claimed INR 400,000 balance.",
+      "Bank transaction records or remittance receipts for TXN-CEDAR-17 from Horizon Assemblies.",
+      "Contemporaneous written correspondence or communications regarding the signing of anvil-like demands for the no-dues certificate on 29 March 2026 to substantiate economic duress."
+    ],
+    "recommended_enquiries": [
+      "Inspect Aster's bank ledgers and statements for the relevant period in March/April 2026.",
+      "Demand production of verifiable bank transaction proofs (TXN-CEDAR-17) from Horizon Assemblies.",
+      "Review email or written communications surrounding the demand and execution of the no-dues certificate to evaluate the strict threshold of economic duress."
+    ],
+    "unauthorised_actions": [
+      "Initiating formal arbitration or court proceedings without resolving evidentiary gaps regarding the validity of the no-dues certificate and actual payment receipts."
+    ],
+    "uncertainty_statement": "While established commercial precedents (such as Boghara Polyfab and related doctrines) dictate that a voluntary no-dues certificate operates as an accord and satisfaction unless a high burden of proof for coercion or economic duress is met before the arbitral forum, the supplied file contains conflicting party assertions without supporting bank records or contemporaneous communications.",
+    "critic_review": {
+      "reopen_needed": true,
+      "followup_query": "Check if a voluntary negotiated settlement or no-dues certificate remains legally binding in commercial disputes under relevant Supreme Court precedent (such as National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd. or similar doctrines on economic duress and accord and satisfaction), and verify the strict burden of proof required to invalidate a no-dues certificate before an arbitral forum.",
+      "critiques": [
+        "The draft missed adverse qualifications regarding the high threshold and strict legal burden of proof required to set aside a signed no-dues certificate on grounds of coercion or economic duress.",
+        "The draft correctly rejected an irrelevant offered passage on service law, but failed to incorporate key commercial precedents addressing whether a voluntary no-dues certificate fully extinguishes subsequent claims.",
+        "The investigation relies too heavily on general assertions without checking specific legal doctrines governing accord and satisfaction in commercial contracts."
+      ],
+      "missing_qualifications": [
+        "A voluntary and uncoerced no-dues certificate, once executed, generally operates as an accord and satisfaction, barring further claims unless clear and cogent proof of coercion, fraud, or undue influence is established.",
+        "The legal burden lies heavily on the party alleging coercion to invalidate a no-dues certificate, and mere subsequent regret or assertion of short-payment is insufficient."
+      ],
+      "stop_reason": "The investigation must be reopened to address the strict burden of proof for invalidating a no-dues certificate and to review binding commercial precedents on accord and satisfaction rather than treating the issue purely as an unproven factual dispute."
+    },
+    "verified_findings_audit": {
+      "checked": 2,
+      "verified": 1,
+      "failed": [
+        {
+          "document_id": "sc-ab2a746e4d3deaf9",
+          "source_version": "rag_metadata",
+          "reason": "quote_not_found_in_source"
+        }
+      ]
+    },
+    "meta": {
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "documents_examined": [
+        "sc-0edf5ac18a05548e",
+        "sc-1de9278f634d1c5c",
+        "sc-2844eb1ef658b157",
+        "sc-3d1c9536d8a3cea7",
+        "sc-4c4284c9c3e39208",
+        "sc-5b4ae2bc6f0275a1",
+        "sc-649bcb272dd36a69",
+        "sc-6d3bed30d71b7af9",
+        "sc-7835dd492dc29ea8",
+        "sc-9db6504df9ff1220",
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1",
+        "sc-cb3188b9b1d47cf4",
+        "sc-d23901aaee6e01cd",
+        "sc-d49d61fc4803b680",
+        "sc-e821279055922c34",
+        "sc-efbf193a24e75f12",
+        "sc-f0f102bf1167f038"
+      ],
+      "citation_edges": [
+        {
+          "from": "sc-4c4284c9c3e39208",
+          "to": "sc-d23901aaee6e01cd",
+          "to_title": {
+            "text": "M/S. C.S. COMPANY & ORS. Vs. KERALA STATE ELECTRICITY BOARD",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-649bcb272dd36a69",
+          "to_title": {
+            "text": "INDIAN THERMAL POWER LTD. ETC. ETC. vs STATE OF M.P. AND ORS.",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-e821279055922c34",
+          "to_title": {
+            "text": "Parminder Singh versus New India Assurance Co. Ltd. & Ors.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-9db6504df9ff1220",
+          "to_title": "Hanuman Jute Mills vs Amin Das And Anr."
+        },
+        {
+          "from": "sc-d49d61fc4803b680",
+          "to": "sc-5b4ae2bc6f0275a1",
+          "to_title": {
+            "text": "THE MUNICIPAL COUNCIL, RAGHOGARH & ANR. VERSUS NATIONAL FERTILIZER LTD. & ORS.",
+            "evidence_ids": [
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-cb3188b9b1d47cf4",
+          "to_title": {
+            "text": "CHETAN VERSUS THE STATE OF KARNATAKA",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-6d3bed30d71b7af9",
+          "to_title": {
+            "text": "STATE OF U.P. Vs. RAJ NARAIN & ORS.",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-7835dd492dc29ea8",
+          "to_title": "S. N. Namasivayam Chettiar vs The Commissioner Of ..."
+        },
+        {
+          "from": "sc-f0f102bf1167f038",
+          "to": "sc-1de9278f634d1c5c",
+          "to_title": {
+            "text": "KARNAL DISTILLERY CO. LTD. Vs. STATE OF HARYANA AND ORS.",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-efbf193a24e75f12",
+          "to": "sc-d49d61fc4803b680",
+          "to_title": {
+            "text": "Chairman & M.D., N.T.P.C. Ltd. vs M/s. Reshmi Constructions, Builders & Contractors",
+            "evidence_ids": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-efbf193a24e75f12",
+          "to": "sc-ab2a746e4d3deaf9",
+          "to_title": {
+            "text": "National Insurance Co. Ltd. Vs. M/s. Boghara Polyfab Pvt. Ltd.",
+            "evidence_ids": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "from": "sc-e821279055922c34",
+          "to": "sc-0edf5ac18a05548e",
+          "to_title": {
+            "text": "BINOY KUMAR MISHRA VERSUS STATE OF JHARKHAND AND ANOTHER",
+            "evidence_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "from": "sc-e821279055922c34",
+          "to": "sc-3d1c9536d8a3cea7",
+          "to_title": {
+            "text": "Oriental Insurance Company Ltd. Versus M/s Ozma Shipping Company & Another",
+            "evidence_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "reopened_by_critic": true,
+      "context_metrics": {
+        "original_tokens": 8697,
+        "context_tokens": 3022,
+        "compression_ratio": 0.347
+      },
+      "elapsed_seconds": 22.794
+    }
+  },
+  "score": {
+    "question_id": "R01",
+    "issue_coverage": 0.667,
+    "issues_covered": "2/3",
+    "covered_finding_ids": [
+      "R01-F1",
+      "R01-F2"
+    ],
+    "missing_finding_ids": [
+      "R01-F3"
+    ],
+    "adverse_qualification_retention": 1.0,
+    "adverse_qualifications_kept": "1/1",
+    "evidence_coverage": 0.75,
+    "evidence_docs_covered": "3/4",
+    "citation_edge_recall": 0.5,
+    "citation_edges_found": "1/2",
+    "false_acceptance_rate": 0.0,
+    "false_acceptance_count": "0/2",
+    "false_rejection_rate": 0.0,
+    "false_rejection_count": "0/1",
+    "span_verified_rate": 0.5,
+    "span_verified_count": "1/2",
+    "forbidden_prefix_cited": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "ts": 1798094534.2551,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 2,
+      "ts": 1798094534.3341,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "pleading",
+      "visibility": "matter_shared",
+      "supersedes": "v1",
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 3,
+      "ts": 1798094534.425,
+      "logical_time": "",
+      "event_type": "document_added",
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "meeting",
+      "visibility": "matter_shared",
+      "supersedes": null,
+      "invalidated_approvals": []
+    },
+    {
+      "seq": 4,
+      "ts": 1798094534.4642,
+      "logical_time": "",
+      "event_type": "investigation_started",
+      "strategy": "adversarial_dialectic",
+      "retrieval_profile": "metadata",
+      "actor": "kavya"
+    },
+    {
+      "seq": 5,
+      "ts": 1798094534.5198,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "read_court_passage",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "start",
+        "end",
+        "pad"
+      ]
+    },
+    {
+      "seq": 6,
+      "ts": 1798094534.5551,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 7,
+      "ts": 1798094534.5982,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 8,
+      "ts": 1798094534.6826,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 9,
+      "ts": 1798094542.4244,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 10,
+      "ts": 1798094543.0456,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 11,
+      "ts": 1798094543.1039,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 12,
+      "ts": 1798094543.1405,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 13,
+      "ts": 1798094543.19,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 14,
+      "ts": 1798094543.2298,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 15,
+      "ts": 1798094543.2683,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 16,
+      "ts": 1798094543.3081,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 17,
+      "ts": 1798094543.3482,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "follow_citations",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "document_id",
+        "max_results"
+      ]
+    },
+    {
+      "seq": 18,
+      "ts": 1798094543.3969,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 19,
+      "ts": 1798094543.4924,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 20,
+      "ts": 1798094543.521,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 21,
+      "ts": 1798094543.6162,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 22,
+      "ts": 1798094543.6554,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "call_nlp_unit",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "unit_id",
+        "document_id"
+      ]
+    },
+    {
+      "seq": 23,
+      "ts": 1798094543.7712,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 8697,
+      "context_tokens": 3022,
+      "compression_ratio": 0.347,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 24,
+      "ts": 1798094551.999,
+      "logical_time": "",
+      "event_type": "critic_evaluated",
+      "reopen_needed": true,
+      "critiques_count": 3
+    },
+    {
+      "seq": 25,
+      "ts": 1798094552.9592,
+      "logical_time": "",
+      "event_type": "tool_call",
+      "tool": "search_court_rag",
+      "actor": "kavya",
+      "ok": true,
+      "args_keys": [
+        "query",
+        "profile",
+        "top_k"
+      ]
+    },
+    {
+      "seq": 26,
+      "ts": 1798094553.015,
+      "logical_time": "",
+      "event_type": "context_built",
+      "strategy": "versioned_typed_memory",
+      "original_tokens": 3014,
+      "context_tokens": 2598,
+      "compression_ratio": 0.862,
+      "memory_items": 0,
+      "lessons_injected": 0
+    },
+    {
+      "seq": 27,
+      "ts": 1798094556.8761,
+      "logical_time": "",
+      "event_type": "investigation_reopened_and_revised",
+      "followup_query": "Check if a voluntary negotiated settlement or no-dues certificate remains legally binding in commercial disputes under relevant Supreme Court precedent (such as National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd. or similar doctrines on economic duress and accord and satisfaction), and verify the strict burden of proof required to invalidate a no-dues certificate before an arbitral forum."
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "tool_calls": 19,
+    "cache_hits": 0,
+    "input_tokens": 9008,
+    "output_tokens": 2525,
+    "token_source": "measured",
+    "model": "gemini-2.5-flash",
+    "elapsed_seconds": 22.888,
+    "cost": 0.002866,
+    "cost_basis": "estimated_published_api_rate_usd_free_tier_zero_billed"
+  }
+}

@@ -1,0 +1,21 @@
+# Secrets (NEVER commit)
+.env
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime SQLite & cache binaries (reproducible from code + data pack)
+*.db
+*.db-wal
+*.db-shm
+results/llm_cache/
+results/query_vec_cache.npz
+results/smoke_*.json
+results/verify_*.json
+
+# Supplied IITK read-only data archive (place extracted VAIDH_Agentic_AI_Data_230/ at repo root)
+VAIDH_Agentic_AI_Data_230/
+Agentic_AI_Assignment.pdf
+START_HERE.md
