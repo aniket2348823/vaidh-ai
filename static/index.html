@@ -54,6 +54,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
     ::selection { background: rgba(27, 54, 93, 0.16); color: var(--accent); }
 
     body {
@@ -360,15 +361,29 @@
     /* Asymmetric 2-column layouts */
     .matter-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 352px;
+      grid-template-columns: minmax(0, 1fr) 360px;
       gap: 24px;
       align-items: start;
     }
+    .matter-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
     .inv-grid {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
+      grid-template-columns: 344px minmax(0, 1fr);
       gap: 24px;
-      align-items: start;
+      align-items: stretch;
+    }
+    .inv-grid > .panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .inv-grid > .panel > .panel-body {
+      flex: 1;
     }
 
     /* Panels: crisp 12px outer radius, 1px hairline border, subtle surface elevation */
@@ -379,7 +394,8 @@
       box-shadow: var(--shadow-surface);
       overflow: hidden;
     }
-    .panel + .panel { margin-top: 20px; }
+    .rail-stack > .panel + .panel,
+    .view > .panel + .panel { margin-top: 20px; }
     .panel-head {
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
@@ -560,29 +576,38 @@
       color: var(--ink-secondary);
     }
 
-    /* Clickable Record Row (opens native <dialog> reader) */
+    /* Clickable Record Grid inside Matter primary column */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
     .doc-btn {
       width: 100%;
       text-align: left;
-      background: transparent;
-      border: 0;
-      padding: 8px;
-      margin: 0 -8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      padding: 12px;
       border-radius: var(--radius-control);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
     }
     .doc-btn:active { transform: scale(0.985); }
     @media (hover: hover) and (pointer: fine) {
-      .doc-btn:hover { background: var(--bg-inset); }
+      .doc-btn:hover { background: var(--bg-surface); border-color: var(--border-strong); }
     }
 
     /* Right rail crisp opacity update on actor switch (zero blur animation) */
     .rail-stack { transition: opacity 150ms var(--ease); }
     .rail-stack.updating { opacity: 0.55; }
+    .rail-scroll {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
 
     /* Structured Output & Court Quotes */
     .telemetry-strip {
@@ -758,14 +783,33 @@
 
     /* Tables */
     .table-wrap { overflow-x: auto; }
+    .trace-scroll {
+      max-height: calc(100dvh - 216px);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
     table.data-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
     }
+    table.data-table.trace-table {
+      table-layout: fixed;
+    }
+    table.data-table.trace-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    table.data-table.trace-table td.payload-cell {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
+      line-height: 1.45;
+    }
     table.data-table th {
       text-align: left;
-      padding: 10px 8px;
+      padding: 8px 8px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-inset);
       color: var(--ink-secondary);
@@ -860,9 +904,15 @@
     }
     .toast.visible { opacity: 1; transform: translateY(0); }
 
-    /* Report Reader Typography */
+    /* Report Reader: Document Sheet + Sticky Contents Rail (eliminates right void) */
+    .report-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 224px;
+      gap: 24px;
+      align-items: start;
+    }
     .report-sheet {
-      max-width: 78ch;
+      min-width: 0;
       padding: 32px 36px;
       background: var(--bg-surface);
       border-radius: var(--radius-panel);
@@ -871,33 +921,142 @@
       font-size: 14.5px;
       line-height: 1.68;
     }
+    .report-sheet > p,
+    .report-sheet > ul,
+    .report-sheet > ol {
+      max-width: 74ch;
+    }
     .report-sheet h1 {
       font-size: 22px;
       font-weight: 600;
-      margin: 0 0 12px;
+      margin: 0 0 16px;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
     .report-sheet h2 {
       font-size: 17px;
       font-weight: 500;
-      margin: 28px 0 12px;
+      margin: 32px 0 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 24px;
     }
     .report-sheet h3 {
       font-size: 14.5px;
       font-weight: 500;
-      margin: 20px 0 8px;
+      margin: 24px 0 8px;
       color: var(--accent);
+    }
+    .report-sheet p { margin: 10px 0; color: var(--ink-primary); }
+    .report-sheet ul,
+    .report-sheet ol {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      color: var(--ink-primary);
+    }
+    .report-sheet li { margin: 6px 0; }
+    .report-sheet strong { font-weight: 500; color: var(--ink-primary); }
+    .report-sheet em { font-style: italic; color: var(--ink-secondary); }
+    .report-sheet a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .report-sheet code {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 4px;
+      font-size: 0.86em;
+      color: var(--ink-primary);
+    }
+    .report-sheet pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .report-sheet .math-inline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      padding: 0 2px;
+    }
+    .report-callout {
+      margin: 16px 0 24px;
+      padding: 16px 20px;
+      background: var(--bg-inset);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--radius-control) var(--radius-control) 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .diagram-block {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      overflow: hidden;
+      background: #171716;
+    }
+    .diagram-head {
+      padding: 8px 16px;
+      background: #222220;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #a8a8a2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     .report-sheet pre {
       background: #171716;
       color: #e7e7e4;
       padding: 16px;
       border-radius: var(--radius-control);
-      overflow-x: auto;
+      overflow: auto;
+      max-height: 360px;
       font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .diagram-block pre { border-radius: 0; }
+    .report-toc {
+      position: sticky;
+      top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-surface);
+      padding: 16px;
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-link {
+      display: block;
+      padding: 4px 8px;
+      border-radius: var(--radius-control);
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .toc-link:hover { background: var(--bg-inset); color: var(--accent); }
     }
 
     svg.icon {
@@ -924,7 +1083,9 @@
       .nav-list { flex-direction: row; flex-wrap: wrap; }
       .nav-item { width: auto; }
       .canvas { padding: 20px 16px 40px; }
-      .matter-grid, .inv-grid, .eval-split, .kpi-strip { grid-template-columns: 1fr; }
+      .matter-grid, .inv-grid, .eval-split, .kpi-strip, .report-layout { grid-template-columns: 1fr; }
+      .doc-grid { grid-template-columns: 1fr; }
+      .report-toc { position: static; max-height: none; order: -1; }
       .field-row { grid-template-columns: 1fr; }
       .report-sheet { padding: 20px; }
     }
@@ -1035,82 +1196,81 @@
         <!-- VIEW 1: MATTER WORKSPACE -->
         <section id="view-matter" class="view active">
           <div class="matter-grid">
-            <!-- Primary Column: Request Runner -->
-            <section class="panel">
-              <div class="panel-head">
-                <h2 class="panel-title">Matter request</h2>
-                <span class="panel-meta mono" id="activePresetLabel">S01 to S11 or custom</span>
-              </div>
-              <div class="panel-body">
-                <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
-
-                <div class="form-stack">
-                  <div class="field-row">
-                    <div>
-                      <label class="field-label" for="orchSel">Orchestration</label>
-                      <select id="orchSel">
-                        <option value="complexity_routed_adaptive" selected>Adaptive complexity-routed</option>
-                        <option value="dag_parallel">DAG parallel</option>
-                        <option value="sequential_planner">Sequential planner</option>
-                        <option value="single_react">Single ReAct baseline</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="field-label" for="memSel">Memory strategy</label>
-                      <select id="memSel">
-                        <option value="versioned_typed_memory" selected>Versioned typed + repair</option>
-                        <option value="summary_compressed">Summary compressed</option>
-                        <option value="append_only_episodic">Append-only episodic</option>
-                        <option value="recent_history_only">Recent history only</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="field-label" for="wfSel">Workflow mode</label>
-                      <select id="wfSel">
-                        <option value="adaptive" selected>Adaptive triage</option>
-                        <option value="proactive">Proactive</option>
-                        <option value="reactive">Reactive</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label class="field-label" for="requestInput">Instruction</label>
-                    <textarea id="requestInput" placeholder="Enter instruction for active actor"></textarea>
-                  </div>
-
-                  <div style="display:flex;align-items:center;gap:12px">
-                    <button class="btn btn-primary" id="runAskBtn">Run request</button>
-                  </div>
-                </div>
-
-                <div id="askLoading" style="display:none;margin-top:16px">
-                  <div class="skeleton" style="width:58%"></div>
-                  <div class="skeleton" style="width:92%"></div>
-                  <div class="skeleton" style="width:74%"></div>
-                </div>
-                <div id="askError" class="inline-alert" style="display:none"></div>
-                <div id="askOutputWrap" style="display:none">
-                  <div class="telemetry-strip num" id="askTelemetry"></div>
-                  <div id="askRefusals"></div>
-                  <div class="prose-block" id="askText"></div>
-                  <details class="raw-toggle">
-                    <summary>Raw JSON output</summary>
-                    <pre class="code-box mono" id="askJson"></pre>
-                  </details>
-                </div>
-              </div>
-            </section>
-
-            <!-- Right Rail: Permitted Records + Persisted State -->
-            <aside class="rail-stack" id="matterRail">
-              <div class="panel">
+            <!-- Primary Column: Request Runner + Permitted Records Ledger -->
+            <div class="matter-main">
+              <section class="panel">
                 <div class="panel-head">
-                  <h2 class="panel-title">Permitted records</h2>
+                  <h2 class="panel-title">Matter request</h2>
+                  <span class="panel-meta mono" id="activePresetLabel">S01 to S11 or custom</span>
+                </div>
+                <div class="panel-body">
+                  <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
+
+                  <div class="form-stack">
+                    <div class="field-row">
+                      <div>
+                        <label class="field-label" for="orchSel">Orchestration</label>
+                        <select id="orchSel">
+                          <option value="complexity_routed_adaptive" selected>Adaptive complexity-routed</option>
+                          <option value="dag_parallel">DAG parallel</option>
+                          <option value="sequential_planner">Sequential planner</option>
+                          <option value="single_react">Single ReAct baseline</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="field-label" for="memSel">Memory strategy</label>
+                        <select id="memSel">
+                          <option value="versioned_typed_memory" selected>Versioned typed + repair</option>
+                          <option value="summary_compressed">Summary compressed</option>
+                          <option value="append_only_episodic">Append-only episodic</option>
+                          <option value="recent_history_only">Recent history only</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="field-label" for="wfSel">Workflow mode</label>
+                        <select id="wfSel">
+                          <option value="adaptive" selected>Adaptive triage</option>
+                          <option value="proactive">Proactive</option>
+                          <option value="reactive">Reactive</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="field-label" for="requestInput">Instruction</label>
+                      <textarea id="requestInput" placeholder="Enter instruction for active actor"></textarea>
+                    </div>
+
+                    <div style="display:flex;align-items:center;gap:12px">
+                      <button class="btn btn-primary" id="runAskBtn">Run request</button>
+                    </div>
+                  </div>
+
+                  <div id="askLoading" style="display:none;margin-top:16px">
+                    <div class="skeleton" style="width:58%"></div>
+                    <div class="skeleton" style="width:92%"></div>
+                    <div class="skeleton" style="width:74%"></div>
+                  </div>
+                  <div id="askError" class="inline-alert" style="display:none"></div>
+                  <div id="askOutputWrap" style="display:none">
+                    <div class="telemetry-strip num" id="askTelemetry"></div>
+                    <div id="askRefusals"></div>
+                    <div class="prose-block" id="askText"></div>
+                    <details class="raw-toggle">
+                      <summary>Raw JSON output</summary>
+                      <pre class="code-box mono" id="askJson"></pre>
+                    </details>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Permitted records &amp; ACL firewall</h2>
                   <span class="panel-meta mono num" id="docCountText">0 files</span>
                 </div>
                 <div class="panel-body tight">
-                  <div id="docList" class="row-list"></div>
+                  <div id="docList" class="doc-grid"></div>
                   <div class="section-divider">
                     <div class="sub-heading">
                       <span>Blocked by ACL firewall</span>
@@ -1119,31 +1279,34 @@
                     <div id="blockedList" class="row-meta">None blocked for active actor</div>
                   </div>
                 </div>
-              </div>
+              </section>
+            </div>
 
+            <!-- Right Rail: Persisted State & Write-Ahead Ledger -->
+            <aside class="rail-stack" id="matterRail">
               <div class="panel">
                 <div class="panel-head">
                   <h2 class="panel-title">Persisted state &amp; ledger</h2>
+                  <span class="panel-meta mono num" id="memCountText">0 active</span>
                 </div>
                 <div class="panel-body tight">
                   <div class="sub-heading">
                     <span>Active memory</span>
-                    <span class="mono num" id="memCountText">0</span>
                   </div>
-                  <div id="memList" class="row-list"></div>
+                  <div id="memList" class="row-list rail-scroll"></div>
 
                   <div class="section-divider">
                     <div class="sub-heading">
                       <span>Approvals &amp; proposals</span>
                     </div>
-                    <div id="approvalList" class="row-list"></div>
+                    <div id="approvalList" class="row-list rail-scroll"></div>
                   </div>
 
                   <div class="section-divider">
                     <div class="sub-heading">
                       <span>Committed tasks &amp; ledger</span>
                     </div>
-                    <div id="ledgerList" class="row-list"></div>
+                    <div id="ledgerList" class="row-list rail-scroll"></div>
                   </div>
                 </div>
               </div>
@@ -1162,9 +1325,9 @@
                 <div>
                   <label class="field-label" for="rqSelect">Research question</label>
                   <select id="rqSelect">
-                    <option value="R01">R01: No-dues certificate bar &amp; Gamdoor</option>
-                    <option value="R02">R02: Financial difficulty &amp; settlement</option>
-                    <option value="R03">R03: Evolving context after response v2</option>
+                    <option value="R01">R01: No-dues bar &amp; Gamdoor</option>
+                    <option value="R02">R02: Hardship &amp; voluntary settlement</option>
+                    <option value="R03">R03: Response v2 evolving facts</option>
                     <option value="">Custom question</option>
                   </select>
                 </div>
@@ -1239,8 +1402,14 @@
                 <button class="btn btn-secondary btn-sm" onclick="refreshWorkspace()">Refresh</button>
               </div>
             </div>
-            <div class="table-wrap">
-              <table class="data-table">
+            <div class="trace-scroll">
+              <table class="data-table trace-table">
+                <colgroup>
+                  <col style="width:56px" />
+                  <col style="width:144px" />
+                  <col style="width:196px" />
+                  <col />
+                </colgroup>
                 <thead>
                   <tr>
                     <th>Seq</th>
@@ -1330,9 +1499,15 @@
 
         <!-- VIEW 5: TECHNICAL REPORT -->
         <section id="view-report" class="view">
-          <article class="report-sheet" id="reportContainer">
-            <div class="empty-state">Loading REPORT.md...</div>
-          </article>
+          <div class="report-layout">
+            <article class="report-sheet" id="reportContainer">
+              <div class="empty-state">Loading REPORT.md...</div>
+            </article>
+            <nav class="report-toc" aria-label="Report sections">
+              <div class="toc-title">On this page</div>
+              <div class="toc-list" id="reportToc"></div>
+            </nav>
+          </div>
         </section>
       </div>
     </main>
@@ -1444,9 +1619,11 @@
       });
 
       document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
-      document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d =>
-        `<option value="${d.document_id}">${d.document_id} · ${escapeHtml(d.title.slice(0, 40))} (${d.word_count}w)</option>`
-      ).join("");
+      document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d => {
+        const shortId = d.document_id.slice(0, 12);
+        const shortTitle = d.title.length > 22 ? d.title.slice(0, 22) + "..." : d.title;
+        return `<option value="${d.document_id}" title="${escapeAttr(d.document_id + ' · ' + d.title)}">${shortId} · ${escapeHtml(shortTitle)}</option>`;
+      }).join("");
       document.getElementById("traceFilter").addEventListener("change", renderTrace);
 
       await Promise.all([refreshWorkspace(), loadResults()]);
@@ -1458,7 +1635,7 @@
       state.docs = ws.documents;
       state.trace = ws.trace;
 
-      document.getElementById("clockLabel").textContent = ws.clock || "unset";
+      document.getElementById("clockLabel").textContent = formatClock(ws.clock);
       document.getElementById("docketActorRef").textContent = `MATTER ${a.allowed_matters.join(",")} · ${a.actor_id.toUpperCase()}`;
 
       document.getElementById("scopeSummary").innerHTML = `
@@ -1480,23 +1657,21 @@
       document.getElementById("navTraceCount").textContent = String(ws.trace.length);
       document.getElementById("docCountText").textContent = `${ws.documents.length} files`;
       document.getElementById("blockedCountText").textContent = String(ws.blocked_documents.length);
-      document.getElementById("memCountText").textContent = String(ws.memory.length);
+      document.getElementById("memCountText").textContent = `${ws.memory.length} active`;
 
       document.getElementById("docList").innerHTML = ws.documents.length
         ? ws.documents.map((d, idx) => `
-            <div class="row-item">
-              <button class="doc-btn" onclick="openDoc(${idx})" aria-label="Read ${escapeAttr(d.document_id)}">
-                <div class="row-head">
-                  <span class="row-title mono">${escapeHtml(d.document_id)}:${escapeHtml(d.version)}</span>
-                  <span class="status-inline ${d.is_current ? "ok" : "warn"}">
-                    <span class="dot ${d.is_current ? "dot-ok" : "dot-warn"}"></span>
-                    ${d.is_current ? "current" : "superseded"}
-                  </span>
-                </div>
-                <div class="row-meta">${escapeHtml(d.kind)} · ${escapeHtml(d.visibility)} · Matter ${escapeHtml(d.matter)}</div>
-              </button>
-            </div>`).join("")
-        : `<div class="empty-state">No permitted records for ${escapeHtml(a.name)}</div>`;
+            <button class="doc-btn" onclick="openDoc(${idx})" aria-label="Read ${escapeAttr(d.document_id)}">
+              <div class="row-head">
+                <span class="row-title mono">${escapeHtml(d.document_id)}:${escapeHtml(d.version)}</span>
+                <span class="status-inline ${d.is_current ? "ok" : "warn"}">
+                  <span class="dot ${d.is_current ? "dot-ok" : "dot-warn"}"></span>
+                  ${d.is_current ? "current" : "superseded"}
+                </span>
+              </div>
+              <div class="row-meta">${escapeHtml(d.kind)} · ${escapeHtml(d.visibility)} · Matter ${escapeHtml(d.matter)}</div>
+            </button>`).join("")
+        : `<div class="empty-state" style="grid-column:1/-1">No permitted records for ${escapeHtml(a.name)}</div>`;
 
       document.getElementById("blockedList").innerHTML = ws.blocked_documents.length
         ? ws.blocked_documents.map(b =>
@@ -1573,6 +1748,11 @@
       document.getElementById("docDialog").showModal();
     }
 
+    function formatClock(ts) {
+      if (!ts) return "n/a";
+      return String(ts).replace("T", " ").replace(/\+\d\d:\d\d$/, "");
+    }
+
     function renderTrace() {
       const f = document.getElementById("traceFilter").value;
       const filtered = state.trace.slice().reverse().filter(t => {
@@ -1584,7 +1764,7 @@
       document.getElementById("traceBody").innerHTML = filtered.length
         ? filtered.map(t => {
             const rest = { ...t }; delete rest.seq; delete rest.ts; delete rest.logical_time; delete rest.event_type;
-            return `<tr><td class="num mono">${t.seq}</td><td class="num mono">${escapeHtml(t.logical_time || "n/a")}</td><td class="mono">${escapeHtml(t.event_type)}</td><td class="mono" style="font-size:12px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
+            return `<tr><td class="num mono">${t.seq}</td><td class="num mono" style="white-space:nowrap">${escapeHtml(formatClock(t.logical_time))}</td><td class="mono" style="overflow-wrap:anywhere">${escapeHtml(t.event_type)}</td><td class="mono payload-cell" style="font-size:11.5px;color:var(--ink-secondary)">${escapeHtml(JSON.stringify(rest))}</td></tr>`;
           }).join("")
         : `<tr><td colspan="4" class="empty-state">No matching trace events recorded</td></tr>`;
     }
@@ -1731,10 +1911,17 @@
           document_id: document.getElementById("courtDocSel").value,
         }),
       });
-      document.getElementById("invMeta").textContent = `${res.unit_id} · ${res.source_version || "error"} · ${res.annotation_status || ""}`;
+      document.getElementById("invMeta").textContent = `${res.unit_id} · ${res.source_version || "error"}`;
       const box = document.getElementById("invResult");
       box.className = "";
-      box.innerHTML = `<div class="status-inline warn" style="margin-bottom:12px"><span class="dot dot-warn"></span>Model-generated aid (verify against clean_v1 before citing)</div><pre class="code-box mono" style="max-height:560px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
+      box.innerHTML = `
+        <div class="telemetry-strip num" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:12px">
+          <span><strong>Unit</strong> ${escapeHtml(res.unit_id || "")}</span>
+          <span><strong>Document</strong> ${escapeHtml(res.document_id || "")}</span>
+          <span><strong>Source</strong> ${escapeHtml(res.source_version || "n/a")}</span>
+          <span class="status-inline warn"><span class="dot dot-warn"></span>Model-generated aid (verify against clean_v1)</span>
+        </div>
+        <pre class="code-box mono" style="max-height:520px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
     });
 
     function renderEvaluatorChart(evaluators) {
@@ -1874,48 +2061,94 @@
       const data = await api("/api/report");
       state.reportLoaded = true;
       const lines = (data.markdown || "").split("\n");
-      let html = "", inPre = false, preBuf = [], tableBuf = [];
+      let html = "", inPre = false, preLang = "", preBuf = [], tableBuf = [], quoteBuf = [], listTag = null, listBuf = [];
+      const tocItems = [];
+
       const flushTable = () => {
         if (!tableBuf.length) return;
         const rows = tableBuf.map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
         const head = rows[0] || [];
         const body = rows.slice(1).filter(r => !r.every(c => /^:?-+:?$/.test(c)));
-        html += `<div class="table-wrap" style="margin:12px 0"><table class="data-table"><thead><tr>` +
+        html += `<div class="table-wrap" style="margin:16px 0"><table class="data-table"><thead><tr>` +
           head.map(c => `<th>${inlineMd(c)}</th>`).join("") + `</tr></thead><tbody>` +
           body.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("") +
           `</tbody></table></div>`;
         tableBuf = [];
       };
+      const flushQuote = () => {
+        if (!quoteBuf.length) return;
+        html += `<div class="report-callout">${quoteBuf.map(q => `<div>${inlineMd(q)}</div>`).join("")}</div>`;
+        quoteBuf = [];
+      };
+      const flushList = () => {
+        if (!listBuf.length) return;
+        html += `<${listTag}>${listBuf.map(item => `<li>${inlineMd(item)}</li>`).join("")}</${listTag}>`;
+        listTag = null;
+        listBuf = [];
+      };
+      const flushAll = () => { flushTable(); flushQuote(); flushList(); };
+
       for (const raw of lines) {
         if (raw.startsWith("```")) {
-          flushTable();
+          flushAll();
           if (inPre) {
-            html += `<pre class="mono">${escapeHtml(preBuf.join("\n"))}</pre>`;
-            preBuf = []; inPre = false;
-          } else { inPre = true; }
+            const label = preLang === "mermaid" ? "Diagram source (mermaid)" : (preLang || "code");
+            html += `<div class="diagram-block"><div class="diagram-head"><span>${escapeHtml(label)}</span><span>${preBuf.length} lines</span></div><pre class="mono">${escapeHtml(preBuf.join("\n"))}</pre></div>`;
+            preBuf = []; preLang = ""; inPre = false;
+          } else {
+            preLang = raw.slice(3).trim();
+            inPre = true;
+          }
           continue;
         }
         if (inPre) { preBuf.push(raw); continue; }
         const s = raw.trim();
-        if (s.startsWith("|")) { tableBuf.push(s); continue; }
+        if (s.startsWith("|")) { flushQuote(); flushList(); tableBuf.push(s); continue; }
         flushTable();
-        if (!s) continue;
+        if (s.startsWith("> ")) { flushList(); quoteBuf.push(s.slice(2)); continue; }
+        if (s === ">") { flushList(); continue; }
+        flushQuote();
+        if (!s) { flushList(); continue; }
+        const ulMatch = s.match(/^[-*]\s+(.*)$/);
+        if (ulMatch) {
+          if (listTag && listTag !== "ul") flushList();
+          listTag = "ul";
+          listBuf.push(ulMatch[1]);
+          continue;
+        }
+        const olMatch = s.match(/^\d+\.\s+(.*)$/);
+        if (olMatch) {
+          if (listTag && listTag !== "ol") flushList();
+          listTag = "ol";
+          listBuf.push(olMatch[1]);
+          continue;
+        }
+        flushList();
         if (/^---+$/.test(s)) html += `<hr style="border:0;border-top:1px solid var(--border);margin:24px 0" />`;
         else if (s.startsWith("### ")) html += `<h3>${inlineMd(s.slice(4))}</h3>`;
-        else if (s.startsWith("## ")) html += `<h2>${inlineMd(s.slice(3))}</h2>`;
+        else if (s.startsWith("## ")) {
+          const title = s.slice(3);
+          const id = "sec-" + tocItems.length;
+          tocItems.push({ id, title });
+          html += `<h2 id="${id}">${inlineMd(title)}</h2>`;
+        }
         else if (s.startsWith("# ")) html += `<h1>${inlineMd(s.slice(2))}</h1>`;
-        else if (s.startsWith("- ")) html += `<p style="margin:4px 0 4px 16px">&bull; ${inlineMd(s.slice(2))}</p>`;
-        else if (s.startsWith("> ")) html += `<blockquote class="court-quote">${inlineMd(s.slice(2))}</blockquote>`;
-        else html += `<p style="margin:8px 0">${inlineMd(s)}</p>`;
+        else html += `<p>${inlineMd(s)}</p>`;
       }
-      flushTable();
+      flushAll();
       document.getElementById("reportContainer").innerHTML = html;
+      document.getElementById("reportToc").innerHTML = tocItems.map(t =>
+        `<a class="toc-link" href="#${t.id}">${escapeHtml(t.title.replace(/\s*\(.*?\)\s*$/, ""))}</a>`
+      ).join("");
     }
 
     function inlineMd(s) {
       return escapeHtml(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/`([^`]+)`/g, "<code>$1</code>");
+        .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>")
+        .replace(/\$([A-Za-z][^$\n]{0,16})\$/g, '<span class="math-inline">$1</span>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     }
     function escapeHtml(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
