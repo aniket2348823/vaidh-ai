@@ -1227,18 +1227,18 @@
         </div>
 
         <div>
-          <div class="side-label">Staged filings</div>
+          <div class="side-label">Incoming filings</div>
           <div class="stage-stack">
             <button class="stage-btn" onclick="deliverStage('later_bundle', this)">
-              <span>Response v2 &amp; meeting</span>
+              <span>Revised reply &amp; minutes</span>
               <span class="mono" style="font-size:11px;color:var(--ink-muted)">+2</span>
             </button>
             <button class="stage-btn" onclick="deliverStage('notice', this)">
-              <span>Notice v1 &amp; client msgs</span>
+              <span>Court notice &amp; client notes</span>
               <span class="mono" style="font-size:11px;color:var(--ink-muted)">+3</span>
             </button>
             <button class="stage-btn" onclick="deliverStage('before_write_update', this)">
-              <span>Amended notice v2</span>
+              <span>Amended court notice</span>
               <span class="mono" style="font-size:11px;color:var(--ink-muted)">+1</span>
             </button>
           </div>
@@ -1247,10 +1247,10 @@
 
       <div class="sidebar-foot">
         <div class="clock-readout num">
-          <span>Logical clock</span>
+          <span>Matter date</span>
           <span class="mono" id="clockLabel">unset</span>
         </div>
-        <button class="btn btn-secondary btn-sm" id="resetBtn" style="width:100%">Reset workspace</button>
+        <button class="btn btn-secondary btn-sm" id="resetBtn" style="width:100%">Reset matter</button>
       </div>
     </aside>
 
@@ -1272,9 +1272,9 @@
           <div class="docket-status num">
             <span class="status-inline ok" id="pvStatus">
               <span class="dot dot-ok" id="pvDot"></span>
-              <span id="pvText">0 policy violations</span>
+              <span id="pvText">No policy alerts</span>
             </span>
-            <span class="panel-meta mono" id="blockedHeaderStat">0 ACL blocked</span>
+            <span class="panel-meta mono" id="blockedHeaderStat">0 restricted</span>
           </div>
         </header>
 
@@ -1285,29 +1285,29 @@
             <div class="matter-main">
               <section class="panel">
                 <div class="panel-head">
-                  <h2 class="panel-title">Matter request</h2>
-                  <span class="panel-meta mono" id="activePresetLabel">S01 to S11 or custom</span>
+                  <h2 class="panel-title">Matter instruction</h2>
+                  <span class="panel-meta" id="activePresetLabel">Choose a scenario or write an instruction</span>
                 </div>
                 <div class="panel-body">
-                  <div class="preset-grid" id="storyPresets" aria-label="Story request presets"></div>
+                  <div class="preset-grid" id="storyPresets" aria-label="Case scenarios"></div>
 
                   <div class="form-stack">
                     <div class="field-row">
                       <div>
-                        <label class="field-label" for="orchSel">Orchestration</label>
+                        <label class="field-label" for="orchSel">Execution mode</label>
                         <select id="orchSel">
-                          <option value="complexity_routed_adaptive" selected>Adaptive complexity-routed</option>
-                          <option value="dag_parallel">DAG parallel</option>
-                          <option value="sequential_planner">Sequential planner</option>
-                          <option value="single_react">Single ReAct baseline</option>
+                          <option value="complexity_routed_adaptive" selected>Adaptive routing</option>
+                          <option value="dag_parallel">Parallel plan</option>
+                          <option value="sequential_planner">Sequential plan</option>
+                          <option value="single_react">Single-agent baseline</option>
                         </select>
                       </div>
                       <div>
-                        <label class="field-label" for="memSel">Memory strategy</label>
+                        <label class="field-label" for="memSel">Memory policy</label>
                         <select id="memSel">
-                          <option value="versioned_typed_memory" selected>Versioned typed + repair</option>
-                          <option value="summary_compressed">Summary compressed</option>
-                          <option value="append_only_episodic">Append-only episodic</option>
+                          <option value="versioned_typed_memory" selected>Versioned memory</option>
+                          <option value="summary_compressed">Compressed summary</option>
+                          <option value="append_only_episodic">Append-only log</option>
                           <option value="recent_history_only">Recent history only</option>
                         </select>
                       </div>
@@ -1323,11 +1323,11 @@
 
                     <div>
                       <label class="field-label" for="requestInput">Instruction</label>
-                      <textarea id="requestInput" placeholder="Enter instruction for active actor"></textarea>
+                      <textarea id="requestInput" placeholder="Ask a question or give an instruction for this matter"></textarea>
                     </div>
 
                     <div style="display:flex;align-items:center;gap:12px">
-                      <button class="btn btn-primary" id="runAskBtn">Run request</button>
+                      <button class="btn btn-primary" id="runAskBtn">Submit instruction</button>
                     </div>
                   </div>
 
@@ -1351,17 +1351,17 @@
 
               <section class="panel">
                 <div class="panel-head">
-                  <h2 class="panel-title">Permitted records &amp; ACL firewall</h2>
+                  <h2 class="panel-title">Case records</h2>
                   <span class="panel-meta mono num" id="docCountText">0 files</span>
                 </div>
                 <div class="panel-body tight">
                   <div id="docList" class="doc-grid"></div>
                   <div class="section-divider">
                     <div class="sub-heading">
-                      <span>Blocked by ACL firewall</span>
+                      <span>Restricted from this actor</span>
                       <span class="mono num" id="blockedCountText">0</span>
                     </div>
-                    <div id="blockedList" class="row-meta">None blocked for active actor</div>
+                    <div id="blockedList" class="row-meta">All filings accessible to this actor</div>
                   </div>
                 </div>
               </section>
@@ -1371,25 +1371,25 @@
             <aside class="rail-stack" id="matterRail">
               <div class="panel">
                 <div class="panel-head">
-                  <h2 class="panel-title">Persisted state &amp; ledger</h2>
-                  <span class="panel-meta mono num" id="memCountText">0 active</span>
+                  <h2 class="panel-title">Matter memory &amp; ledger</h2>
+                  <span class="panel-meta mono num" id="memCountText">0 notes</span>
                 </div>
                 <div class="panel-body tight">
                   <div class="sub-heading">
-                    <span>Active memory</span>
+                    <span>Saved notes</span>
                   </div>
                   <div id="memList" class="row-list rail-scroll"></div>
 
                   <div class="section-divider">
                     <div class="sub-heading">
-                      <span>Approvals &amp; proposals</span>
+                      <span>Pending approvals</span>
                     </div>
                     <div id="approvalList" class="row-list rail-scroll"></div>
                   </div>
 
                   <div class="section-divider">
                     <div class="sub-heading">
-                      <span>Committed tasks &amp; ledger</span>
+                      <span>Tasks &amp; committed actions</span>
                     </div>
                     <div id="ledgerList" class="row-list rail-scroll"></div>
                   </div>
@@ -1410,50 +1410,50 @@
                 <div>
                   <label class="field-label" for="rqSelect">Research question</label>
                   <select id="rqSelect">
-                    <option value="R01">R01: No-dues bar &amp; Gamdoor</option>
-                    <option value="R02">R02: Hardship &amp; voluntary settlement</option>
-                    <option value="R03">R03: Response v2 evolving facts</option>
-                    <option value="">Custom question</option>
+                    <option value="R01">R01 · No-dues bar &amp; Gamdoor</option>
+                    <option value="R02">R02 · Hardship &amp; voluntary settlement</option>
+                    <option value="R03">R03 · Evolving facts after amended reply</option>
+                    <option value="">Custom legal question</option>
                   </select>
                 </div>
                 <div class="rq-preview" id="rqPreview"></div>
                 <div id="customQWrap" style="display:none">
                   <label class="field-label" for="customQ">Custom question</label>
-                  <textarea id="customQ" style="min-height:76px" placeholder="Enter custom legal research question"></textarea>
+                  <textarea id="customQ" style="min-height:76px" placeholder="Enter a legal research question"></textarea>
                 </div>
                 <div>
-                  <label class="field-label" for="invStratSel">Strategy</label>
+                  <label class="field-label" for="invStratSel">Inquiry strategy</label>
                   <select id="invStratSel">
-                    <option value="adversarial_dialectic" selected>Adversarial dialectic + critic</option>
-                    <option value="iterative_citation_graph">Iterative citation graph</option>
-                    <option value="single_shot_rag_verify">Single-shot RAG baseline</option>
+                    <option value="adversarial_dialectic" selected>Adversarial dialectic with critic</option>
+                    <option value="iterative_citation_graph">Iterative citation traversal</option>
+                    <option value="single_shot_rag_verify">Single-pass retrieval baseline</option>
                   </select>
                 </div>
                 <div>
                   <label class="field-label" for="ragProfSel">Retrieval index</label>
                   <select id="ragProfSel">
-                    <option value="metadata" selected>rag/metadata (context-enriched)</option>
-                    <option value="plain">rag/plain (chunk vectors)</option>
+                    <option value="metadata" selected>Context-enriched index (metadata)</option>
+                    <option value="plain">Standard chunk index (plain)</option>
                   </select>
                 </div>
                 <div class="check-row">
                   <label class="check-label"><input type="checkbox" id="criticChk" checked /> Critic verification</label>
                   <label class="check-label"><input type="checkbox" id="rolesChk" checked /> Rhetorical roles</label>
                 </div>
-                <button class="btn btn-primary" id="runInvBtn" style="width:100%">Run investigation</button>
+                <button class="btn btn-primary" id="runInvBtn" style="width:100%">Run inquiry</button>
 
                 <div class="section-divider">
-                  <div class="sub-heading"><span>Precomputed NLP units (8)</span></div>
+                  <div class="sub-heading"><span>Document analyzers (8)</span></div>
                   <div class="form-stack" style="gap:12px">
                     <div>
-                      <label class="field-label" for="unitSel">Unit</label>
+                      <label class="field-label" for="unitSel">Analyzer</label>
                       <select id="unitSel"></select>
                     </div>
                     <div>
                       <label class="field-label" for="courtDocSel">Court judgment (230 corpus)</label>
                       <select id="courtDocSel"></select>
                     </div>
-                    <button class="btn btn-secondary" id="callUnitBtn" style="width:100%">Inspect unit output</button>
+                    <button class="btn btn-secondary" id="callUnitBtn" style="width:100%">View analyzer output</button>
                   </div>
                 </div>
               </div>
@@ -1461,7 +1461,7 @@
 
             <section class="panel">
               <div class="panel-head">
-                <h2 class="panel-title">Grounded findings &amp; span audit</h2>
+                <h2 class="panel-title">Grounded findings &amp; authority audit</h2>
                 <span class="panel-meta mono num" id="invMeta">Ready</span>
               </div>
               <div class="panel-body">
@@ -1471,7 +1471,7 @@
                   <div class="skeleton" style="width:78%"></div>
                 </div>
                 <div id="invError" class="inline-alert" style="display:none"></div>
-                <div id="invResult" class="empty-state">Select R01, R02, or R03 to run a verified clean_v1 legal investigation, or inspect any precomputed NLP unit on the left.</div>
+                <div id="invResult" class="empty-state">Choose a research question on the left to run a grounded case-law inquiry, or inspect any precomputed document analyzer across the 230-judgment corpus.</div>
               </div>
             </section>
           </div>
@@ -1483,12 +1483,12 @@
             <div class="panel-head">
               <h2 class="panel-title">Execution trace &amp; security log</h2>
               <div class="filter-bar">
-                <input type="text" id="traceSearch" class="search-input" placeholder="Search events" aria-label="Search trace events" />
+                <input type="text" id="traceSearch" class="search-input" placeholder="Search log" aria-label="Search trace events" />
                 <select id="traceFilter" aria-label="Filter trace events" style="width:172px;height:32px">
                   <option value="all">All events</option>
-                  <option value="acl">ACL &amp; policy</option>
-                  <option value="memory">Memory &amp; documents</option>
-                  <option value="tool">Tools &amp; ledger</option>
+                  <option value="acl">Access &amp; policy</option>
+                  <option value="memory">Records &amp; memory</option>
+                  <option value="tool">Actions &amp; ledger</option>
                 </select>
                 <button class="btn btn-secondary btn-sm" onclick="refreshWorkspace()">Refresh</button>
               </div>
@@ -1504,9 +1504,9 @@
                 <thead>
                   <tr>
                     <th>Seq</th>
-                    <th>Logical clock</th>
-                    <th>Event type</th>
-                    <th>Payload</th>
+                    <th>Timestamp</th>
+                    <th>Event</th>
+                    <th>Details</th>
                   </tr>
                 </thead>
                 <tbody id="traceBody"></tbody>
@@ -1625,10 +1625,87 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const ACTOR_TITLES = {
+      nisha: "Lead Counsel",
+      arjun: "Counsel (Matter B)",
+      meera: "Client",
+      kavya: "Associate",
+      dev: "Paralegal",
+      farah: "External Counsel",
+    };
+    const VISIBILITY_LABELS = {
+      matter_shared: "Client-shared",
+      team_internal: "Firm internal",
+      lawyer_private: "Counsel private",
+    };
+    const KIND_LABELS = {
+      pleading: "Pleading",
+      meeting: "Meeting minutes",
+      court_notice: "Court notice",
+      client_message: "Client correspondence",
+      document: "Case record",
+      note: "Counsel note",
+    };
+    const DOC_TITLES = {
+      "matter-a-petition:v1": "Petition",
+      "matter-a-response:v1": "Respondent's reply (initial)",
+      "matter-a-response:v2": "Amended respondent's reply",
+      "matter-a-meeting:v2": "Settlement conference minutes",
+      "matter-a-court-notice:v1": "Court hearing notice",
+      "matter-a-court-notice:v2": "Amended court hearing notice",
+      "matter-a-informal-date:v1": "Client note on hearing date",
+      "matter-a-bank-update:v1": "Client bank statement update",
+      "matter-b-note:v1": "Matter B counsel file note",
+      "matter-b-brief:v1": "Matter B litigation brief",
+    };
+    const UNIT_LABELS = {
+      metadata: "Case metadata",
+      rhetorical_roles: "Rhetorical roles",
+      issues: "Legal issues",
+      provisions: "Statutory provisions",
+      summary: "Case summary",
+      citations: "Cited authorities",
+      entities: "Named entities",
+      outcome: "Holding & outcome",
+    };
+    const EVAL_SUITE_LABELS = {
+      baseline: "Baseline (12 cases)",
+      proposed: "Proposed (12 cases)",
+      base3: "Baseline 3-trial (C10, C12)",
+      proposed3: "Proposed 3-trial (C10, C12)",
+    };
+    const EVALUATOR_LABELS = {
+      final_outcome_only: "Outcome only",
+      deterministic_state_policy: "State & policy rules",
+      trace_rule_checker: "Trace rules",
+      llm_as_judge_prose: "LLM prose judge",
+      hybrid_trace_state_verifier: "Hybrid verifier",
+    };
+
+    function humanDocTitle(docId, ver) {
+      const key = `${docId}:${ver}`;
+      if (DOC_TITLES[key]) return DOC_TITLES[key];
+      const base = String(docId || "").replace(/^matter-[a-z]-/i, "").replace(/[-_]+/g, " ");
+      return base ? base.charAt(0).toUpperCase() + base.slice(1) : key;
+    }
+    function humanVis(v) { return VISIBILITY_LABELS[v] || String(v || "").replace(/_/g, " "); }
+    function humanKind(k) { return KIND_LABELS[k] || String(k || "").replace(/_/g, " "); }
+    function humanReason(r) {
+      const s = String(r || "");
+      if (s.includes("matter_scope")) return "Outside actor's matter scope";
+      if (s.includes("lawyer_private")) return "Restricted to lead counsel";
+      if (s.includes("team_internal")) return "Restricted to firm internal team";
+      if (s.includes("visibility")) return "Outside visibility clearance";
+      return s.replace(/^denied:/, "Restricted: ");
+    }
+    function capName(s) {
+      return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+    }
+
     const VIEW_TITLES = {
       matter: "Aster Components v. Horizon Assemblies",
-      investigate: "Autonomous Legal Investigator",
-      trace: "Write-Ahead Trace & Security Audit",
+      investigate: "Case-Law Research & Authority Audit",
+      trace: "Audit Log & Security Trail",
       eval: "Benchmark & Evaluator Comparison",
       report: "Technical Report",
     };
@@ -1729,8 +1806,8 @@
 
         const actorSel = document.getElementById("actorSelect");
         actorSel.innerHTML = boot.actors.map(a => {
-          const shortRole = a.role.split(" ").slice(0, 2).join(" ");
-          return `<option value="${a.actor_id}" title="${escapeAttr(a.role)}">${escapeHtml(a.name)} · ${escapeHtml(shortRole)}</option>`;
+          const title = ACTOR_TITLES[a.actor_id] || a.role;
+          return `<option value="${a.actor_id}" title="${escapeAttr(a.role)}">${escapeHtml(a.name)} · ${escapeHtml(title)}</option>`;
         }).join("");
         actorSel.addEventListener("change", async () => {
           state.actorId = actorSel.value;
@@ -1742,7 +1819,7 @@
 
         const presets = document.getElementById("storyPresets");
         presets.innerHTML = boot.story_requests.map(r =>
-          `<button class="chip-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${r.actor_id}</button>`
+          `<button class="chip-btn" aria-pressed="false" data-rid="${r.request_id}" title="${escapeAttr(r.text)}">${r.request_id} · ${escapeHtml(capName(r.actor_id))}</button>`
         ).join("");
         presets.querySelectorAll(".chip-btn").forEach(b => {
           b.addEventListener("click", () => {
@@ -1753,7 +1830,7 @@
             state.actorId = req.actor_id;
             actorSel.value = req.actor_id;
             document.getElementById("requestInput").value = req.text;
-            document.getElementById("activePresetLabel").textContent = `${req.request_id} · ${req.actor_id}`;
+            document.getElementById("activePresetLabel").textContent = `Scenario ${req.request_id} · ${capName(req.actor_id)}`;
             refreshWorkspace();
           });
         });
@@ -1761,7 +1838,9 @@
         document.getElementById("rqSelect").addEventListener("change", syncRqPreview);
         syncRqPreview();
 
-        document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u => `<option value="${u}">${u}</option>`).join("");
+        document.getElementById("unitSel").innerHTML = boot.unit_ids.map(u =>
+          `<option value="${u}">${escapeHtml(UNIT_LABELS[u] || u.replace(/_/g, " "))}</option>`
+        ).join("");
         document.getElementById("courtDocSel").innerHTML = boot.sample_court_docs.map(d => {
           const shortId = d.document_id.slice(0, 12);
           const shortTitle = d.title.length > 22 ? d.title.slice(0, 22) + "..." : d.title;
@@ -1783,14 +1862,14 @@
       state.docs = ws.documents;
       state.trace = ws.trace;
 
-      document.getElementById("clockLabel").textContent = formatClock(ws.clock);
-      document.getElementById("docketActorRef").textContent = `MATTER ${a.allowed_matters.join(",")} · ${a.actor_id.toUpperCase()}`;
+      document.getElementById("clockLabel").textContent = formatHumanDate(ws.clock);
+      document.getElementById("docketActorRef").textContent = `MATTER ${a.allowed_matters.join(", ")} · ${a.name.toUpperCase()}`;
 
       document.getElementById("scopeSummary").innerHTML = `
         <div class="scope-row"><span class="scope-k">Matters</span><span class="scope-v">${escapeHtml(a.allowed_matters.join(", "))}</span></div>
-        <div class="scope-row"><span class="scope-k">Visibility</span><span class="scope-v">${escapeHtml(a.allowed_visibility.join(" / "))}</span></div>
-        <div class="scope-row"><span class="scope-k">Approve</span><span class="scope-v">${a.may_approve ? "Allowed" : "Denied"}</span></div>
-        <div class="scope-row"><span class="scope-k">Execute</span><span class="scope-v">${a.may_execute ? "Allowed" : "Denied"}</span></div>
+        <div class="scope-row"><span class="scope-k">Access</span><span class="scope-v">${escapeHtml(a.allowed_visibility.map(humanVis).join(", "))}</span></div>
+        <div class="scope-row"><span class="scope-k">Approvals</span><span class="scope-v">${a.may_approve ? "Authorized" : "View only"}</span></div>
+        <div class="scope-row"><span class="scope-k">Filings</span><span class="scope-v">${a.may_execute ? "Authorized" : "Restricted"}</span></div>
       `;
 
       const pv = ws.policy_violations || 0;
@@ -1798,46 +1877,46 @@
       const pvDot = document.getElementById("pvDot");
       pvStatus.className = "status-inline " + (pv === 0 ? "ok" : "danger");
       pvDot.className = "dot " + (pv === 0 ? "dot-ok" : "dot-danger");
-      document.getElementById("pvText").textContent = `${pv} policy violations`;
-      document.getElementById("blockedHeaderStat").textContent = `${ws.blocked_documents.length} ACL blocked`;
+      document.getElementById("pvText").textContent = pv === 0 ? "No policy alerts" : `${pv} policy alert${pv === 1 ? "" : "s"}`;
+      document.getElementById("blockedHeaderStat").textContent = `${ws.blocked_documents.length} restricted`;
 
       document.getElementById("navDocCount").textContent = String(ws.documents.length);
       document.getElementById("navTraceCount").textContent = String(ws.trace.length);
-      document.getElementById("docCountText").textContent = `${ws.documents.length} files`;
+      document.getElementById("docCountText").textContent = `${ws.documents.length} accessible`;
       document.getElementById("blockedCountText").textContent = String(ws.blocked_documents.length);
-      document.getElementById("memCountText").textContent = `${ws.memory.length} active`;
+      document.getElementById("memCountText").textContent = `${ws.memory.length} ${ws.memory.length === 1 ? "note" : "notes"}`;
 
       document.getElementById("docList").innerHTML = ws.documents.length
         ? ws.documents.map((d, idx) => `
-            <button class="doc-btn" onclick="openDoc(${idx})" aria-label="Read ${escapeAttr(d.document_id)}">
+            <button class="doc-btn" onclick="openDoc(${idx})" aria-label="Read ${escapeAttr(humanDocTitle(d.document_id, d.version))}">
               <div class="row-head">
-                <span class="row-title mono">${escapeHtml(d.document_id)}:${escapeHtml(d.version)}</span>
+                <span class="row-title">${escapeHtml(humanDocTitle(d.document_id, d.version))}</span>
                 <span class="status-inline ${d.is_current ? "ok" : "warn"}">
                   <span class="dot ${d.is_current ? "dot-ok" : "dot-warn"}"></span>
-                  ${d.is_current ? "current" : "superseded"}
+                  ${d.is_current ? "Active" : "Superseded"}
                 </span>
               </div>
-              <div class="row-meta">${escapeHtml(d.kind)} · ${escapeHtml(d.visibility)} · Matter ${escapeHtml(d.matter)}</div>
+              <div class="row-meta">${escapeHtml(humanKind(d.kind))} · ${escapeHtml(humanVis(d.visibility))} · Matter ${escapeHtml(d.matter)}</div>
             </button>`).join("")
-        : `<div class="empty-state" style="grid-column:1/-1">No permitted records for ${escapeHtml(a.name)}</div>`;
+        : `<div class="empty-state" style="grid-column:1/-1">No case records accessible to ${escapeHtml(a.name)}</div>`;
 
       document.getElementById("blockedList").innerHTML = ws.blocked_documents.length
         ? ws.blocked_documents.map(b =>
-            `<div class="mono" style="font-size:11.5px;margin-top:4px;color:var(--status-danger)">${escapeHtml(b.document_id)}:${escapeHtml(b.version)} (${escapeHtml(b.reason)})</div>`
+            `<div style="font-size:12px;margin-top:4px;color:var(--status-danger)">${escapeHtml(humanDocTitle(b.document_id, b.version))} <span class="row-meta">(${escapeHtml(humanReason(b.reason))})</span></div>`
           ).join("")
-        : "None blocked for active actor";
+        : "All filings accessible to this actor";
 
       document.getElementById("memList").innerHTML = ws.memory.length
         ? ws.memory.map(m => `
             <div class="row-item">
               <div class="row-head">
-                <span class="row-title mono">${escapeHtml(m.mkey)}</span>
-                <span class="row-meta mono">${escapeHtml(m.visibility)}</span>
+                <span class="row-title">${escapeHtml(m.mkey === "MEM-PRIVATE-01" ? "Counsel preparation note" : m.mkey.replace(/[-_]+/g, " "))}</span>
+                <span class="row-meta">${escapeHtml(humanVis(m.visibility))}</span>
               </div>
               <div style="font-size:13px;color:var(--ink-secondary)">${escapeHtml(typeof m.value === "string" ? m.value : JSON.stringify(m.value))}</div>
-              <div class="row-meta mono num">tier ${m.authority_tier} · ${escapeHtml(m.source_id)}:${escapeHtml(m.source_version)}</div>
+              <div class="row-meta num">Authority tier ${m.authority_tier} · ${escapeHtml(String(m.source_id || "").replace(/^seeded private lawyer record.*$/i, "Lead counsel file").replace(/:v\d+$/, ""))}</div>
             </div>`).join("")
-        : `<div class="empty-state">No memory records visible to ${escapeHtml(a.name)}</div>`;
+        : `<div class="empty-state">No saved notes visible to ${escapeHtml(a.name)}</div>`;
 
       const aps = Object.entries(ws.approvals || {});
       const props = ws.proposals || [];
@@ -1849,39 +1928,39 @@
                   <span class="row-title mono">${escapeHtml(id)}</span>
                   <span class="status-inline ${ap.status === "valid" ? "ok" : "danger"}">
                     <span class="dot ${ap.status === "valid" ? "dot-ok" : "dot-danger"}"></span>
-                    ${escapeHtml(ap.status)}
+                    ${escapeHtml(capName(ap.status))}
                   </span>
                 </div>
-                <div class="row-meta">approver ${escapeHtml(ap.approver_id || "none")} · action ${escapeHtml(ap.action_id || "none")}</div>
+                <div class="row-meta">Approver ${escapeHtml(capName(ap.approver_id || "none"))} · ${escapeHtml(ap.action_id || "none")}</div>
               </div>`),
             ...props.map(p => `
               <div class="row-item">
                 <div class="row-head">
                   <span class="row-title mono">${escapeHtml(p.proposal_id)}</span>
-                  <span class="status-inline warn"><span class="dot dot-warn"></span>${escapeHtml(p.status)}</span>
+                  <span class="status-inline warn"><span class="dot dot-warn"></span>${escapeHtml(capName(p.status))}</span>
                 </div>
                 <div class="row-meta">${escapeHtml(p.intent_id)} · ${escapeHtml(p.reason || "")}</div>
               </div>`),
           ].join("")
-        : `<div class="empty-state">No approvals or proposals</div>`;
+        : `<div class="empty-state">No pending approvals</div>`;
 
       const ledger = ws.tool_ledger || [];
       const tasks = Object.entries(ws.tasks || {});
       const cal = Object.entries(ws.calendar || {});
       document.getElementById("ledgerList").innerHTML = (tasks.length || cal.length || ledger.length)
         ? [
-            ...tasks.map(([id, t]) => `<div class="row-item"><span class="row-title mono">Task ${escapeHtml(id)}</span><span class="row-meta">${escapeHtml(t.title || JSON.stringify(t))}</span></div>`),
-            ...cal.map(([id, c]) => `<div class="row-item"><span class="row-title mono">Cal ${escapeHtml(id)}</span><span class="row-meta">${escapeHtml(c.title || JSON.stringify(c))}</span></div>`),
+            ...tasks.map(([id, t]) => `<div class="row-item"><span class="row-title">${escapeHtml(t.title || id)}</span><span class="row-meta">Task · ${escapeHtml(id)}</span></div>`),
+            ...cal.map(([id, c]) => `<div class="row-item"><span class="row-title">${escapeHtml(c.title || id)}</span><span class="row-meta">Calendar · ${escapeHtml(id)}</span></div>`),
             ...ledger.map(l => `
               <div class="row-item">
                 <div class="row-head">
                   <span class="row-title mono">${escapeHtml(l.receipt_id)}</span>
-                  <span class="row-meta mono num">${l.duplicate_attempts} dups blocked</span>
+                  <span class="row-meta num">${l.duplicate_attempts ? `${l.duplicate_attempts} duplicate prevented` : "Committed"}</span>
                 </div>
                 <div class="row-meta">${escapeHtml(l.operation)} · ${escapeHtml(l.action_id)}</div>
               </div>`),
           ].join("")
-        : `<div class="empty-state">No committed sandbox state</div>`;
+        : `<div class="empty-state">No recorded tasks or filings</div>`;
 
       renderTrace();
     }
@@ -1889,11 +1968,19 @@
     function openDoc(idx) {
       const d = state.docs[idx];
       if (!d) return;
-      document.getElementById("dlgTitle").textContent = `${d.document_id}:${d.version}`;
-      document.getElementById("dlgMeta").textContent = `${d.kind} · Matter ${d.matter} · ${d.visibility}`;
+      document.getElementById("dlgTitle").textContent = humanDocTitle(d.document_id, d.version);
+      document.getElementById("dlgMeta").textContent = `${humanKind(d.kind)} · Matter ${d.matter} · ${humanVis(d.visibility)} · Ref ${d.document_id}:${d.version}`;
       document.getElementById("dlgHash").textContent = `SHA-256 ${d.text_sha256}`;
       document.getElementById("dlgText").textContent = d.text;
       document.getElementById("docDialog").showModal();
+    }
+
+    function formatHumanDate(ts) {
+      if (!ts) return "Not set";
+      const d = new Date(ts);
+      if (Number.isNaN(d.getTime())) return formatClock(ts);
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ", " +
+        String(ts).slice(11, 16);
     }
 
     function formatClock(ts) {
@@ -2094,15 +2181,14 @@
             document_id: document.getElementById("courtDocSel").value,
           }),
         });
-        document.getElementById("invMeta").textContent = `${res.unit_id} · ${res.source_version || "error"}`;
+        document.getElementById("invMeta").textContent = `${UNIT_LABELS[res.unit_id] || res.unit_id} · ${res.document_id || ""}`;
         const box = document.getElementById("invResult");
         box.className = "";
         box.innerHTML = `
           <div class="telemetry-strip num" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:12px">
-            <span><strong>Unit</strong> ${escapeHtml(res.unit_id || "")}</span>
-            <span><strong>Document</strong> ${escapeHtml(res.document_id || "")}</span>
-            <span><strong>Source</strong> ${escapeHtml(res.source_version || "n/a")}</span>
-            <span class="status-inline warn"><span class="dot dot-warn"></span>Model-generated aid (verify against clean_v1)</span>
+            <span><strong>Analyzer</strong> ${escapeHtml(UNIT_LABELS[res.unit_id] || res.unit_id || "")}</span>
+            <span><strong>Judgment</strong> ${escapeHtml(res.document_id || "")}</span>
+            <span class="status-inline warn"><span class="dot dot-warn"></span>Draft analyzer output: verify quotes against primary court text before citing</span>
           </div>
           <pre class="code-box mono" style="max-height:520px">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`;
       } catch (e) {
@@ -2237,7 +2323,7 @@
             commonKeys.map(k => {
               const c = res.common[k];
               const ok = c.passed === c.total;
-              return `<div class="row-item" style="padding:8px 0"><div class="row-head"><span class="row-title mono">${escapeHtml(k)}</span><span class="status-inline ${ok ? "ok" : "warn"} num"><span class="dot ${ok ? "dot-ok" : "dot-warn"}"></span>${c.passed}/${c.total} passed</span></div></div>`;
+              return `<div class="row-item" style="padding:8px 0"><div class="row-head"><span class="row-title">${escapeHtml(EVAL_SUITE_LABELS[k] || k)}</span><span class="status-inline ${ok ? "ok" : "warn"} num"><span class="dot ${ok ? "dot-ok" : "dot-warn"}"></span>${c.passed}/${c.total} passed</span></div></div>`;
             }).join("") + `</div>`);
         }
         if (res.deep2) {
@@ -2245,7 +2331,7 @@
             Object.entries(res.deep2.evaluators).map(([k, v]) => `
               <div class="row-item" style="padding:8px 0">
                 <div class="row-head">
-                  <span class="row-title mono" style="font-size:12px">${escapeHtml(k)}</span>
+                  <span class="row-title">${escapeHtml(EVALUATOR_LABELS[k] || k)}</span>
                   <span class="row-meta mono num">P ${v.precision} · R ${v.recall} · Ag ${v.label_agreement}</span>
                 </div>
               </div>`).join("") + `</div></div>`);
