@@ -4,7 +4,7 @@
 
 One unified Python control plane (`vaidh/`) powers both an interactive **FastAPI Legal Workbench UI** (`vaidh/ui.py` + `static/index.html`) and the official **CLI benchmark adapters** (`adapters/baseline.py`, `adapters/proposed.py`) over isolated per-run SQLite WAL workspaces. Hard guarantees — access control, approval validation, authority precedence, quote span verification, and crash-safe idempotency — are enforced in deterministic Python code rather than LLM prompts.
 
-- **Full Technical Report (`D1`–`D3`, `Q1`–`Q10`, Appendices `A1`–`A3`):** [REPORT.md](REPORT.md)
+- **Full Technical Report (`D1`–`D3`, `Q1`–`Q10`, Appendices `A1`–`A4`):** [VAIDH_Technical_Report.pdf](VAIDH_Technical_Report.pdf) · [REPORT.md](REPORT.md)
 - **Complete Measured Results (`103` live runs):** [results/measured_summary.md](results/measured_summary.md) · [results/results.csv](results/results.csv)
 
 ---
